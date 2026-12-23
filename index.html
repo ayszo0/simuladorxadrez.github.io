@@ -65,15 +65,44 @@
   .generos.invalido .genero label { border-color: var(--derrota); }
   .erro { color: var(--derrota); font-weight: 600; margin: 12px 0 0; }
   #calendario { font-weight: 600; margin: 4px 0 0; }
-  #areaEscolha { border-top: 1px solid #4d4842; margin-top: 8px; padding-top: 4px; }
+  button:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+  #botoesEscolha button.leve { background: transparent; color: var(--texto); border: 1px solid var(--casa-escura); font-weight: 500; }
+  summary { cursor: pointer; }
+  .prof summary { font-size: 1rem; padding: 4px 0; }
+  #rotina label { font-size: .92rem; }
+  #rotina p { font-size: .88rem; }
+  #agenda { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .ficha-agenda { background: #2e2b28; border: 1px solid #5a544d; border-radius: 14px; padding: 3px 12px; font-size: .92rem; }
+  .ficha-agenda.perto { border-color: var(--empate); color: var(--empate); }
+  #atributos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
+  #atributos > div { background: #2e2b28; border-radius: 6px; padding: 8px 10px; display: flex; flex-wrap: wrap; justify-content: space-between; }
+  #atributos .barra { flex-basis: 100%; height: 6px; background: #4d4842; }
+  .sonhos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 12px; }
+  .sonhos > div { background: #2e2b28; border-radius: 6px; padding: 8px 10px; font-size: .98rem; }
+  .sonhos small { display: block; color: var(--suave); }
+  .sonhos .feito { box-shadow: inset 3px 0 0 var(--vitoria); }
+  .aba { position: relative; }
+  .aba[data-aviso]::after { content: attr(data-aviso); position: absolute; top: -5px; right: -3px; min-width: 19px; padding: 0 5px; border-radius: 10px; background: var(--derrota); color: #fff; font-size: .72rem; line-height: 19px; }
+  @media (min-width: 1240px) { #vivo { left: auto; right: 20px; top: auto; bottom: 20px; width: 380px; } }   /* sem cobrir as abas */
+  @media (max-width: 480px) { #atributos span { font-size: .85rem; } .cartao { padding: 16px 14px; } }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .cartoes button { margin: 0; text-align: left; padding: 12px 14px; }
+  .cartoes small { display: block; margin-top: 4px; font-weight: 500; font-size: .85rem; }
+  .btn-peneira { margin-top: 8px; padding: 8px 14px; font-size: .95rem; }
+  .post { background: #2e2b28; border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
+  .post.meu { border-left: 4px solid var(--empate); }
+  .post p { margin: 6px 0; font-size: 1.08rem; }
+  .coment { font-size: .92rem; margin-top: 5px; color: var(--suave); }
+  /* aviso do dia: o texto precisa chamar mais atenção que os botões */
+  #areaEscolha { background: #2e2b28; border: 2px solid var(--empate); border-radius: 10px; margin: 16px 0; padding: 18px; }
   #botoesEscolha { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   #botoesEscolha button { margin: 0; flex: 1 1 170px; min-height: 46px; padding: 10px 18px; font-size: 1rem; border-radius: 8px; }
   .topo-stats { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 4px 0 12px; }
   .energia-box { width: 260px; max-width: 60%; text-align: right; font-size: .95rem; font-weight: 600; }
   .energia-box .barra { height: 16px; margin-top: 5px; border-radius: 8px; }
   .energia-box small { display: block; margin-top: 3px; font-size: .75rem; line-height: 1.2; font-weight: 500; }
-  .abas { display: flex; gap: 8px; margin-bottom: 16px; }
-  .aba { flex: 1; margin: 0; padding: 14px 10px; font-size: 1.05rem; background: var(--painel); color: var(--texto); }
+  .abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .aba { flex: 1 1 auto; margin: 0; padding: 13px 7px; font-size: .95rem; background: var(--painel); color: var(--texto); }
   .aba.ativa { background: var(--casa-escura); color: #1d1a17; }
   .cal-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .cal-topo button { margin: 0; }
@@ -90,7 +119,8 @@
   #calDetalhes p { margin: 6px 0; }
   .marcar { display: flex; align-items: center; gap: 10px; font-weight: 500; margin: 8px 0; }
   .marcar input { width: auto; }
-  #textoEscolha { white-space: pre-line; }
+  #textoEscolha { white-space: pre-line; margin: 0; font-size: 1.15rem; line-height: 1.55; }
+  #textoEscolha.sozinho { font-size: 1.4rem; font-weight: 600; line-height: 1.4; }
   .caixa-tab { max-width: 360px; margin: 10px 0; border-radius: 6px; overflow: hidden; }
   .barra-jog { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #2e2b28; font-size: .9rem; }
   .cor-peca { width: 12px; height: 12px; border: 1px solid #888; border-radius: 2px; display: inline-block; flex-shrink: 0; }
@@ -150,7 +180,7 @@
   .pers small.pers-efeito { color: var(--texto); opacity: .85; }
   .personalidades.invalido .pers label { border-color: var(--derrota); }
   #extras { line-height: 1.6; }
-  .destaque { display: block; font-size: 1.12rem; font-weight: 700; margin-bottom: 4px; }
+  .destaque { display: block; font-family: Georgia, serif; font-size: 1.7rem; line-height: 1.25; font-weight: 700; color: var(--empate); margin-bottom: 8px; }
 
   /* ----- lista de inspirações (abre ao clicar) ----- */
   .combo-btn { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; background: #2e2b28; color: var(--texto); border: 1px solid #5a544d; font-weight: 600; text-align: left; }
@@ -237,7 +267,24 @@
   #torBarra { height: 16px; max-width: 400px; margin: 0 auto; background: #222; border: 1px solid var(--suave); }
   #torBarra span { display: block; height: 100%; width: 50%; background: #f5f1e8; transition: width .25s; }
   #torVant { text-align: center; margin: 4px 0; }
-  .ficha { background: var(--painel); border-left: 4px solid var(--empate); padding: 8px 12px; line-height: 1.5; }
+  .ficha { background: var(--painel); border-left: 6px solid var(--empate); border-radius: 6px; padding: 14px 16px; margin: 12px 0; font-size: 1.08rem; line-height: 1.55; }
+  .ficha p { margin: 4px 0; }
+  .ficha-nome { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.3; }
+  .ficha-revanche { color: var(--empate); font-weight: 700; }
+  .mural { background: #4a4037; border: 2px solid var(--casa-escura); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; }
+  .mural h3 { margin: 0; font-family: Georgia, serif; font-size: 1.15rem; color: var(--empate); }
+  .mural p { margin: 4px 0; }
+  .mural .mural-desafio { font-size: 1.4rem; font-weight: 700; line-height: 1.3; }
+  .mural .barra { height: 14px; border-radius: 7px; margin: 8px 0; }
+  .mural .barra > div { background: var(--empate); }
+  .mural.cumprido { border-color: var(--vitoria); }
+  .mural.cumprido .barra > div { background: var(--vitoria); }
+  .mural button { margin: 8px 0 0; padding: 8px 14px; font-size: .95rem; }
+  .socio { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .socio strong { font-size: 1.08rem; }
+  .socio small { display: block; color: var(--suave); font-size: .9rem; }
+  .socio-rating { text-align: right; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .socio-rating small { font-weight: 600; }
   .festa { font-size: 2rem; text-align: center; padding: 32px 8px; border: 4px solid var(--empate); border-radius: 12px; }
   .festa-sub { text-align: center; font-size: 1.1rem; }
   #torTab { max-width: 400px; margin: 0 auto; }
@@ -255,6 +302,7 @@
       <button type="button" id="btnConfirmarRecomeco" class="btn-discreto perigo">Sim, recomeçar</button>
       <button type="button" id="btnCancelarRecomeco" class="btn-discreto">Cancelar</button>
     </span>
+    <button type="button" id="btnAjuda" class="btn-discreto">❓ Como jogar</button>
     <button type="button" id="btnRecomecar" class="btn-discreto">↺ Recomeçar carreira</button>
   </div>
 
@@ -311,6 +359,9 @@
   <div id="telaJogo" class="oculto">
     <nav class="abas" aria-label="Abas do jogo">
       <button class="aba ativa" data-aba="painelJogo">Jogo</button>
+      <button class="aba" data-aba="painelClube">Clube</button>
+      <button class="aba" data-aba="painelCarreira">Carreira</button>
+      <button class="aba" data-aba="painelRede">Rede social</button>
       <button class="aba" data-aba="painelCalendario">Calendário</button>
       <button class="aba" data-aba="painelRepertorio">Repertório</button>
       <button class="aba" data-aba="painelJornal">Notícias</button>
@@ -323,6 +374,7 @@
       <p class="suave" id="subtitulo"></p>
       <p id="calendario"></p>
       <p class="suave" id="aniversario"></p>
+      <div id="agenda" aria-label="Próximos compromissos"></div>
       <div class="topo-stats">
         <div class="ratings" id="ratings" aria-label="Ratings por modo"></div>
         <div class="energia-box">
@@ -331,15 +383,17 @@
           <small class="suave" id="energiaAviso"></small>
         </div>
       </div>
-      <p id="atributos"></p>
+      <div id="muralJogo"></div>
+      <div id="atributos"></div>
       <div class="prof" id="proficiencias"></div>
       <p id="humor"></p>
       <p class="suave" id="aberturas"></p>
-      <p class="suave" id="extras"></p>
       <div id="areaEscolha" class="oculto">
         <p id="textoEscolha"></p>
         <div id="botoesEscolha"></div>
       </div>
+      <div class="prof" id="rotina"></div>
+      <p class="suave" id="extras"></p>
     </section>
 
     <section class="cartao">
@@ -373,6 +427,12 @@
       <div class="cal-grade" id="calGrade"></div>
       <div id="calDetalhes"></div>
     </section>
+
+    <section class="cartao oculto" id="painelClube"></section>
+
+    <section class="cartao oculto" id="painelCarreira"></section>
+
+    <section class="cartao oculto" id="painelRede"></section>
 
     <section class="cartao oculto" id="painelConquistas"></section>
 
@@ -451,7 +511,8 @@
     jogador.partidasFide += 1;
     return jogador.ratingFide - antes;
   }
-  const PONTOS_POR_ATRIBUTO = 5;   // cada ponto de atributo vale 5 pontos de "força"
+  const PONTOS_POR_ATRIBUTO = 4;   // cada ponto de atributo vale 4 pontos de "força" on-line
+  const PONTOS_FIDE = 2.4;         // e 2,4 nos torneios
 
   // Controle da chance de empate (mexa aqui para ajustar):
   const EMPATE_INICIAL = 0.14;   // 14% das partidas empatam em ratings baixos
@@ -744,7 +805,9 @@
 
   function forcaDeJogo(bonus, ratingDoModo) {
     const a = jogador.atributos;
-    return ratingDoModo + (a.abertura + a.tatica + a.finais) * PONTOS_POR_ATRIBUTO + (bonus || 0) - (jogador.doenteHoje ? 60 : 0);
+    // Nível real: depende só do que você sabe. O rating sobe até alcançá-lo e, para subir mais, é preciso aprender mais.
+    const soma = a.abertura + a.tatica + a.finais, nivel = jogador.ratings.torneio ? 760 + soma * PONTOS_FIDE : 380 + soma * PONTOS_POR_ATRIBUTO;
+    return ratingDoModo + Math.max(-80, Math.min(150, nivel - ratingDoModo + (bonus || 0))) - (jogador.doenteHoje ? 60 : 0);
   }
 
   // ---------- DATAS E CALENDÁRIO ----------
@@ -884,21 +947,28 @@
       '<div class="rat-item rat-fide" title="Rating dos campeonatos (FIDE). Muda nas partidas do Aberto do Clube, todo dia 24."><div class="num">' + jogador.ratingFide + "</div><small>🏆 FIDE · " + classeFide(jogador.ratingFide) + "</small></div>" +
       '<div class="rat-item"><div class="num">R$ ' + (jogador.dinheiro || 0) + "</div><small>💰 Dinheiro</small></div>" +
       '<div class="rat-item"><div class="num">' + escola().nota + '</div><small>📚 Nota na escola</small></div>' +
-      '<div style="flex-basis:100%;grid-column:1/-1;font-size:.85rem">' + textoMural() + "</div>";
-    const frac = function (k) { const f = jogador.progresso[k]; return f >= 0.05 ? " (+" + f.toFixed(1) + "/" + custoAtributo(k).toFixed(1) + ")" : ""; };
-    document.getElementById("atributos").textContent =
-      "Abertura " + a.abertura + frac("abertura") + " · Tática " + a.tatica + frac("tatica") + " · Finais " + a.finais + frac("finais");
+      '<div class="rat-item"><div class="num">' + numero(carreira().seguidores) + "</div><small>📣 Seguidores · " + NIVEIS_FAMA[nivelFama()][1] + "</small></div>";
+    const muralJogo = document.getElementById("muralJogo");
+    muralJogo.innerHTML = htmlMural('<button type="button">♟️ Ver o clube</button>');
+    muralJogo.querySelector("button").onclick = function () { mostrarAba("painelClube"); window.scrollTo(0, 0); };
+    document.getElementById("atributos").innerHTML = [["abertura", "📖"], ["tatica", "⚔️"], ["finais", "♔"]].map(function (x) {
+      const k = x[0], parte = jogador.progresso[k], custo = custoAtributo(k);
+      return '<div title="Faltam ' + Math.max(0, custo - parte).toFixed(1) + ' de progresso para o próximo ponto"><span>' + x[1] + " " + nomesAtributos[k] + "</span><b>" + a[k] + '</b><div class="barra"><div style="width:' + Math.min(100, parte / custo * 100) + '%"></div></div></div>';
+    }).join("");
     document.getElementById("aberturas").textContent =
       "Aberturas que conheço: " + (Object.keys(jogador.repertorio).length > 0 ? Object.keys(jogador.repertorio).join(", ") : "nenhuma ainda");
 
     renderExtras();
+    renderAgenda();
     renderProficiencias();
     verificarConquistas();
     renderStatus();
     renderRepertorio();
     if (!document.getElementById("painelCalendario").classList.contains("oculto")) renderCalendario();
     if (!document.getElementById("painelJornal").classList.contains("oculto")) renderJornal();
-
+    if (!document.getElementById("painelClube").classList.contains("oculto")) renderClube();
+    if (!document.getElementById("painelRede").classList.contains("oculto")) renderRede();
+    if (!document.getElementById("painelCarreira").classList.contains("oculto")) renderCarreira();
   }
 
   // Mostra, para cada estilo de jogo, quanta força extra o jogador tem: atributos + inspiração + personalidade + professor.
@@ -917,7 +987,8 @@
     const melhor = Math.max.apply(null, linhas.map(function (l) { return l.total; }));
     const bi = jogador.bonusInspiracao || {};
     const attrs = Object.keys(bi).map(function (k) { return "+" + bi[k] + " " + nomesAtributos[k]; }).join(", ");
-    let h = "<h3>Proficiência nos estilos de jogo</h3>" +
+    const top = linhas.filter(function (l) { return l.total === melhor; })[0], antes = caixa.querySelector("details");
+    let h = "<details" + (antes && antes.open ? " open" : "") + "><summary>🎭 Estilos de jogo · melhor: <b>" + top.e.nome + "</b> (" + (sinal(top.total) || "0") + ")</summary>" +
       '<p class="suave">Inspiração: <strong>' + esc(jogador.inspiracao) + "</strong>" + (attrs ? " (atributos iniciais " + attrs + ")" : "") +
       " · Personalidade: <strong>" + esc(pers.nome || "") + "</strong>" +
       (pr ? " · Professor do mês: <strong>" + esc(pr.nome) + "</strong>" : "") +
@@ -927,7 +998,7 @@
       h += '<div class="prof-linha"><div class="prof-nome"><strong>' + l.e.nome + "</strong>" +
         (l.total === melhor && melhor > 0 ? '<span class="prof-melhor">★ seu melhor estilo</span>' : "") +
         "<small>atributos " + sinal(l.base) + " · nível " + sinal(l.nivel) + " · inspiração " + sinal(l.insp) +
-        (l.per ? " · personalidade " + sinal(l.per) : "") + (l.prof ? " · professor " + sinal(l.prof) : "") + (l.fraco ? " · ponto fraco " + sinal(l.fraco) : "") + "</small></div>" +
+        (l.per ? " · personalidade " + sinal(l.per) : "") + (l.prof ? " · professor " + sinal(l.prof) : "") + (l.fraco ? (l.fraco > 0 ? " · preparo " : " · ponto fraco ") + sinal(l.fraco) : "") + "</small></div>" +
         '<div class="prof-num ' + cls(l.total) + '">' + sinal(l.total) + (l.total > 0 ? " (" + Math.min(100, Math.round(l.total / maximo * 100)) + "%)" : "") + "</div>" +
         '<div class="prof-barra"><span class="' + (l.total >= 0 ? "pos" : "neg") + '" style="width:' + pct + '%"></span></div></div>';
     });
@@ -937,7 +1008,7 @@
     h += '<h3>Finais (end games)</h3><div class="prof-linha"><div class="prof-nome"><strong>Overall dos finais</strong><small>força extra somada em todas as partidas</small></div>' +
       '<div class="prof-num ' + cls(forcaFinais) + '">' + sinal(forcaFinais) + " (" + Math.round(pctFinais) + "%)</div>" +
       '<div class="prof-barra"><span class="pos" style="width:' + pctFinais / 2 + '%"></span></div></div>';
-    h += '<p class="suave" style="margin-top:8px">O estilo Teórico também rende mais quanto mais forte for a abertura usada (veja o Repertório).</p>';
+    h += '<p class="suave" style="margin-top:8px">O estilo Teórico também rende mais quanto mais forte for a abertura usada (veja o Repertório).</p></details>';
     caixa.innerHTML = h;
   }
 
@@ -966,7 +1037,8 @@
   function mostrarEscolha(texto, opcoes, destaque) {
     const caixaTexto = document.getElementById("textoEscolha");
     caixaTexto.textContent = "";
-    if (destaque) {   // primeira frase em negrito e um pouco maior
+    caixaTexto.classList.toggle("sozinho", !destaque);   // sem título, o próprio texto fica grande
+    if (destaque) {   // título grande do aviso
       const t = document.createElement("span");
       t.className = "destaque";
       t.textContent = destaque;
@@ -986,7 +1058,10 @@
         botao.append(ic);
       }
       botao.append(opcao.texto);
+      botao.disabled = !!opcao.bloqueada;
+      if (opcao.leve) botao.className = "leve";
       botao.addEventListener("click", function () {
+        if (opcao.fica) { opcao.acao(); return; }   // não gasta a escolha
         document.getElementById("areaEscolha").classList.add("oculto");
         arquivarPartidaPendente();   // a partida que estava na tela vai para o histórico de partidas
         opcao.acao();
@@ -1422,6 +1497,19 @@
   // Joga UMA partida com o estilo escolhido. Devolve o texto para o histórico.
   // "tipo" é o tipo de partida (bullet, blitz, rápida), "corMinha" já foi sorteada antes da escolha da abertura e
   // "aberturaEscolhida" é o nome da abertura (ou "" para improvisar; undefined = o jogo escolhe sozinho).
+  function caixaPartida(r) {
+    if (!r.pos) return r.caixa || "";   // partidas salvas em versões antigas
+    const corMinha = r.corMinha;
+    const corAdv = corMinha === "brancas" ? "pretas" : "brancas";
+    const barra = function (cor, nome, rating, segundos, pais) {
+      return '<div class="barra-jog"><span class="cor-peca ' + cor + '"></span>' + bandeiraHtml(pais) + '<strong>' + esc(nome) + '</strong><span class="suave">(' + rating + ')</span>' +
+        '<span class="relogio' + (segundos <= 0 ? " zerado" : "") + '">' + formatarRelogio(segundos) + "</span></div>";
+    };
+    return '<div class="caixa-tab">' + barra(corAdv, r.adversario, r.ratingAdversario, r.pos.adv, r.pais) +
+      desenharTabuleiro(r.pos.tab, corMinha === "pretas", r.pos.rei) +
+      barra(corMinha, jogador.nome, r.pos.rating, r.pos.meu, jogador.nacionalidade) + "</div>";
+  }
+
   function jogarPartida(estilo, tipo, corMinha, aberturaEscolhida, torneio) {
     if (torneio) jogador.ratings.torneio = jogador.ratingFide;
     const modo = tipo.modo;   // bullet, blitz ou rapida: cada modo tem o seu rating
@@ -1470,8 +1558,9 @@
     const variacao = !torneio ? jogador.ratings[modo] - ratingAntigo : torneio.oficial ? kFide() * (pontos - chanceDeVitoria(jogador.ratingFide, ratingAdversario)) : 0;
 
     // Como a partida terminou, a posição final e os relógios.
-    const jogo = torneio ? gerarPartida(pontos, corMinha === "brancas", nomeAbertura || (corDaAbertura(torneio.adv.socio.abertura) !== corMinha ? torneio.adv.socio.abertura : ""), overallUsado) : null;
-    const fim = !jogo ? sortearFim(resultado, tipo) : ({ "Xeque-mate": "mate", "Abandono": "desistência", "Vitória no tempo": "tempo", "Afogamento": "afogamento", "Empate pelas regras": "repetição" })[jogo.fim] || "acordo";
+    const aberturaAdv = torneio && corDaAbertura(torneio.adv.socio.abertura) !== corMinha ? torneio.adv.socio.abertura : "";
+    const jogo = gerarPartida(pontos, corMinha === "brancas", nomeAbertura || aberturaAdv, nomeAbertura ? overallUsado : 30, forca + tipo.precisao * 15, ratingAdversario + tipo.precisao * 15, tipo.pTempo);
+    const fim = !jogo ? sortearFim(resultado, tipo) : ({ "Xeque-mate": "mate", "Abandono": "desistência", "Vitória no tempo": "tempo", "Afogamento": "afogamento", "Empate por repetição": "repetição", "Empate por falta de material": "material" })[jogo.fim] || "acordo";
     const modelo = sortear(POSICOES[fim]);
     const lances = jogo ? Math.ceil(jogo.lances.length / 2) : modelo.lances[0] + Math.floor(Math.random() * (modelo.lances[1] - modelo.lances[0] + 1));
     const corGanhadora = resultado === "vitória" ? corMinha : resultado === "derrota" ? (corMinha === "brancas" ? "pretas" : "brancas") : sortear(["brancas", "pretas"]);
@@ -1485,10 +1574,11 @@
     const alvoAdv = precisaoAlvo(ratingAdversario) - ajuste + tipo.precisao + (Math.random() * 10 - 5);
     const livroMeu = Math.min(lances - 1, overallUsado !== null ? Math.round(2 + overallUsado / 100 * 10 + Math.random() * 2) : Math.floor(Math.random() * 3));
     const livroAdv = Math.min(lances - 1, Math.round(1 + Math.random() * Math.min(6, ratingAdversario / 250)));
-    const revMeu = gerarRevisao(alvoMeu, lances, livroMeu, ratingAntigo);
-    const revAdv = gerarRevisao(alvoAdv, lances, livroAdv, ratingAdversario);
-    if (resultado === "derrota" && (fim === "mate" || fim === "desistência")) garantirCapivarada(revMeu);
-    if (resultado === "vitória" && (fim === "mate" || fim === "desistência")) garantirCapivarada(revAdv);
+    // Com o motor, a revisão conta os lances de verdade; sem internet (sem a chess.js), ela é simulada.
+    const revMeu = jogo ? jogo.rev[corMinha === "brancas" ? "w" : "b"] : gerarRevisao(alvoMeu, lances, livroMeu, ratingAntigo);
+    const revAdv = jogo ? jogo.rev[corMinha === "brancas" ? "b" : "w"] : gerarRevisao(alvoAdv, lances, livroAdv, ratingAdversario);
+    if (jogo) { /* nada a ajustar */ } else if (resultado === "derrota" && (fim === "mate" || fim === "desistência")) garantirCapivarada(revMeu);
+    if (!jogo && resultado === "vitória" && (fim === "mate" || fim === "desistência")) garantirCapivarada(revAdv);
 
     // Coisas importantes: frustração, confiança, marco de rating, lance brilhante.
     let efeito = "";
@@ -1525,14 +1615,9 @@
     const comparacao = ratingAdversario >= ratingAntigo + 150 ? " · oponente muito mais forte que você" :
       ratingAdversario <= ratingAntigo - 150 ? " · oponente muito mais fraco que você" : "";
 
-    const corAdv = corMinha === "brancas" ? "pretas" : "brancas";
-    const barra = function (cor, nome, rating, segundos, pais) {
-      return '<div class="barra-jog"><span class="cor-peca ' + cor + '"></span>' + bandeiraHtml(pais) + '<strong>' + esc(nome) + '</strong><span class="suave">(' + rating + ')</span>' +
-        '<span class="relogio' + (segundos <= 0 ? " zerado" : "") + '">' + formatarRelogio(segundos) + "</span></div>";
-    };
-    const caixa = '<div class="caixa-tab">' + barra(corAdv, adversario.nome, ratingAdversario, relogios.adv, adversario.pais) +
-      desenharTabuleiro(tab, corMinha === "pretas", reiMatado) +
-      barra(corMinha, jogador.nome, ratingAntigo, relogios.meu, jogador.nacionalidade) + "</div>";
+    // Só a posição e os relógios são guardados; o desenho é refeito quando a partida é aberta no histórico.
+    const pos = { tab: tab, rei: reiMatado, adv: relogios.adv, meu: relogios.meu, rating: ratingAntigo };
+    const caixa = caixaPartida({ pos: pos, corMinha: corMinha, adversario: adversario.nome, ratingAdversario: ratingAdversario, pais: adversario.pais });
     const html = '<div class="partida"><strong class="' + classe + '">' + resultado + "</strong> contra " + bandeiraHtml(adversario.pais) + adversario.nome + " (" + ratingAdversario + "): " +
       (torneio ? (torneio.oficial ? "rating calculado no fim do torneio" : "treino, sem rating") : sinal + variacao + " de rating") + "<br>" +
       "<strong>Como terminou:</strong> " + descFim[resultado + "-" + fim] + ".<br>" +
@@ -1554,7 +1639,7 @@
       adversario: adversario.nome, pais: adversario.pais, ratingAdversario: ratingAdversario,
       motivo: descFim[resultado + "-" + fim], frase: frase,
       corMinha: corMinha, estilo: estilo.nome, tipo: tipo.nome, modo: modo, lances: lances, abertura: abertura,
-      caixa: caixa
+      pos: pos
     };
     if (torneio) delete jogador.ratings.torneio;
     const avisoMural = registrarMural(resultado, corMinha, ratingAdversario, ratingAntigo);
@@ -1588,8 +1673,9 @@
     const s = jogador.sessao;
     s.cor = Math.random() < 0.5 ? "brancas" : "pretas";
     const daCor = Object.keys(jogador.repertorio).filter(function (n) { return corDaAbertura(n) === s.cor; });
-    if (daCor.length < 2) { escolherEstilo(undefined); return; }
     daCor.sort(function (x, y) { return overallAbertura(jogador.repertorio[y]) - overallAbertura(jogador.repertorio[x]); });
+    if (piloto) { partidaDaRotina(daCor); return; }
+    if (daCor.length < 2) { escolherEstilo(undefined); return; }
     mostrarEscolha(
       "Só aparecem as aberturas de " + s.cor + " do seu repertório.",
       daCor.map(function (n) {
@@ -1613,7 +1699,7 @@
       if (vp) extras.push("personalidade " + sinal(vp));
       if (vr) extras.push("professor " + sinal(vr));
       if (m) extras.push("ritmo " + sinal(m));
-      if (fraqueza(e.id)) extras.push("ponto fraco " + sinal(fraqueza(e.id)));
+      if (fraqueza(e.id)) extras.push((fraqueza(e.id) > 0 ? "preparo " : "ponto fraco ") + sinal(fraqueza(e.id)));
       return "• " + e.nome + ": " + e.desc + "." + (extras.length ? " (" + extras.join(", ") + ")" : "");
     }).join("\n");
     const abert = aberturaEscolhida ? "Abertura escolhida: " + aberturaEscolhida + ".\n" : (aberturaEscolhida === "" ? "Você vai improvisar a abertura.\n" : "");
@@ -1640,7 +1726,7 @@
       ab[sub.id] = Math.min(100, ab[sub.id] + (0.3 + Math.random() * 0.5) * f * (1 - ab[sub.id] / 130));
       partes.push(partida.aberturaUsada + ": " + sub.nome + " evoluiu (overall " + antes.toFixed(2) + " → " + overallAbertura(ab).toFixed(2) + ")");
     }
-    if (tipo.tilt && partida.resultado === "derrota" && jogador.humor !== "irritado" && Math.random() < tipo.tilt * (persAtual().tilt || 1)) {
+    if (tipo.tilt && partida.resultado === "derrota" && jogador.humor !== "irritado" && Math.random() < tipo.tilt * (persAtual().tilt || 1) * (temStaff("psicologo") ? 0.5 : 1)) {
       jogador.humor = "irritado";
       jogador.humorPendente = "irritado";
       partes.push("😤 perder no " + tipo.nome + " me tirou do sério (humor: irritado)");
@@ -1648,11 +1734,22 @@
     return partes;
   }
 
+  let ultimaPartida = null;   // para rever lance a lance (não vai para o salvamento)
   function jogarPartidaDaSessao(estilo, aberturaEscolhida) {
+    const s = jogador.sessao;
+    mostrarEscolha("Os dois lados estão pensando…", [], (piloto ? "⏩ Rotina: partida " : "♟️ Partida ") + (s.feitas + 1) + " de " + s.total + " em andamento");
+    setTimeout(function () { disputarPartidaDaSessao(estilo, aberturaEscolhida); }, 40);
+  }
+  function reverPartida() {
+    const u = ultimaPartida;
+    mostrarPartida(u.jogo, u.brancas, { nome: u.adv }, function () { document.getElementById("telaTorneio").remove(); }, "Voltar");
+  }
+  function disputarPartidaDaSessao(estilo, aberturaEscolhida) {
     const s = jogador.sessao;
     s.feitas += 1;
     const custo = gastarEnergia(s.tipo.energia || 5);
     const partida = jogarPartida(estilo, s.tipo, s.cor, aberturaEscolhida);
+    ultimaPartida = partida.jogo ? { jogo: partida.jogo, brancas: s.cor === "brancas", adv: partida.registro.adversario } : null;
     const efeitoModo = aplicarEfeitoDoModo(s.tipo, partida);
     s.estilos[estilo.id] = true;
     if (partida.resultado === "vitória" && s.cor === "pretas") s.vPretas = true;
@@ -1677,12 +1774,17 @@
     const s = jogador.sessao;
     if (s.feitas >= s.total) { encerrarSessao("Cheguei ao limite de partidas que pretendia jogar hoje."); return; }
     if (jogador.energia <= 0) { encerrarSessao("Fiquei sem energia e tive que parar."); return; }
+    if (piloto) {
+      if (jogador.energia < 15) encerrarSessao("O cansaço bateu e parei antes.");
+      else escolherAbertura();
+      return;
+    }
     mostrarEscolha(
       "Partida " + s.feitas + " de " + s.total + " concluída. Placar do dia: " + s.v + "V " + s.e + "E " + s.d + "D. Você pretendia jogar apenas " + s.total + " partidas hoje. Quer continuar?",
       [
         { texto: "Próxima partida (" + (s.feitas + 1) + " de " + s.total + ")", acao: escolherAbertura },
         { texto: "Parar por hoje", acao: function () { encerrarSessao("Decidi parar por hoje."); } }
-      ]
+      ].concat(ultimaPartida ? [{ texto: "Assistir a esta partida", emoji: "👀", fica: true, acao: reverPartida }] : [])
     );
   }
 
@@ -1748,6 +1850,10 @@
     ["assistidas", 15, 3, "📺", "Plateia fiel", "Assista a 15 transmissões."],
     ["especialista", 30, 5, "🔬", "Especialista", "Leve um atributo a 30."],
     ["gigante", 10, 5, "⚔️", "Pesadelo dos favoritos", "Vença 10 vezes alguém 150 pontos acima."],
+    ["fas", 1000, 3, "📣", "Revelação regional", "Chegue a 1.000 seguidores."],
+    ["fas", 25000, 9, "🤩", "Celebridade", "Chegue a 25.000 seguidores."],
+    ["patro", 1, 5, "💼", "Rosto da marca", "Assine o primeiro contrato de patrocínio."],
+    ["equipes", 1, 5, "🛡️", "Vestindo a camisa", "Passe na peneira de uma equipe."],
     ["partidas", 500, 5, "🕰️", "Veterano", "Jogue 500 partidas."],
     ["topo", 1500, 5, "🛰️", "Força da internet", "Chegue a 1500 em algum modo."],
     ["topo", 2000, 9, "🌌", "Lenda online", "Chegue a 2000 em algum modo."],
@@ -1814,6 +1920,7 @@
     s.estilos = Object.keys(s.porEstilo).length;
     s.aberturas = Object.keys(jogador.repertorio).length;
     s.fide = Math.max(s.fide || 0, jogador.ratingFide);
+    s.fas = Math.max(s.fas || 0, carreira().seguidores);
     s.especialista = Math.max(jogador.atributos.abertura, jogador.atributos.tatica, jogador.atributos.finais);
     if (s.fide >= 2500 && jogador.idade < 15) s.prodigio = 1;
     if (!jogador.conq) jogador.conq = {};
@@ -1883,6 +1990,8 @@
     const oficial = dia >= DIA_ABERTO, chave = chaveMes(d) + (oficial ? "A" : "T");
     if (dia < DIA_TREINO || feitos[chave]) return false;
     feitos[chave] = true;
+    const resumo = fecharRotina();
+    movimentarElenco();
     const t = oficial ? { nome: "Aberto do Clube (oficial FIDE)", min: 800, max: 1800, aprende: 0.75 }
       : { nome: sortear(["Torneio do Recreio", "Copa do Clube", "Clássico de Sábado"]), min: jogador.ratingFide - 120, max: jogador.ratingFide + 100, aprende: 0.5 };
     const prova = PROVAS[d.getMonth()] === (oficial ? DIA_ABERTO : DIA_TREINO), barrado = oficial && escola().nota < 5;
@@ -1894,8 +2003,9 @@
         (barrado ? "📚 Sem liberação para o " : "📚 Prova no mesmo dia do ") + t.nome + ".");
       return true;
     }
-    mostrarEscolha("4 rodadas pelo sistema suíço, depois semifinais e final em melhor de 3. " + (oficial ? "Cada partida muda o seu rating FIDE. Prêmios: R$ 500, 300, 150 e 80 (1º ao 4º)." : "É treino: nenhum rating muda."),
-      [{ texto: "Participar", emoji: "♟️", acao: function () { iniciarTorneio(t, oficial); } }, { texto: "Não participar", acao: abrirDia }],
+    mostrarEscolha(resumo + "4 rodadas pelo sistema suíço, depois semifinais e final em melhor de 3. " + (oficial ? "Cada partida muda o seu rating FIDE. Prêmios: R$ 500, 300, 150 e 80 (1º ao 4º)." : "É treino: nenhum rating muda."),
+      [{ texto: "Participar", emoji: "♟️", acao: function () { iniciarTorneio(t, oficial); } },
+        { texto: "Participar e resumir as 4 rodadas", emoji: "⏩", leve: true, acao: function () { iniciarTorneio(t, oficial, true); } }, { texto: "Não participar", leve: true, acao: abrirDia }],
       (oficial ? "🏆 " : "📋 ") + "Hoje é dia do " + t.nome + ".");
     return true;
   }
@@ -1904,12 +2014,25 @@
   // Cada estilo do adversário tem um estilo que o enfrenta melhor (+10 de força para você).
   const CONTRA_ESTILO = { agressivo: "seguro", seguro: "estrategico", estrategico: "teorico", teorico: "agressivo" };
 
+  // Jeito de ser de cada um (só dá vida ao clube, não muda a força).
+  const JEITOS = ["Fala pouco e anota todos os lances.", "Comemora cada vitória como se fosse título.", "Leva lanche para dividir com todo mundo.",
+    "Odeia perder e sempre pede revanche.", "Chega cedo e arruma os tabuleiros.", "Faz piada até em posição perdida.",
+    "Pensa muito e vive no aperto do relógio.", "Joga rápido e confia no instinto.", "Estuda partidas antigas antes de dormir.",
+    "Treme quando a partida chega ao final.", "Cumprimenta todos, mas não perdoa no tabuleiro.", "Conhece a história de todos os campeões."];
+  function novoJeito() {   // sorteia entre os jeitos menos usados, para as pessoas não ficarem parecidas
+    const usos = JEITOS.map(function (j) { return (jogador.elenco || []).filter(function (s) { return s.jeito === j; }).length; });
+    const menor = Math.min.apply(null, usos);
+    return sortear(JEITOS.filter(function (j, i) { return usos[i] === menor; }));
+  }
+  // Bônus de quem já tem no repertório a abertura que o adversário vai usar.
+  const BONUS_PREPARO = 5;
+
   function novoSocio(rating, visitante) {
     const lista = jogador.elenco || [];
     let nome, i;
     do { i = Math.floor(Math.random() * NOMES_T.length); nome = NOMES_T[i] + " " + sortear(SOBRENOMES_T); }
     while (lista.some(function (s) { return s.nome === nome; }));
-    return { nome: nome, genero: i < 12 ? "m" : "f", visitante: visitante, rating: Math.round(rating), mudou: 0, talento: Math.floor(Math.random() * 9) - 2,
+    return { nome: nome, genero: i < 12 ? "m" : "f", visitante: visitante, rating: Math.round(rating), inicioMes: Math.round(rating), jeito: novoJeito(), talento: Math.floor(Math.random() * 9) - 2,
       estilo: sortear(ESTILOS).id, abertura: sortear(Object.keys(LANCES_ABERTURA)), h: { v: 0, e: 0, d: 0, ultima: "" } };
   }
 
@@ -1920,7 +2043,72 @@
       for (let i = 0; i < 20; i++) jogador.elenco.push(novoSocio(680 + Math.random() * 320, false));
       for (let i = 0; i < 12; i++) jogador.elenco.push(novoSocio(850 + i * 80 + Math.random() * 50, true));
     }
+    const mes = chaveMes(jogador.data), virou = jogador.elencoMes !== mes;
+    jogador.elenco.forEach(function (s) {
+      if (!s.jeito) s.jeito = novoJeito();   // carreiras salvas antes desta versão
+      if (virou || s.inicioMes === undefined) s.inicioMes = s.rating;
+    });
+    jogador.elencoMes = mes;
     return jogador.elenco;
+  }
+
+  function mudarRatingSocio(s, delta) {
+    const novo = Math.round(s.rating + delta);
+    s.rating = s.visitante ? Math.min(1800, Math.max(800, novo)) : Math.max(100, novo);
+  }
+
+  // Antes de cada torneio, os sócios jogam 3 partidas entre si: quem vence sobe e quem perde cai, mesmo sem você.
+  function movimentarElenco() {
+    const longe = function (s) { return Math.abs(s.rating - jogador.ratingFide); };
+    const saem = elenco().filter(function (s) { return !s.visitante && !(s.h.v + s.h.e + s.h.d); }).sort(function (a, b) { return longe(b) - longe(a); });
+    const demais = elenco().filter(function (s) { return !s.visitante; }).length - 36;
+    if (demais > 0) jogador.elenco = jogador.elenco.filter(function (s) { return saem.slice(0, demais).indexOf(s) < 0; });
+    [false, true].forEach(function (visitante) {
+      const grupo = elenco().filter(function (s) { return !!s.visitante === visitante; });
+      for (let rodada = 0; rodada < 3; rodada++) {
+        const ordem = grupo.map(function (s) { return { s: s, n: s.rating + Math.random() * 150 }; })
+          .sort(function (a, b) { return a.n - b.n; }).map(function (x) { return x.s; });
+        for (let i = 0; i + 1 < ordem.length; i += 2) {
+          const a = ordem[i], b = ordem[i + 1], c = calcularChances(a.rating, b.rating);
+          const res = rolarDados(c.limiarVitoria, c.limiarEmpate).resultado;
+          const d = 20 * ((res === "vitória" ? 1 : res === "empate" ? 0.5 : 0) - chanceDeVitoria(a.rating, b.rating));
+          mudarRatingSocio(a, d);
+          mudarRatingSocio(b, -d);
+        }
+      }
+      grupo.forEach(function (s) { mudarRatingSocio(s, s.talento / 2); });
+    });
+  }
+
+  function textoMes(s) {
+    const d = s.rating - s.inicioMes;
+    return d > 0 ? "subiu " + d + " este mês" : d < 0 ? "caiu " + (-d) + " este mês" : "estável este mês";
+  }
+  function plural(n, um, varios) { return n + " " + (n === 1 ? um : varios); }
+  function textoRetrospecto(s) {
+    if (!(s.h.v + s.h.e + s.h.d)) return "vocês ainda não se enfrentaram.";
+    return "você " + plural(s.h.v, "vitória", "vitórias") + ", " + (s.genero === "f" ? "ela " : "ele ") + s.h.d +
+      (s.h.e ? ", " + plural(s.h.e, "empate", "empates") : "") + ". " + s.h.ultima;
+  }
+  function temPreparo(s, minhaCor) { return corDaAbertura(s.abertura) !== minhaCor && !!jogador.repertorio[s.abertura]; }
+  function pedeRevanche(s) { return /superado|perdeu|eliminou|venceu você/.test(s.h.ultima); }
+
+  // Aba Clube: mural, rival e todos os sócios.
+  function renderClube() {
+    const todos = elenco().slice().sort(function (a, b) { return b.rating - a.rating; }), r = rival();
+    const linha = function (s) {
+      const d = s.rating - s.inicioMes;
+      return '<li class="socio"><div><strong>' + esc(s.nome) + (s === r ? " 🔥" : "") + "</strong><small>" + s.jeito + "</small>" +
+        "<small>Estilo " + estiloPorId(s.estilo).nome + " · " + s.abertura + "</small><small>Retrospecto: " + textoRetrospecto(s) + "</small></div>" +
+        '<div class="socio-rating">' + s.rating + '<small class="' + (d > 0 ? "vitoria" : d < 0 ? "derrota" : "") + '">' + (d > 0 ? "▲ " + d : d < 0 ? "▼ " + (-d) : "=") + "</small></div></li>";
+    };
+    const lista = function (visitante) { return "<ul>" + todos.filter(function (s) { return !!s.visitante === visitante; }).map(linha).join("") + "</ul>"; };
+    document.getElementById("painelClube").innerHTML = "<h2>Clube de xadrez</h2>" + htmlMural() +
+      '<div class="ficha"><div class="ficha-nome">🔥 ' + (r ? "Seu rival: " + esc(r.nome) : "Seu rival") + "</div>" +
+      (r ? "<p>Rating " + r.rating + ", " + textoMes(r) + ". Estilo " + estiloPorId(r.estilo).nome + ", " + r.abertura + ".</p><p>Retrospecto: " + textoRetrospecto(r) + "</p>"
+        : "<p>Você ainda não tem um. Quem mais jogar contra você nos torneios (pelo menos 3 partidas) vira o seu rival.</p>") + "</div>" +
+      '<h2>Sócios do clube</h2><p class="suave">Seus adversários nos torneios dos dias 10 e 24 saem daqui. ▲ e ▼ mostram quanto o rating mudou neste mês. Seu FIDE: <strong>' + jogador.ratingFide + "</strong>.</p>" + lista(false) +
+      '<h2 style="margin-top:20px">Visitantes do Aberto</h2><p class="suave">Aparecem só no torneio do dia 24 e costumam ser mais fortes.</p>' + lista(true);
   }
 
   // Os 7 adversários saem do elenco. Treino: sócios perto do seu rating. Aberto: 3 sócios e 4 visitantes (800 a 1800).
@@ -1944,24 +2132,23 @@
     return n(r) >= 3 ? r : null;
   }
 
-  function fichaAdversario(adv) {
-    const s = adv.socio, estilo = ESTILOS.filter(function (e) { return e.id === s.estilo; })[0];
-    const contra = ESTILOS.filter(function (e) { return e.id === CONTRA_ESTILO[s.estilo]; })[0];
-    return "<div class='ficha'><b>" + esc(s.nome) + "</b>" + (rival() === s ? " 🔥 Seu rival" : "") + (s.visitante ? " (visitante)" : "") +
-      "<br>Rating " + s.rating + (s.mudou ? " (" + fmtSinal(s.mudou) + " no último torneio)" : "") +
-      "<br>Estilo " + estilo.nome + ", gosta de " + s.abertura + "." + (contra ? "<br>Dica: contra esse estilo, " + contra.nome + " dá +10 de força." : "") +
-      "<br>Retrospecto: você " + (s.h.v) + " × " + s.h.d + (s.h.e ? ", " + s.h.e + " empate(s)" : "") + ". " + s.h.ultima + "</div>";
+  function fichaAdversario(adv, minhaCor) {
+    const s = adv.socio, contra = ESTILOS.filter(function (e) { return e.id === CONTRA_ESTILO[s.estilo]; })[0];
+    const usa = corDaAbertura(s.abertura) !== minhaCor;   // só joga a favorita quando está com a cor dela
+    return "<div class='ficha'><div>Próximo adversário" + (s.visitante ? " (visitante)" : "") + ":</div><div class='ficha-nome'>" + esc(s.nome) + "</div>" +
+      "<p><b>Rating " + s.rating + "</b>, " + textoMes(s) + "." + (rival() === s ? " 🔥 <b>Seu rival!</b>" : "") + "</p><p>" + s.jeito + "</p>" +
+      "<p>Estilo <b>" + estiloPorId(s.estilo).nome + "</b>. Abertura favorita: <b>" + s.abertura + "</b>" + (usa ? "." : " (não nesta partida, por causa da cor).") + "</p>" +
+      (contra ? "<p>💡 Contra esse estilo, jogar no " + contra.nome + " dá +10 de força.</p>" : "") +
+      (usa ? "<p>📖 Se você improvisar, a partida entra nessa abertura. " + (temPreparo(s, minhaCor) ? "Você a conhece: +" + BONUS_PREPARO + " de força." : "Você ainda não a conhece.") + "</p>" : "") +
+      (forcaDaFama() ? "<p>📣 " + (forcaDaFama() > 0 ? "A torcida está com você: " : "A fama pesa contra você: ") + fmtSinal(forcaDaFama()) + " de força.</p>" : "") +
+      "<p>Retrospecto: " + textoRetrospecto(s) + "</p>" + (pedeRevanche(s) ? "<p class='ficha-revanche'>⚔️ É a sua chance de revanche!</p>" : "") + "</div>";
   }
 
   // No fim do torneio, o rating dos adversários muda conforme os resultados (e um pouco pelo talento de cada um).
   function evoluirElenco() {
     T.js.forEach(function (j) {
       if (j.eu) return;
-      const antes = j.socio.rating;
-      let novo = Math.round(antes + j.d + j.socio.talento);
-      if (j.socio.visitante) novo = Math.min(1800, Math.max(800, novo));
-      j.socio.rating = Math.max(100, novo);
-      j.socio.mudou = j.socio.rating - antes;
+      mudarRatingSocio(j.socio, j.d + j.socio.talento);
     });
   }
 
@@ -1982,9 +2169,12 @@
     if (!jogador.mural || jogador.mural.semana !== semana) jogador.mural = { semana: semana, id: semana % DESAFIOS.length, prog: 0 };
     return jogador.mural;
   }
-  function textoMural() {
-    const m = mural(), d = DESAFIOS[m.id];
-    return "📌 Mural do clube: " + d.texto + (m.prog >= d.meta ? " ✅ cumprido" : " (" + m.prog + "/" + d.meta + ") · prêmio R$ 20 e +10 de energia");
+  function htmlMural(extra) {
+    const m = mural(), d = DESAFIOS[m.id], ok = m.prog >= d.meta;
+    return '<div class="mural' + (ok ? " cumprido" : "") + '"><h3>📌 Mural do clube: desafio da semana</h3>' +
+      '<p class="mural-desafio">' + d.texto + "</p>" +
+      '<div class="barra" role="progressbar" aria-label="Progresso do desafio" aria-valuemin="0" aria-valuemax="' + d.meta + '" aria-valuenow="' + m.prog + '"><div style="width:' + Math.min(100, m.prog / d.meta * 100) + '%"></div></div>' +
+      "<p>" + (ok ? "✅ <b>Cumprido!</b> Na segunda-feira tem desafio novo." : "Progresso: <b>" + m.prog + " de " + d.meta + "</b> · Vale até domingo · Prêmio: <b>R$ 20 e +10 de energia</b>") + "</p>" + (extra || "") + "</div>";
   }
   function registrarMural(res, cor, adv, eu) {
     const m = mural(), d = DESAFIOS[m.id];
@@ -2060,12 +2250,12 @@
     }).join("") + "</table><details><summary>Ver os pontos da fase suíça</summary>" + tabelaHtml() + "</details>";
   }
 
-  function iniciarTorneio(t, oficial) {
+  function iniciarTorneio(t, oficial, rapido) {
     const js = [{ nome: jogador.nome, eu: true, rating: jogador.ratingFide }].concat(sortearParticipantes(t, oficial).map(function (x) {
       return { nome: x.nome, rating: x.rating, socio: x, d: 0 };
     }));
     js.forEach(function (j) { j.pts = 0; j.v = 0; j.jogos = []; });
-    T = { t: t, oficial: oficial, js: js, rodada: 1, fase: "suico", delta: 0, pendente: 0, esperado: 0, regs: [], res: { v: 0, e: 0, d: 0 }, antes: fotoHabilidades() };
+    T = { t: t, oficial: oficial, js: js, rodada: 1, fase: "suico", delta: 0, pendente: 0, esperado: 0, regs: [], res: { v: 0, e: 0, d: 0 }, antes: fotoHabilidades(), rapido: !!rapido };
     novaRodada();
   }
 
@@ -2151,6 +2341,7 @@
   }
 
   function fase(nome, pares) {
+    T.rapido = false;   // daqui em diante você decide cada partida
     if (nome === "Semifinais") T.semis = pares; else T.finalistas = pares[0];
     const par = pares.filter(function (p) { return p[0].eu || p[1].eu; })[0];
     const outras = pares.filter(function (p) { return p !== par; }).map(function (p) { return serieSimulada(p[0], p[1]); });
@@ -2173,7 +2364,7 @@
         }
         const vencedor = meu > dele ? T.js[0] : adv;
         const onde = nome === "Final" ? "na final" : "na semifinal";
-        adv.socio.h.ultima = meu > dele ? "Na última série, você venceu " + onde + "." : "Na última série, você foi superado " + onde + ".";
+        adv.socio.h.ultima = meu > dele ? "Na última série, você venceu " + onde + "." : "Na última, " + (adv.socio.genero === "f" ? "ela" : "ele") + (nome === "Final" ? " venceu você " : " eliminou você ") + onde + ".";
         if (nome === "Final") return encerrarTorneio(vencedor, adv);
         T.semifinalista = true;
         fase("Final", [[vencedor, outras[0].v]]);
@@ -2181,83 +2372,402 @@
     });
   }
 
-  // Partida lance a lance com as regras completas (biblioteca chess.js). O resultado vem das chances de rating;
-  // quem vence escolhe lances melhores, quem perde erra mais.
+  // Partidas lance a lance: as regras são da biblioteca chess.js e os lances, do motor abaixo.
   const VALOR = { p: 1, n: 3, b: 3.2, r: 5, q: 9, k: 0 };
-  function material(jogo) {
-    let s = 0;
-    jogo.board().forEach(function (l) { l.forEach(function (c) { if (c) s += (c.color === "w" ? 1 : -1) * VALOR[c.type]; }); });
-    return s;
-  }
-  // Hábitos de um jogador de verdade: desenvolver, rocar, não repetir lance à toa, simplificar quando está na frente.
-  function bomSenso(m, numero, saldo, anterior) {
-    let n = 0;
-    const abertura = numero < 13;
-    if (anterior && m.from === anterior.to && m.to === anterior.from) n -= 2.5;          // ir e voltar
-    if (abertura && anterior && m.from === anterior.to && !m.captured) n -= 1;            // mexer de novo a mesma peça
-    if (abertura && (m.piece === "q" || m.piece === "r") && !m.captured) n -= 1.2;        // dama e torre cedo demais
-    if (abertura && m.piece === "p" && /[abgh]/.test(m.from[0]) && !m.captured) n -= 0.8; // peões da ponta na abertura
-    if ((m.piece === "n" && /[ah]/.test(m.to[0])) && !m.captured) n -= 0.8;               // cavalo na borda
-    if (!abertura && m.piece === "p") n += 0.3 + (/[67]/.test(m.color === "w" ? m.to[1] : String(9 - m.to[1])) ? 1.2 : 0);  // avançar peões
-    if (m.captured && saldo >= 3 && VALOR[m.captured] >= VALOR[m.piece]) n += 1;          // trocar quando está ganhando
-    return n;
-  }
 
-  function escolherLance(jogo, erro, anterior) {
-    const numero = +jogo.fen().split(" ")[5], saldo = material(jogo) * (jogo.turn() === "w" ? 1 : -1);
-    const cand = jogo.moves({ verbose: true }).map(function (m) {
-      let n = (m.captured ? VALOR[m.captured] * 2 : 0) + (m.promotion === "q" ? 16 : 0) + (m.san.indexOf("+") >= 0 ? 0.6 : 0) + (/[de][45]/.test(m.to) ? 0.8 : 0)
-        + (+jogo.fen().split(" ")[5] < 11 && /[nb]/.test(m.piece) && /[18]/.test(m.from) ? 1 : 0) + (m.flags.match(/[kq]/) ? 2 : 0) + (m.piece === "k" ? -0.8 : 0);
-      return { m: m, n: n + bomSenso(m, numero, saldo, anterior) + Math.random() * erro };
-    }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
-    cand.forEach(function (c) {
-      if (c.m.san.indexOf("#") >= 0) { c.n += 1000; return; }
-      jogo.move(c.m.san);
-      const resp = jogo.moves({ verbose: true });
-      if (resp.some(function (r) { return r.san.indexOf("#") >= 0; })) c.n -= 500;
-      if (resp.some(function (r) { return r.to === c.m.to; })) c.n -= VALOR[c.m.piece] * 2;
-      if (jogo.in_stalemate()) c.n -= 30;
-      jogo.undo();
-    });
-    return cand.sort(function (a, b) { return b.n - a.n; })[0].m.san;
-  }
-  // Primeiros lances de cada abertura do repertório, na notação usada pela chess.js.
-  const LANCES_ABERTURA = {
-    "Abertura Italiana": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6",
-    "Ruy López": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7",
-    "Gambito da Dama": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O",
-    "Sistema Londres": "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6",
-    "Gambito do Rei": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6",
-    "Defesa Siciliana": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
-    "Defesa Francesa": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7",
-    "Defesa Caro-Kann": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6"
-  };
+  // ---------- MOTOR DE XADREZ (a "IA" que joga as partidas) ----------
+  // Pensa alguns lances à frente (busca alfa-beta), avalia a posição e devolve uma nota para cada lance possível,
+  // em centésimos de peão, do ponto de vista de quem joga. O rating decide quanto cada jogador enxerga dessas notas.
+  const Motor = (function () {
+    const P = 1, C = 2, B = 3, T = 4, D = 5, R = 6, MATE = 30000;
+    const VAL = [0, 100, 320, 330, 500, 900, 0], LETRA = " pnbrqk";
+    // Bônus por casa (visto das brancas, da 8ª para a 1ª fileira). O rei tem uma tabela para o final.
+    const TAB = [null,
+      [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,22,22,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-22,-22,10,10,5, 0,0,0,0,0,0,0,0],
+      [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+      [-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+      [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,8,8,5,0,0],
+      [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+      [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]];
+    const REI_FINAL = [-50,-40,-30,-20,-20,-30,-40,-50, -30,-20,-10,0,0,-10,-20,-30, -30,-10,20,30,30,20,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,20,30,30,20,-10,-30, -30,-30,0,0,0,0,-30,-30, -50,-30,-30,-30,-30,-30,-30,-50];
+    const DIR = { 2: [-33, -31, -18, -14, 14, 18, 31, 33], 3: [-17, -15, 15, 17], 4: [-16, -1, 1, 16], 5: [-17, -16, -15, -1, 1, 15, 16, 17], 6: [-17, -16, -15, -1, 1, 15, 16, 17] };
+    // casas: 0 = a8 ... 119 = h1 (formato 0x88). Peças brancas são positivas e pretas, negativas.
+    const t = new Int8Array(128), rei = [0, 0];
+    let vez, roque, ep, nos, limite, parou, histo = new Int32Array(128 * 128), killers = [];
 
-  function gerarPartida(pts, brancas, abertura, overall) {
-    // quanto maior o overall da abertura, mais lances da teoria entram na partida (de 6 a 10)
-    const teoria = (LANCES_ABERTURA[abertura] || "").split(" ").filter(Boolean).slice(0, 6 + Math.floor((overall || 0) / 10));
-    if (typeof Chess === "undefined") return null;
-    const vence = pts === 0.5 ? null : (pts === 1) === brancas ? "w" : "b";
-    let ultima;
-    for (let t = 0; t < 2; t++) {
-      const jogo = new Chess(), posicoes = [jogo.fen()], lances = [], vistas = {}, anterior = {};
-      let fim = "";
-      while (!fim) {
-        const lance = lances.length, vez = jogo.turn();
-        const san = teoria[lance] || escolherLance(jogo, !vence ? 2 : vez === vence ? 1.2 : 5, anterior[vez]);
-        anterior[vez] = jogo.move(san);
-        lances.push(san);
-        const pos = jogo.fen().split(" ").slice(0, 4).join(" ");
-        vistas[pos] = (vistas[pos] || 0) + 1;
-        posicoes.push(jogo.fen());
-        const saldo = material(jogo) * (vence === "b" ? -1 : 1);
-        if (jogo.in_checkmate()) fim = vez === vence ? "Xeque-mate" : "x";
-        else if (vistas[pos] >= 3 || jogo.in_stalemate() || jogo.insufficient_material() || +jogo.fen().split(" ")[4] >= 100) fim = vence ? "x" : jogo.in_stalemate() ? "Afogamento" : "Empate pelas regras";
-        else if (vence && lance > 40 && saldo >= 6) fim = "Abandono";
-        else if (!vence && lance > 44 && Math.abs(saldo) <= 3) fim = "Empate por acordo";
-        else if (lance >= 110) fim = "x";
+    function ler(fen) {
+      const f = fen.split(" ");
+      t.fill(0);
+      let c = 0;
+      for (const ch of f[0]) {
+        if (ch === "/") c += 8;
+        else if (ch >= "1" && ch <= "8") c += +ch;
+        else { const p = LETRA.indexOf(ch.toLowerCase()), br = ch !== ch.toLowerCase(); t[c] = br ? p : -p; if (p === R) rei[br ? 0 : 1] = c; c++; }
       }
-      ultima = { abertura: teoria.length ? abertura : "", teoria: teoria.length, vencedor: vence, posicoes: posicoes, lances: lances, fim: fim };
+      vez = f[1] === "w" ? 1 : -1;
+      roque = (f[2].includes("K") ? 1 : 0) | (f[2].includes("Q") ? 2 : 0) | (f[2].includes("k") ? 4 : 0) | (f[2].includes("q") ? 8 : 0);
+      ep = f[3] === "-" ? -1 : casa(f[3]);
+    }
+    function casa(s) { return (8 - s[1]) * 16 + s.charCodeAt(0) - 97; }
+    function nomeCasa(c) { return String.fromCharCode(97 + (c & 7)) + (8 - (c >> 4)); }
+
+    function atacada(c, por) {   // a casa c é atacada pelo lado "por"?
+      let a = c + 15 * por, b = c + 17 * por;
+      if (!(a & 0x88) && t[a] === P * por) return true;
+      if (!(b & 0x88) && t[b] === P * por) return true;
+      for (const d of DIR[2]) { a = c + d; if (!(a & 0x88) && t[a] === C * por) return true; }
+      for (let i = 0; i < 8; i++) {
+        const d = DIR[5][i], reta = d === 1 || d === -1 || d === 16 || d === -16;
+        a = c + d;
+        if (!(a & 0x88) && t[a] === R * por) return true;
+        while (!(a & 0x88)) {
+          const p = t[a];
+          if (p) { if (p === D * por || p === (reta ? T : B) * por) return true; break; }
+          a += d;
+        }
+      }
+      return false;
+    }
+
+    // Um lance é um número só: de | para << 7 | promoção << 14 | capturada << 17
+    function gerar(soCapturas) {
+      const l = [], frente = -16 * vez;
+      const por = function (de, para, promo) { l.push(de | para << 7 | promo << 14 | Math.abs(t[para]) << 17); };
+      for (let c = 0; c < 120; c++) {
+        if (c & 0x88) { c += 7; continue; }
+        const p = t[c] * vez;
+        if (p <= 0) continue;
+        if (p === P) {
+          const fim = vez === 1 ? 0 : 7, ini = vez === 1 ? 6 : 1;
+          let a = c + frente;
+          if (!t[a]) {
+            if (a >> 4 === fim) { por(c, a, D); if (!soCapturas) { por(c, a, C); por(c, a, T); por(c, a, B); } }
+            else if (!soCapturas) { por(c, a, 0); if (c >> 4 === ini && !t[a + frente]) por(c, a + frente, 0); }
+          }
+          for (const lado of [-1, 1]) {
+            a = c + frente + lado;
+            if (a & 0x88) continue;
+            if (t[a] * vez < 0) { if (a >> 4 === fim) { por(c, a, D); if (!soCapturas) por(c, a, C); } else por(c, a, 0); }
+            else if (a === ep) l.push(c | a << 7 | P << 17);
+          }
+          continue;
+        }
+        for (const d of DIR[p]) {
+          let a = c + d;
+          while (!(a & 0x88)) {
+            const q = t[a] * vez;
+            if (q > 0) break;
+            if (q < 0) { por(c, a, 0); break; }
+            if (!soCapturas) por(c, a, 0);
+            if (p === C || p === R) break;
+            a += d;
+          }
+        }
+        if (p === R && !soCapturas) {
+          const k = vez === 1 ? 1 : 4, q = vez === 1 ? 2 : 8;
+          if (roque & k && !t[c + 1] && !t[c + 2] && !atacada(c, -vez) && !atacada(c + 1, -vez)) por(c, c + 2, 0);
+          if (roque & q && !t[c - 1] && !t[c - 2] && !t[c - 3] && !atacada(c, -vez) && !atacada(c - 1, -vez)) por(c, c - 2, 0);
+        }
+      }
+      return l;
+    }
+
+    function perdeRoque(c) { return c === 116 ? 3 : c === 119 ? 1 : c === 112 ? 2 : c === 4 ? 12 : c === 7 ? 4 : c === 0 ? 8 : 0; }
+    // Faz o lance; devolve o que é preciso para desfazer, ou null se deixar o próprio rei em xeque.
+    function fazer(m) {
+      const de = m & 127, para = m >> 7 & 127, promo = m >> 14 & 7, p = t[de], q = Math.abs(p);
+      const u = { p: p, c: t[para], roque: roque, ep: ep, passant: -1 };
+      t[para] = promo ? promo * vez : p;
+      t[de] = 0;
+      if (q === P && para === ep) { u.passant = para + 16 * vez; t[u.passant] = 0; }
+      ep = q === P && Math.abs(para - de) === 32 ? (de + para) / 2 : -1;
+      if (q === R) {
+        rei[vez === 1 ? 0 : 1] = para;
+        if (para - de === 2) { t[para - 1] = t[para + 1]; t[para + 1] = 0; }
+        else if (de - para === 2) { t[para + 1] = t[para - 2]; t[para - 2] = 0; }
+      }
+      roque &= ~(perdeRoque(de) | perdeRoque(para));
+      vez = -vez;
+      if (atacada(rei[vez === 1 ? 1 : 0], vez)) { desfazer(m, u); return null; }
+      return u;
+    }
+    function desfazer(m, u) {
+      const de = m & 127, para = m >> 7 & 127;
+      vez = -vez;
+      t[de] = u.p; t[para] = u.c;
+      if (u.passant >= 0) t[u.passant] = -P * vez;
+      if (Math.abs(u.p) === R) {
+        rei[vez === 1 ? 0 : 1] = de;
+        if (para - de === 2) { t[para + 1] = t[para - 1]; t[para - 1] = 0; }
+        else if (de - para === 2) { t[para - 2] = t[para + 1]; t[para + 1] = 0; }
+      }
+      roque = u.roque; ep = u.ep;
+    }
+
+    // Nota da posição parada: material, casas boas, peões passados e dobrados, par de bispos e segurança do rei.
+    const peoes = [new Int8Array(10), new Int8Array(10)], ponta = [new Int8Array(10), new Int8Array(10)];
+    function avaliarParado() {
+      let mat = 0, meio = 0, fase = 0, final = 0;
+      const soma = [0, 0], bispos = [0, 0], torres = [];
+      peoes[0].fill(0); peoes[1].fill(0); ponta[0].fill(7); ponta[1].fill(0);
+      const pe = [];
+      for (let c = 0; c < 120; c++) {
+        if (c & 0x88) { c += 7; continue; }
+        const p = t[c];
+        if (!p) continue;
+        const s = p > 0 ? 1 : -1, q = p * s, l = s === 1 ? 0 : 1, i = (c >> 4) * 8 + (c & 7), k = s === 1 ? i : i ^ 56;
+        mat += s * VAL[q]; soma[l] += VAL[q];
+        if (q === R) { meio += s * TAB[6][k]; final += s * REI_FINAL[k]; continue; }
+        meio += s * TAB[q][k]; final += s * (q === P ? (6 - (k >> 3)) * 8 : TAB[q][k]);
+        if (q === P) { const f = (c & 7) + 1; peoes[l][f]++; pe.push(c); if (l === 0) ponta[0][f] = Math.min(ponta[0][f], c >> 4); else ponta[1][f] = Math.max(ponta[1][f], c >> 4); }
+        else fase += q === D ? 4 : q === T ? 2 : 1;
+        if (q === B) bispos[l]++;
+        if (q === T) torres.push(c);
+      }
+      for (const c of pe) {
+        const s = t[c], l = s === 1 ? 0 : 1, f = (c & 7) + 1, y = c >> 4, o = 1 - l;
+        let livre = true;
+        for (let g = f - 1; g <= f + 1; g++) {
+          if (g < 1 || g > 8 || !peoes[o][g]) continue;
+          // existe peão inimigo à frente nesta coluna ou nas vizinhas?
+          for (const d of pe) if (t[d] === -s && (d & 7) + 1 === g && (s === 1 ? d >> 4 < y : d >> 4 > y)) { livre = false; break; }
+        }
+        if (livre) { const av = s === 1 ? 6 - y : y - 1; meio += s * av * 6; final += s * (10 + av * av * 5); }
+        if (peoes[l][f] > 1) mat -= s * 8;
+        if (!peoes[l][f - 1] && !peoes[l][f + 1]) mat -= s * 12;
+      }
+      for (const c of torres) { const s = t[c] > 0 ? 1 : -1, f = (c & 7) + 1; if (!peoes[s === 1 ? 0 : 1][f]) mat += s * (peoes[s === 1 ? 1 : 0][f] ? 10 : 20); }
+      if (bispos[0] > 1) mat += 30;
+      if (bispos[1] > 1) mat -= 30;
+      for (let l = 0; l < 2; l++) {   // escudo de peões na frente do rei
+        const s = l ? -1 : 1, k = rei[l];
+        let falta = 0;
+        for (const d of [15, 16, 17]) { const a = k - d * s; if (!(a & 0x88) && t[a] !== s) falta++; }
+        meio -= s * falta * 9;
+      }
+      fase = Math.min(24, fase);
+      let n = mat + (meio * fase + final * (24 - fase)) / 24;
+      // final ganho: empurrar o rei inimigo para o canto e aproximar o próprio rei
+      if (fase <= 8 && Math.abs(soma[0] - soma[1]) >= 400) {
+        const s = soma[0] > soma[1] ? 1 : -1, f = rei[s === 1 ? 1 : 0], g = rei[s === 1 ? 0 : 1];
+        const canto = Math.max(Math.abs((f & 7) - 3.5), 0) + Math.abs((f >> 4) - 3.5), dist = Math.abs((f & 7) - (g & 7)) + Math.abs((f >> 4) - (g >> 4));
+        n += s * (canto * 12 + (14 - dist) * 6);
+      }
+      return Math.round(n * vez) + 8;
+    }
+
+    function ordenar(l, prof) {
+      const k = killers[prof] || 0, n = l.map(function (m) {
+        const cap = m >> 17 & 7;
+        return cap ? 1e6 + VAL[cap] * 10 - VAL[Math.abs(t[m & 127])] : m >> 14 & 7 ? 9e5 : m === k ? 8e5 : histo[m & 16383];
+      });
+      for (let i = 1; i < l.length; i++) {
+        const a = l[i], b = n[i];
+        let j = i - 1;
+        while (j >= 0 && n[j] < b) { l[j + 1] = l[j]; n[j + 1] = n[j]; j--; }
+        l[j + 1] = a; n[j + 1] = b;
+      }
+      return l;
+    }
+
+    function quieta(alfa, beta) {   // só capturas, para não parar a conta no meio de uma troca
+      nos++;
+      let melhor = avaliarParado();
+      if (melhor >= beta) return melhor;
+      if (melhor > alfa) alfa = melhor;
+      const base = melhor;
+      for (const m of ordenar(gerar(true), 0)) {
+        if (base + VAL[m >> 17 & 7] + (m >> 14 & 7 ? 800 : 0) + 150 < alfa) continue;
+        const u = fazer(m);
+        if (!u) continue;
+        const n = -quieta(-beta, -alfa);
+        desfazer(m, u);
+        if (n > melhor) { melhor = n; if (n > alfa) alfa = n; if (n >= beta) break; }
+      }
+      return melhor;
+    }
+    function buscar(prof, alfa, beta, ply) {
+      if (nos > limite) { parou = true; return 0; }
+      const xeque = atacada(rei[vez === 1 ? 0 : 1], -vez);
+      if (xeque && ply < 12) prof++;
+      if (prof <= 0) return quieta(alfa, beta);
+      nos++;
+      let melhor = -MATE * 2, legais = 0;
+      for (const m of ordenar(gerar(false), ply)) {
+        const u = fazer(m);
+        if (!u) continue;
+        legais++;
+        let n;
+        const calmo = !(m >> 14);
+        if (legais > 1) {
+          const corte = calmo && !xeque && prof >= 3 && legais > 5 ? 2 : 1;
+          n = -buscar(prof - corte, -alfa - 1, -alfa, ply + 1);
+          if (n > alfa && (n < beta || corte > 1)) n = -buscar(prof - 1, -beta, -alfa, ply + 1);
+        } else n = -buscar(prof - 1, -beta, -alfa, ply + 1);
+        desfazer(m, u);
+        if (parou) return 0;
+        if (n > melhor) melhor = n;
+        if (n > alfa) alfa = n;
+        if (n >= beta) { if (calmo) { killers[ply] = m; histo[m & 16383] += prof * prof; } break; }
+      }
+      return legais ? melhor : xeque ? -MATE + ply : 0;
+    }
+
+    // Todas as jogadas com a sua nota. "margem": lances piores que o melhor por mais que isso recebem só uma nota aproximada.
+    function analisar(fen, maxNos, margem) {
+      ler(fen);
+      histo.fill(0); killers = [];
+      let raiz = [];
+      for (const m of gerar(false)) {
+        const u = fazer(m);
+        if (!u) continue;
+        raiz.push({ m: m, nota: 0, visivel: -avaliarParado() });   // "visivel": o que se vê sem calcular a resposta
+        desfazer(m, u);
+      }
+      nos = 0;
+      for (let prof = 1; prof <= 12; prof++) {
+        limite = prof === 1 ? 1e9 : maxNos;
+        parou = false;
+        let melhor = -MATE * 2;
+        const notas = [];
+        for (const r of raiz) {
+          const u = fazer(r.m);
+          const n = -buscar(prof - 1, -MATE * 2, -(melhor - margem), 1);
+          desfazer(r.m, u);
+          if (parou) break;
+          notas.push(n);
+          if (n > melhor) melhor = n;
+        }
+        if (parou) break;
+        raiz.forEach(function (r, i) { r.nota = notas[i]; });
+        raiz.sort(function (a, b) { return b.nota - a.nota; });
+        if (raiz.length < 2 || Math.abs(melhor) > MATE - 100) break;
+      }
+      return raiz.map(function (r) {
+        return { from: nomeCasa(r.m & 127), to: nomeCasa(r.m >> 7 & 127), promotion: LETRA[r.m >> 14 & 7].trim() || undefined, nota: r.nota, visivel: r.visivel };
+      });
+    }
+    return { analisar: analisar, MATE: MATE };
+  })();
+
+  // Quanto mais alto o rating, menos distrações (não ver a resposta do outro) e menos imprecisão nas contas.
+  function nivelDoRating(rating) {
+    const r = Math.max(100, Math.min(2850, rating));
+    return { cego: 0.75 * Math.exp(-r / 800), ruido: 520 * Math.exp(-r / 700), nos: Math.round(900 + r * r / 1800) };
+  }
+  function normal() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); }
+
+  // O jogador escolhe um lance: "pressao" maior que 1 = erra mais que o normal; menor que 1 = está inspirado.
+  function pensarLance(lista, rating, pressao) {
+    const n = nivelDoRating(rating), distraido = Math.random() < n.cego * pressao, sigma = n.ruido * pressao;
+    let melhor = null, alto = -Infinity;
+    lista.forEach(function (l) {
+      const visto = distraido && l.nota < Motor.MATE - 3 ? l.visivel : Math.max(-3000, Math.min(3000, l.nota)) + (l.nota >= Motor.MATE - 3 ? 5000 : 0);
+      const v = visto + normal() * sigma;
+      if (v > alto) { alto = v; melhor = l; }
+    });
+    return melhor;
+  }
+
+  // Livro de aberturas: linhas principais e variantes de cada abertura do repertório.
+  const LANCES_ABERTURA = {
+    "Abertura Italiana": ["e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8", "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 O-O O-O d6 Re1 a5 Nbd2 Be6", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4"],
+    "Ruy López": ["e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7", "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 h6", "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bg4"],
+    "Gambito da Dama": ["d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7", "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 dxc5 Bxc5"],
+    "Sistema Londres": ["d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7", "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O"],
+    "Gambito do Rei": ["e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5", "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4 O-O", "e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4 Bb6 Nc3 O-O"],
+    "Defesa Siciliana": ["e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8", "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5", "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6"],
+    "Defesa Francesa": ["e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5", "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7", "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5"],
+    "Defesa Caro-Kann": ["e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6", "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7", "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7"]
+  };
+  // Começos comuns de quem está improvisando.
+  const LANCES_IMPROVISO = ["e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7", "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O", "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6",
+    "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O", "e4 g6 d4 Bg7 Nc3 d6 Nf3 Nf6", "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4", "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6"];
+
+  // Chance de vitória (0 a 100) para uma nota em centésimos de peão, e a categoria do lance pela chance que ele jogou fora.
+  function pctVitoria(cp) { return 100 / (1 + Math.exp(-0.00368 * Math.max(-3000, Math.min(3000, cp)))); }
+  function classificarLance(lista, escolhido, erroAnterior, sacrificio) {
+    const melhor = lista[0], perda = pctVitoria(melhor.nota) - pctVitoria(escolhido.nota);
+    if (perda < 0.5) {
+      if (sacrificio && escolhido.nota > 60 && lista.length > 5) return "brilhante";
+      return lista[1] && pctVitoria(melhor.nota) - pctVitoria(lista[1].nota) > 12 && lista.length > 3 ? "otimo" : "melhor";
+    }
+    if (perda < 3) return "excelente";
+    if (perda < 7) return "bom";
+    if (perda < 13) return "imprecisao";
+    if (erroAnterior && pctVitoria(melhor.nota) > 65) return "chance";   // o outro errou e eu não aproveitei
+    return perda < 25 ? "erro" : "capivarada";
+  }
+
+  // Sacrifício: a peça foi para uma casa onde pode ser tomada por algo bem mais barato (ou pelo rei), sem ganhar o valor de volta.
+  function ehSacrificio(jogo, m, feito) {
+    const valor = VALOR[feito.piece];
+    if (valor < 3 || valor - (VALOR[feito.captured] || 0) < 2) return false;
+    return jogo.moves({ verbose: true }).some(function (x) { return x.to === m.to && (x.piece === "k" || VALOR[x.piece] <= valor - 2); });
+  }
+
+  // Joga a partida inteira. O resultado (pts) já vem decidido pelas chances de rating; o motor escolhe os lances no nível
+  // de cada um e, quando a partida foge do resultado, um lado sente a pressão e erra mais. pts = null: partida livre.
+  function gerarPartida(pts, brancas, abertura, overall, ratingMeu, ratingAdv, pTempo) {
+    if (typeof Chess === "undefined") return null;
+    const rW = brancas ? ratingMeu : ratingAdv, rB = brancas ? ratingAdv : ratingMeu, nivel = (rW + rB) / 2;
+    const linha = (LANCES_ABERTURA[abertura] ? sortear(LANCES_ABERTURA[abertura]) : sortear(LANCES_IMPROVISO)).split(" ");
+    const teoria = linha.slice(0, abertura ? Math.round(6 + (overall || 0) / 8 + Math.max(0, nivel) / 350) : Math.round(2 + nivel / 350));
+    const livre = pts === null, vence = livre || pts === 0.5 ? null : (pts === 1) === brancas ? "w" : "b";
+    const cairTempo = vence && Math.random() < (pTempo || 0) ? 50 + Math.floor(Math.random() * 50) : 999;
+    let ultima;
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      const jogo = new Chess(), posicoes = [jogo.fen()], avals = [20], lances = [], vistas = {}, rev = { w: {}, b: {} };
+      CATS.forEach(function (c) { rev.w[c.id] = 0; rev.b[c.id] = 0; });
+      let fim = "", aval = 20, calma = 0, perdido = 0, erroAnterior = false;
+      while (!fim) {
+        const lance = lances.length, vez = jogo.turn(), sinal = vez === "w" ? 1 : -1, r = vez === "w" ? rW : rB;
+        let san = teoria[lance], mate = false, afogado = false;
+        if (san) { jogo.move(san); rev[vez].livro++; aval = 20; }
+        else {
+          const lista = Motor.analisar(jogo.fen(), nivelDoRating(nivel).nos, 450);
+          let pressao = 1;
+          if (vence) {
+            const frente = aval * (vence === "w" ? 1 : -1), falta = Math.max(0, lance - teoria.length - 8) * 9 - frente;   // vantagem que já deveria existir
+            if (falta > 0) pressao = vez === vence ? 0.5 : 1 + Math.min(4, falta / 130);
+          } else if (!livre && Math.abs(aval) > 130) pressao = aval * sinal > 0 ? 1 + Math.min(4, Math.abs(aval) / 200) : 0.4;
+          let opcoes = lista, m = null, feito = null;
+          while (opcoes.length) {   // descarta só o lance que acabaria a partida com o resultado errado
+            m = pensarLance(opcoes, r, pressao);
+            feito = jogo.move(m);
+            san = feito.san;
+            mate = san.indexOf("#") >= 0;
+            afogado = !mate && san.indexOf("+") < 0 && jogo.in_stalemate();
+            const pos = jogo.fen().split(" ").slice(0, 4).join(" ");
+            const errado = !livre && (mate ? vez !== vence : !!vence && (afogado || jogo.insufficient_material() || (vistas[pos] || 0) >= 2));
+            if (!errado) break;
+            jogo.undo();
+            opcoes = opcoes.filter(function (x) { return x !== m; });
+            m = null;
+          }
+          if (!m) { fim = "x"; break; }
+          const cat = classificarLance(lista, m, erroAnterior, m === lista[0] && ehSacrificio(jogo, m, feito));
+          rev[vez][cat]++;
+          erroAnterior = cat === "erro" || cat === "capivarada";
+          aval = m.nota * sinal;
+        }
+        lances.push(san);
+        avals.push(aval);
+        posicoes.push(jogo.fen());
+        const fen = jogo.fen().split(" "), pos = fen.slice(0, 4).join(" ");
+        vistas[pos] = (vistas[pos] || 0) + 1;
+        const n = lances.length, frente = aval * (vence === "b" ? -1 : 1);
+        calma = Math.abs(aval) < 70 ? calma + 1 : 0;
+        perdido = frente > 500 + Math.max(0, 1800 - nivel) * 0.75 ? perdido + 1 : 0;   // quanto mais forte, mais cedo reconhece a derrota
+        if (mate) fim = "Xeque-mate";
+        else if (afogado) fim = "Afogamento";
+        else if (vistas[pos] >= 3 || jogo.insufficient_material() || +fen[4] >= 100) fim = vence ? "x" : vistas[pos] >= 3 ? "Empate por repetição" : jogo.insufficient_material() ? "Empate por falta de material" : "Empate por acordo";
+        else if (vence && n >= cairTempo && frente > -100) fim = "Vitória no tempo";
+        else if (vence && perdido >= 4 && jogo.turn() !== vence && Math.random() < 0.15 + nivel / 6000) fim = "Abandono";
+        else if (!vence && !livre && n > 50 && calma >= 10 && Math.random() < 0.12) fim = "Empate por acordo";
+        else if (n >= 200) fim = livre ? "Empate por acordo" : "x";
+      }
+      ultima = { abertura: abertura || "", teoria: teoria.length, vencedor: livre ? (fim === "Xeque-mate" ? (jogo.turn() === "w" ? "b" : "w") : null) : vence, posicoes: posicoes, lances: lances, avals: avals, rev: rev, fim: fim };
       if (fim !== "x") return ultima;
     }
     ultima.fim = vence ? "Vitória no tempo" : "Empate por acordo";
@@ -2266,6 +2776,7 @@
 
   // Sorteio/emparceiramento: os confrontos aparecem um a um antes da partida.
   function sorteio(titulo, pares, seguir) {
+    if (T.rapido) { seguir(); return; }
     telaTorneio(titulo, "<p>Sorteando os confrontos…</p><ul id='torSorteio'></ul>" + tabelaHtml(), [["Ir para a partida", seguir]]);
     const botao = document.querySelector("#telaTorneio .tor-botoes button"), lista = document.getElementById("torSorteio");
     botao.hidden = true;
@@ -2289,7 +2800,13 @@
     const estiloUltimo = ultima && ESTILOS.filter(function (e) { return e.id === ultima.estilo; })[0];
     const repetir = estiloUltimo && (ultima.abertura === "" || aberturas.indexOf(ultima.abertura) >= 0)
       ? [["🔁 Repetir: " + (ultima.abertura || "Improvisar") + " + " + estiloUltimo.nome, function () { jogar(estiloUltimo, ultima.abertura); }]] : [];
-    telaTorneio(titulo, fichaAdversario(adv) + "<p>Você joga de " + cor + ". Qual abertura quer usar?</p>", repetir.concat(aberturas.map(function (n) {
+    if (T.rapido) {
+      const nota = function (e) { return profBase(e) + (CONTRA_ESTILO[adv.socio.estilo] === e.id ? 10 : 0); };
+      aberturas.sort(function (x, y) { return overallAbertura(jogador.repertorio[y]) - overallAbertura(jogador.repertorio[x]); });
+      jogar(ESTILOS.slice().sort(function (x, y) { return nota(y) - nota(x); })[0], aberturas[0] || "");
+      return;
+    }
+    telaTorneio(titulo, fichaAdversario(adv, cor) + "<p>Você joga de " + cor + ". Qual abertura quer usar?</p>", repetir.concat(aberturas.map(function (n) {
       return [n + " (overall " + overallAbertura(jogador.repertorio[n]).toFixed(1) + ")", function () { estilo(n); }];
     }), [["Improvisar", function () { estilo(""); }]]));
 
@@ -2303,11 +2820,16 @@
     }
 
     function jogar(e, abertura) {
+      telaTorneio(titulo, "<p>♟️ " + (T.rapido ? "Rodada " + T.rodada + " de 4" : "Partida") + " em andamento. Os dois lados estão pensando…</p>", []);
+      setTimeout(function () { disputar(e, abertura); }, 40);
+    }
+
+    function disputar(e, abertura) {
       if (!jogador.ultimaEscolha) jogador.ultimaEscolha = {};
       jogador.ultimaEscolha[cor] = { abertura: abertura, estilo: e.id };
       gastarEnergia(4);
       const tipo = { modo: "torneio", nome: T.oficial ? "Torneio oficial" : "Torneio de treino", segundos: 3600, diff: 1, estilo: {}, precisao: 3, pTempo: 0.08 };
-      const partida = jogarPartida(e, tipo, cor, abertura, { adv: adv, oficial: T.oficial, bonus: CONTRA_ESTILO[adv.socio.estilo] === e.id ? 10 : 0 });
+      const partida = jogarPartida(e, tipo, cor, abertura, { adv: adv, oficial: T.oficial, bonus: (CONTRA_ESTILO[adv.socio.estilo] === e.id ? 10 : 0) + (!abertura && temPreparo(adv.socio, cor) ? BONUS_PREPARO : 0) + forcaDaFama() + (temStaff("analista") ? 6 : 0) + (jogador.legado === "garra" ? 5 : 0) });
       const pts = partida.resultado === "vitória" ? 1 : partida.resultado === "empate" ? 0.5 : 0;
       const res = pts === 1 ? "v" : pts === 0 ? "d" : "e";
       T.res[res] += 1;
@@ -2323,8 +2845,9 @@
       renderPartidas();
       renderEstatPartidas();
       const aprendeu = talvezAprender(ATRIBUTO_DA_LICAO[e.id] || sortear(Object.keys(nomesAtributos)), T.t.aprende);
-      if (fraqueza(e.id)) jogador.fraquezas[e.id] = Math.min(0, fraqueza(e.id) + 2);
+      if (fraqueza(e.id) < 0) jogador.fraquezas[e.id] = Math.min(0, fraqueza(e.id) + 2);
       atualizarPainel();
+      if (T.rapido) return depois(pts);
       const revisao = function () {
         telaTorneio("Revisão da partida", partida.html + (aprendeu ? "<p>Você aprendeu algo: +1 de atributo.</p>" : ""), [["Continuar", function () {
           if (pts !== 0 || T.caderno || !partida.jogo) return depois(pts);
@@ -2367,7 +2890,7 @@
   }
 
   function vantagem(p, i) {
-    const a = avaliar(p.posicoes[i]), m = a.total;
+    const a = avaliar(p.posicoes[i]), m = p.avals ? Math.max(-15, Math.min(15, p.avals[i] / 100)) : a.total;
     if (i === p.posicoes.length - 1) {
       if (p.vencedor === "w") return { brancas: 100, texto: "Brancas venceram" };
       if (p.vencedor === "b") return { brancas: 0, texto: "Pretas venceram" };
@@ -2381,10 +2904,10 @@
     return { brancas: pct, texto: Math.abs(m) < 1 ? "Posição equilibrada" : lado + (Math.abs(m) >= 5 ? " ganhando" : " melhor") + " (+" + Math.abs(m).toFixed(1) + (motivos.length ? ": " + motivos.join(", ") : "") + ")" };
   }
 
-  function mostrarPartida(p, brancas, adv, seguir) {
+  function mostrarPartida(p, brancas, adv, seguir, rotulo) {
     let i = 0, relogio = null;
     telaTorneio(esc(jogador.nome) + " × " + esc(adv.nome), "<div id='torBarra'><span></span></div><p id='torVant'></p><div id='torTab'></div><p id='torLance'></p>",
-      [["Pular para o fim", function () { i = p.posicoes.length - 1; desenhar(); }], ["Ver revisão", function () { seguir(); }]]);
+      [["Pular para o fim", function () { i = p.posicoes.length - 1; desenhar(); }], [rotulo || "Ver revisão", function () { seguir(); }]]);
     const botoes = document.querySelectorAll("#telaTorneio .tor-botoes button"), tabEl = document.getElementById("torTab");
     botoes[1].hidden = true;
     function desenhar() {
@@ -2472,12 +2995,15 @@
     const licao = licaoDoTorneio(lugar);
     atualizarPainel();
     const resumo = "Campeão: " + esc(campeao.nome) + ". Você ficou em " + lugar + "º" + (T.oficial ? " (rating FIDE " + (T.delta >= 0 ? "+" : "") + T.delta + ")" : " (ratings não mudaram)") + "." + (premio ? " 💰 Prêmio: R$ " + premio + "." : "") + "<br>" + licao;
+    const fama = famaDoTorneio(lugar, campeao);
     const s = contadores();
     if (!T.oficial) { s.treinos = (s.treinos || 0) + 1; if (lugar === 1) s.treinosVencidos = (s.treinosVencidos || 0) + 1; }
     else if (lugar <= 3) s.oficial = (s.oficial || 0) + 1;
     adicionarHistorico("<strong>" + formatarData(jogador.data) + ": " + T.t.nome + "</strong><br>" + resumo);
-    anotar(jogador.data, (T.oficial ? "🏆 " : "📋 ") + T.t.nome, resumo, true);
-    telaTorneio("Fim do torneio", "<p>" + resumo + "</p>" + relatorioTorneio() + "<h3>Classificação final</h3>" + tabelaFinal(ordem), [["Voltar ao clube", function () {
+    anotar(jogador.data, (T.oficial ? "🏆 " : "📋 ") + T.t.nome, resumo.replace("<br>", " "), true);
+    adicionarHistorico(fama);
+    atualizarPainel();
+    telaTorneio("Fim do torneio", "<p>" + resumo + "</p><div class='ficha'>" + fama + "</div>" + relatorioTorneio() + "<h3>Classificação final</h3>" + tabelaFinal(ordem), [["Voltar ao clube", function () {
       document.getElementById("telaTorneio").remove();
       T = null;
       jogador.proxima = "chess";
@@ -2486,14 +3012,746 @@
     }]]);
   }
 
+  // ==================== CARREIRA PÚBLICA: dinheiro, fama, rede social, patrocínios e equipes ====================
+  // Tudo fica em jogador.carreira (criado sozinho em carreiras antigas).
+  const NIVEIS_FAMA = [[0, "Rosto novo"], [50, "Promessa do bairro"], [250, "Destaque da cidade"], [1000, "Revelação regional"], [5000, "Estrela do tabuleiro"], [25000, "Celebridade"], [100000, "Lenda popular"]];
+  function carreira() {
+    if (!jogador.carreira) jogador.carreira = { seguidores: 0, imagem: 50, posts: [], manchetes: [], contratos: [], brigados: {}, equipe: null, compras: {},
+      publis: 0, postados: 0, abertos: 0, podios: 0, ultimoDilema: new Date(+jogador.data), ultimoSocial: new Date(+jogador.data) };
+    return jogador.carreira;
+  }
+  function nivelFama() { const s = carreira().seguidores; let n = 0; NIVEIS_FAMA.forEach(function (x, i) { if (s >= x[0]) n = i; }); return n; }
+  function numero(n) { return Math.round(n).toLocaleString("pt-BR"); }
+  function diasDesde(d) { return d ? Math.round((jogador.data - d) / 86400000) : 9999; }
+  function daquiA(dias) { const d = new Date(+jogador.data); d.setDate(d.getDate() + dias); return d; }
+  function semanaAtual() { return chaveSemana(jogador.data); }
+  // Os preços acompanham a idade (coisas de gente grande custam mais).
+  function preco(base) { return Math.round(base * (1 + (jogador.idade - 6) * 0.12) / 5) * 5; }
+  function mudarDinheiro(v) { jogador.dinheiro = Math.max(0, (jogador.dinheiro || 0) + v); }
+
+  // Seguidores novos: uma parte fixa e uma parte que cresce com quem já segue. Imagem boa atrai mais gente.
+  function ganharFas(base, pct) {
+    const c = carreira(), freio = Math.max(0.25, 1 - nivelFama() * 0.12) * Math.min(1, Math.pow(jogador.ratingFide / 2400, 3));
+    base *= Math.min(1, (jogador.idade - 4) / 16);   // criança pequena ainda alcança pouca gente
+    let g = (base + c.seguidores * (pct || 0) / 100 * freio) * (0.5 + c.imagem / 100) * (0.8 + Math.random() * 0.4);
+    if (temStaff("assessor")) g *= 1.15;
+    if (jogador.legado === "carisma") g *= 1.15;
+    g = Math.max(1, Math.round(g));
+    c.seguidores += g;
+    return "+" + numero(g) + (g === 1 ? " seguidor" : " seguidores");
+  }
+  function perderFas(pct) {
+    const c = carreira(), p = Math.round(c.seguidores * pct / 100);
+    c.seguidores -= p;
+    return "−" + numero(p) + " seguidores";
+  }
+  function mudarImagem(d) {
+    const c = carreira();
+    if (d < 0 && temStaff("assessor")) d = Math.ceil(d / 2);
+    c.imagem = Math.max(0, Math.min(100, c.imagem + d));
+    return "imagem " + fmtSinal(d);
+  }
+  // Mexe na proficiência de um estilo (fica somada em jogador.fraquezas, de −25 a +15).
+  function mudarProf(id, d) {
+    if (!jogador.fraquezas) jogador.fraquezas = {};
+    jogador.fraquezas[id] = Math.max(-25, Math.min(15, fraqueza(id) + d));
+    return "proficiência no " + estiloPorId(id).nome + " " + fmtSinal(d);
+  }
+  function piorEstilo() { return ESTILOS.slice().sort(function (a, b) { return fraqueza(a.id) - fraqueza(b.id); })[0].id; }
+
+  // A fama pesa nos torneios: torcida empurra (ou vaia), e quem é famoso tem as partidas estudadas pelos outros.
+  function forcaDaFama() {
+    const n = nivelFama(), im = carreira().imagem;
+    return (im >= 65 ? Math.min(8, n * 2) : im < 35 ? -n * 2 : 0) - Math.max(0, n - 3) * 2;
+  }
+
+  // Mostra o resultado de uma escolha e volta para o dia.
+  function resultado(titulo, texto) {
+    texto = maiuscula(texto);
+    adicionarHistorico("<strong>" + formatarData(jogador.data) + ": " + esc(titulo) + "</strong><br>" + esc(texto));
+    anotar(jogador.data, titulo, texto, true);
+    atualizarPainel();
+    mostrarEscolha(texto, [{ texto: "Continuar", emoji: "▶️", acao: abrirDia }], titulo);
+  }
+
+  // ---------- DILEMAS DE DINHEIRO: pagar ou arcar com a consequência ----------
+  // sim = o que acontece ao pagar; nao = a consequência de não pagar. "se" (opcional) diz quando o dilema pode aparecer.
+  const DILEMAS = [
+    { t: "♟️ Seu tabuleiro quebrou!", d: "Você tropeçou e o tabuleiro partiu ao meio, com peça voando para todo lado. Comprar um novo?", p: 50,
+      sim: function () { return "tabuleiro novo em casa! " + mudarProf("normal", 1); }, nao: function () { return "sem tabuleiro, você treinou só de cabeça e perdeu o costume das peças: " + mudarProf("normal", -4); } },
+    { t: "🎓 Curso de xadrez do mês", d: "Abriu a turma “Do peão à dama”, com aulas ao vivo e exercícios. Quer se inscrever?", p: 90,
+      sim: function () { const k = sortear(Object.keys(nomesAtributos)); return "o curso valeu cada centavo: " + somarProgresso(k, 1) + ", " + mudarProf("teorico", 3); },
+      nao: function () { return "os colegas do clube fizeram o curso e passaram na sua frente na teoria: " + mudarProf("teorico", -4); } },
+    { t: "👓 As peças estão embaçadas", d: "Você confundiu um bispo com um peão. O oculista receitou óculos novos.", p: 80,
+      sim: function () { return "agora você enxerga até o rei suando: " + mudarProf("agressivo", 2); }, nao: function () { return "forçando a vista, você perde táticas simples: " + mudarProf("agressivo", -5); } },
+    { t: "⏲️ O relógio digital pifou", d: "Seu relógio de xadrez parou no zero e não volta. Mandar consertar?", p: 40, se: function () { return jogador.itens.relogio; },
+      sim: function () { return "relógio consertado, com pilha nova. O bônus de +2 continua"; }, nao: function () { delete jogador.itens.relogio; return "você ficou sem o relógio e perdeu o bônus de +2 nas partidas rápidas"; } },
+    { t: "📓 A chuva molhou seu caderno", d: "Suas anotações de abertura viraram papa. Dá para recuperar numa gráfica.", p: 35, se: function () { return Object.keys(jogador.repertorio).length > 0; },
+      sim: function () { const n = sortear(Object.keys(jogador.repertorio)); jogador.repertorio[n].teoria = Math.min(100, jogador.repertorio[n].teoria + 3); return "caderno salvo! Relendo tudo, você melhorou a teoria da " + n + " (+3)"; },
+      nao: function () { const n = sortear(Object.keys(jogador.repertorio)), a = jogador.repertorio[n]; a.teoria = Math.max(0, a.teoria - 5); a.precisao = Math.max(0, a.precisao - 3); return "sem as anotações, você esqueceu parte da " + n + ": teoria −5 e precisão −3"; } },
+    { t: "🚌 Excursão para o torneio vizinho", d: "O clube vai de ônibus jogar um amistoso em outra cidade. Falta pagar a passagem.", p: 60,
+      sim: function () { return "viagem inesquecível, com cantoria e xadrez no banco de trás: " + mudarProf("normal", 2) + ", " + ganharFas(12, 3); },
+      nao: function () { return "todo mundo voltou cheio de histórias e você ficou sem ritmo: " + mudarProf("normal", -3) + ". Humor: irritado" + irritar(); } },
+    { t: "👕 Uniforme novo do clube", d: "O clube trocou o uniforme e a foto oficial é amanhã.", p: 40,
+      sim: function () { return "você saiu muito bem na foto: " + mudarImagem(4) + ", " + ganharFas(8, 2); }, nao: function () { return "você apareceu na foto com o uniforme antigo e virou piada: " + mudarImagem(-5); } },
+    { t: "📡 A internet caiu", d: "O roteador soltou fumaça. Sem ele, nada de treino on-line.", p: 45,
+      sim: function () { return "internet de volta, mais rápida que antes: energia +" + recuperarEnergia(8); }, nao: function () { return "dias sem jogar on-line enferrujaram seus reflexos: " + mudarProf("agressivo", -3) + ", " + mudarProf("normal", -2); } },
+    { t: "🤝 Vaquinha para um colega", d: "Um amigo do clube não consegue pagar a inscrição do torneio. Vai ajudar?", p: 25,
+      sim: function () { mudarFamilia(3); return "seu amigo jogou e agradeceu na frente de todos: " + mudarImagem(6) + ", laço familiar +3 (seus pais ficaram orgulhosos)"; },
+      nao: function () { return "a história se espalhou e o clima no clube pesou: " + mudarImagem(-5) + ", " + mudarProf("seguro", -2); } },
+    { t: "🧠 Oficina de concentração", d: "Uma especialista vai ensinar a controlar o nervosismo na hora do aperto.", p: 70,
+      sim: function () { return "respirar antes de jogar funciona mesmo: " + mudarProf(piorEstilo(), 5); }, nao: function () { return "o nervosismo continuou atrapalhando: " + mudarProf("seguro", -3) + ", " + mudarProf("estrategico", -2); } },
+    { t: "🧩 A assinatura de puzzles venceu", d: "O aplicativo de táticas pede a renovação para liberar os desafios.", p: 25,
+      sim: function () { return "cem puzzles depois: " + somarProgresso("tatica", 0.6); }, nao: function () { return "sem puzzles, a tática perdeu o fio: " + mudarProf("agressivo", -3); } },
+    { t: "💐 Aniversário de casamento dos seus pais", d: "Dá para comprar um presente bonito, se você quiser usar suas economias.", p: 35,
+      sim: function () { mudarFamilia(9); return "eles se emocionaram: laço familiar +9"; }, nao: function () { mudarFamilia(-7); return "eles disseram que não tinha problema, mas ficaram tristes: laço familiar −7"; } },
+    { t: "💻 O computador está se arrastando", d: "Cada lance demora uma vida para carregar. Trocar a peça resolve.", p: 110,
+      sim: function () { return "o computador voou: " + mudarProf("normal", 2) + ", " + mudarProf("teorico", 2); }, nao: function () { return "travando no meio das análises, você estuda pior: " + mudarProf("teorico", -4) + ", " + mudarProf("estrategico", -2); } },
+    { t: "📚 Multa da biblioteca", d: "Você esqueceu de devolver “Finais que ninguém ganha”. A multa cresceu.", p: 15,
+      sim: function () { return "multa paga e livro renovado: " + somarProgresso("finais", 0.3); }, nao: function () { return "bloquearam sua carteirinha, e lá se foram os livros de finais: " + mudarProf("estrategico", -4); } },
+    { t: "🎤 Simultânea com um mestre", d: "Um mestre vai enfrentar 20 pessoas ao mesmo tempo. Ainda há uma cadeira.", p: 65,
+      sim: function () { return "você aguentou 34 lances e o mestre apertou sua mão: " + mudarProf("estrategico", 3) + ", " + ganharFas(10, 3); }, nao: function () { return "quem foi aprendeu um plano que agora usam contra você: " + mudarProf("estrategico", -3); } },
+    // Pegadinha: aqui, dizer não é o certo.
+    { t: "🕵️ “Vire Grande Mestre em 7 dias!”", d: "Um anúncio promete o segredo que os campeões escondem. Só hoje, com desconto!", p: 55,
+      sim: function () { return "era golpe: o “segredo” era um PDF em branco. " + maiuscula(mudarImagem(-3)) + ". Humor: irritado" + irritar(); }, nao: function () { mudarFamilia(3); return "você desconfiou, e fez bem: era golpe. Seus pais elogiaram (laço familiar +3) e " + mudarProf("seguro", 1); } }
+  ];
+  function irritar() { jogador.humor = "irritado"; return ""; }
+
+  function dilema() {
+    const c = carreira();
+    c.vistos = (c.vistos || []).slice(-8);   // não repete os últimos
+    const lista = DILEMAS.filter(function (d) { return c.vistos.indexOf(d.t) < 0 && (!d.se || d.se()); });
+    const d = sortear(lista), valor = preco(d.p), tem = jogador.dinheiro || 0;
+    c.vistos.push(d.t);
+    c.ultimoDilema = new Date(+jogador.data);
+    const opcoes = [{ texto: tem >= valor ? "Pagar R$ " + valor : "Pagar R$ " + valor + " (faltam R$ " + (valor - tem) + ")", emoji: "💸", bloqueada: tem < valor,
+      acao: function () { mudarDinheiro(-valor); resultado(d.t, "Você pagou R$ " + valor + ": " + d.sim() + "."); } }];
+    if (tem < valor && jogador.familia >= 30) opcoes.push({ texto: "Pedir ajuda aos pais (laço −10)", emoji: "👪",
+      acao: function () { mudarFamilia(-10); resultado(d.t, "Seus pais apertaram as contas e ajudaram (laço familiar −10): " + d.sim() + "."); } });
+    opcoes.push({ texto: "Não pagar", emoji: "🙅", acao: function () { resultado(d.t, "Você não pagou: " + d.nao() + "."); } });
+    mostrarEscolha(d.d + "\nVocê tem R$ " + tem + ".", opcoes, d.t);
+  }
+
+  // ---------- REDE SOCIAL (XequeGram) ----------
+  const POSTS_POR_SEMANA = 3;
+  const COMENTARIOS = {
+    bom: ["Que orgulho! 👏", "Já quero autógrafo!", "Jogou demais!", "Meu filho começou a jogar por sua causa ❤️", "Esse talento vai longe.", "Inspirador!", "Mostra mais, por favor!"],
+    neutro: ["Qual abertura você recomenda?", "Volta a postar puzzles!", "Bora uma partida?", "Alguém me explica o roque?", "Segue de volta?"],
+    ruim: ["Muita foto e pouco xadrez…", "Já foi melhor.", "O motor viu três erros aí.", "Se acha, hein?", "Queria ver contra gente forte."]
+  };
+  function comentarios(n) {
+    const im = carreira().imagem, usados = {}, l = [];
+    for (let i = 0; i < n; i++) {
+      const r = Math.random() * 100, tipo = r < im * 0.75 ? "bom" : r < im * 0.75 + 25 ? "neutro" : "ruim", t = sortear(COMENTARIOS[tipo]);
+      if (!usados[t]) { usados[t] = 1; l.push([sortear(elenco()).nome, t]); }
+    }
+    return l;
+  }
+  function publicar(autor, texto, meu) {
+    const c = carreira(), base = meu ? c.seguidores * 0.12 + 5 : 20 + Math.random() * 60;
+    c.posts.unshift({ autor: autor, texto: texto, meu: !!meu, dia: formatarData(jogador.data), curtidas: Math.round(base * (0.5 + Math.random())), coment: comentarios(meu ? 3 : 1) });
+    c.posts.length = Math.min(c.posts.length, 30);
+  }
+  function postsRestantes() { const c = carreira(); return c.semanaPosts === semanaAtual() ? Math.max(0, POSTS_POR_SEMANA - c.nSemana) : POSTS_POR_SEMANA; }
+
+  const TIPOS_POST = [
+    { id: "treino", nome: "Foto do treino", emoji: "📸", dica: "seguro: poucos fãs, imagem +1", fazer: function () { return [sortear(["Mais um dia de treino. Um lance de cada vez ♟️", "Café, tabuleiro e silêncio. Perfeito.", "Hoje o foco foi errar menos que ontem."]), ganharFas(6, 2) + ", " + mudarImagem(1)]; } },
+    { id: "partida", nome: "Comentar a última partida", emoji: "🔎", dica: "vitória atrai fãs; assumir a derrota melhora a imagem", se: function () { return partidasSalvas.length > 0; }, fazer: function () {
+      const p = partidasSalvas[partidasSalvas.length - 1], v = p.resultado === "vitória";
+      return [v ? "Vitória contra " + p.adversario + " em " + p.lances + " lances! Qual foi o melhor momento?" : "Hoje não deu contra " + p.adversario + ". Anotei os erros e volto mais forte.", v ? ganharFas(10, 3) : ganharFas(5, 1) + ", " + mudarImagem(3)]; } },
+    { id: "dica", nome: "Dica de abertura", emoji: "📖", dica: "bom para a imagem, mas erros são corrigidos em público", se: function () { return Object.keys(jogador.repertorio).length > 0; }, fazer: function () {
+      const n = sortear(Object.keys(jogador.repertorio)), certo = Math.random() < 0.6 + overallAbertura(jogador.repertorio[n]) / 200;
+      return ["3 ideias da " + n + " que todo mundo deveria conhecer 🧵", certo ? ganharFas(9, 3) + ", " + mudarImagem(2) : "um seguidor achou um erro na sua análise: " + mudarImagem(-4)]; } },
+    { id: "meme", nome: "Meme de xadrez", emoji: "😂", dica: "pode viralizar ou pegar mal", fazer: function () {
+      const r = Math.random(), t = sortear(["Eu: vou jogar com calma. Também eu: ♛??", "Meu bispo viu a diagonal aberta e pediu férias.", "O peão chegou na oitava fila e pediu para ser estagiário."]);
+      return [t, r < 0.15 ? "🚀 viralizou! " + ganharFas(60, 15) : r < 0.75 ? ganharFas(12, 3) : "ninguém riu: " + mudarImagem(-3)]; } },
+    { id: "provocar", nome: "Provocar o rival", emoji: "🔥", dica: "muitos fãs, imagem −5; depois é preciso vencer", se: function () { return !!rival(); }, fazer: function () {
+      const r = rival(); carreira().provocou = r.nome;
+      publicar(r.nome, "Vi o que postaram sobre mim. A resposta vai ser no tabuleiro.");
+      return ["Fiquei sabendo que " + r.nome + " anda treinando. Vai precisar! 😏", ganharFas(20, 6) + ", " + mudarImagem(-5) + ". Agora todos esperam o próximo duelo"]; } },
+    { id: "familia", nome: "Agradecer à família", emoji: "❤️", dica: "imagem +4 e laço familiar +2", fazer: function () { mudarFamilia(2); return ["Nada disso existiria sem quem me leva aos torneios. Obrigado, família!", ganharFas(4, 1) + ", " + mudarImagem(4) + ", laço familiar +2"]; } },
+    { id: "publi", nome: "Post patrocinado (#publi)", emoji: "💼", dica: "conta para a meta do patrocinador; o público cansa um pouco", se: function () { return carreira().contratos.length > 0; }, fazer: function () {
+      const p = patrocinador(sortear(carreira().contratos).id); carreira().publis += 1;
+      return ["Meus treinos ficam melhores com " + p.nome + "! " + p.emoji + " #publi", perderFas(1) + ", " + mudarImagem(-1) + ". A marca agradece"]; } }
+  ];
+  function postar(id) {
+    const c = carreira(), tipo = TIPOS_POST.filter(function (t) { return t.id === id; })[0];
+    if (!postsRestantes() || (tipo.se && !tipo.se())) return;
+    if (c.semanaPosts !== semanaAtual()) { c.semanaPosts = semanaAtual(); c.nSemana = 0; }
+    c.nSemana += 1; c.postados += 1;
+    c.ultimoPost = new Date(+jogador.data);
+    const r = tipo.fazer();
+    publicar(jogador.nome, r[0], true);
+    c.avisoRede = tipo.emoji + " " + maiuscula(r[1]) + ".";
+    salvarCarreira();
+    atualizarPainel();
+  }
+  function medidores() {
+    const c = carreira(), n = nivelFama(), prox = NIVEIS_FAMA[n + 1], f = forcaDaFama();
+    return '<div class="mural"><h3>📣 Popularidade</h3><p class="mural-desafio">' + NIVEIS_FAMA[n][1] + " · " + numero(c.seguidores) + " seguidores</p>" +
+      (prox ? '<div class="barra"><div style="width:' + Math.min(100, (c.seguidores - NIVEIS_FAMA[n][0]) / (prox[0] - NIVEIS_FAMA[n][0]) * 100) + '%"></div></div><p>Próximo nível: <b>' + prox[1] + "</b> com " + numero(prox[0]) + ".</p>" : "") +
+      "<p>Imagem pública: <b>" + c.imagem + "/100</b> (" + (c.imagem >= 65 ? "o público gosta de você" : c.imagem < 35 ? "o público está contra você" : "dividida") + ")</p>" +
+      '<div class="barra"><div style="width:' + c.imagem + "%;background:" + (c.imagem >= 65 ? "var(--vitoria)" : c.imagem < 35 ? "var(--derrota)" : "var(--empate)") + '"></div></div>' +
+      "<p>Efeito nos torneios: <b>" + (f ? fmtSinal(f) : "0") + " de força</b>. <span class='suave'>Com imagem de 65 ou mais, a torcida empurra; abaixo de 35, vaia. A partir de “Estrela do tabuleiro”, os adversários estudam suas partidas.</span></p></div>";
+  }
+  function renderRede() {
+    const c = carreira(), resta = postsRestantes(), p = document.getElementById("painelRede");
+    p.innerHTML = "<h2>XequeGram</h2>" + (jogador.idade < 13 ? '<p class="suave">👪 Até os 13 anos, seus pais administram o perfil com você.</p>' : "") + medidores() +
+      "<h2>Criar postagem</h2><p class='suave'>Você ainda pode publicar <b>" + resta + "</b> de " + POSTS_POR_SEMANA + " nesta semana. Quem some por 3 semanas começa a perder seguidores.</p>" +
+      (c.avisoRede ? '<div class="ficha">' + esc(c.avisoRede) + "</div>" : "") +
+      '<div class="cartoes">' + TIPOS_POST.map(function (t) {
+        const pode = resta > 0 && (!t.se || t.se());
+        return '<button type="button" data-post="' + t.id + '"' + (pode ? "" : " disabled") + ">" + t.emoji + " " + t.nome + "<small>" + t.dica + "</small></button>";
+      }).join("") + "</div><h2 style='margin-top:20px'>Últimas postagens</h2>" +
+      (c.posts.length ? c.posts.map(function (x) {
+        return '<article class="post' + (x.meu ? " meu" : "") + '"><strong>' + esc(x.autor) + '</strong> <small class="suave">' + x.dia + "</small><p>" + esc(x.texto) + "</p><small>❤️ " + numero(x.curtidas) + "</small>" +
+          x.coment.map(function (k) { return '<div class="coment"><b>' + esc(k[0]) + ":</b> " + esc(k[1]) + "</div>"; }).join("") + "</article>";
+      }).join("") : "<p>Nada por aqui ainda. Faça a primeira postagem!</p>");
+    p.querySelectorAll("[data-post]").forEach(function (b) { b.onclick = function () { postar(b.dataset.post); }; });
+  }
+
+  // ---------- JORNAL: matérias sobre você ----------
+  function manchete(tag, h, s, p, cenaTipo) {
+    const c = carreira();
+    c.manchetes.unshift({ dia: new Date(+jogador.data), tag: tag, h: h, s: s, p: p, cena: cenaTipo });
+    c.manchetes.length = Math.min(c.manchetes.length, 6);
+  }
+  function mancheteAtual() { return carreira().manchetes.filter(function (m) { return diasDesde(m.dia) <= 10; })[0]; }
+
+  // ---------- ENTREVISTAS ----------
+  // Tom: humilde melhora a imagem; ousado atrai fãs e pode queimar o filme; engraçado depende da sorte.
+  const PERGUNTAS = [
+    ["Qual é o segredo do seu xadrez?", "Treino e gente boa por perto.", "Segredo? Talento não se explica.", "Eu ameaço as peças antes do jogo."],
+    ["O que você diria a quem perdeu para você?", "Que aprendi muito com a partida.", "Que se acostume.", "Que o bispo dele mandou lembranças."],
+    ["Até onde você quer chegar?", "Um torneio de cada vez.", "Ao título mundial. E não vai demorar.", "Até a oitava fila, como todo peão."],
+    ["Como lida com as derrotas?", "Analiso, respiro e volto a treinar.", "Derrota? Só quando estou distraído.", "Culpo a cadeira. Sempre a cadeira."],
+    ["O que acha dos seus rivais?", "Eles me fazem jogar melhor.", "Estão um degrau abaixo.", "São ótimos… principalmente em empatar."],
+    ["Xadrez é esporte?", "É esporte, arte e amizade.", "É guerra, e eu vim vencer.", "Claro! Já viu como eu suo no apuro de tempo?"]
+  ];
+  function entrevista() {
+    const perguntas = PERGUNTAS.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2), efeitos = [];
+    let frase = "";
+    (function proxima(i) {
+      if (i === perguntas.length) {
+        manchete("Entrevista", "“" + frase.replace(/\.$/, "") + "”, diz " + esc(jogador.nome), "Conversa com " + NIVEIS_FAMA[nivelFama()][1].toLowerCase() + " do xadrez", ["Aos " + jogador.idade + " anos e com " + jogador.ratingFide + " de rating FIDE, " + esc(jogador.nome) + " recebeu a reportagem depois do torneio.",
+          "Perguntado sobre o que vem pela frente, preferiu voltar ao tabuleiro: ainda havia uma partida para analisar."], "entrevista");
+        return resultado("🎙️ Entrevista publicada", "A conversa saiu em O Xeque Matinal. " + maiuscula(efeitos.join("; ")) + ".");
+      }
+      const q = perguntas[i], responder = function (k) {
+        frase = q[k];
+        if (k === 1) efeitos.push(mudarImagem(2) + ", " + ganharFas(8, 2));
+        else if (k === 2) efeitos.push(ganharFas(30, 7) + ", " + (Math.random() < 0.55 ? mudarImagem(-7) + " (pegou mal)" : mudarImagem(1) + " (acharam corajoso)"));
+        else efeitos.push(Math.random() < 0.65 ? ganharFas(20, 5) + ", " + mudarImagem(3) + " (todos riram)" : mudarImagem(-3) + " (ninguém entendeu a piada)");
+        proxima(i + 1);
+      };
+      mostrarEscolha("“" + q[0] + "”", [1, 2, 3].map(function (k) { return { texto: q[k], emoji: ["", "😌", "😎", "🤪"][k], acao: function () { responder(k); } }; }), "🎙️ Entrevista para O Xeque Matinal (" + (i + 1) + " de " + perguntas.length + ")");
+    })(0);
+  }
+
+  // ---------- A VIDA DE QUEM FICOU CONHECIDO ----------
+  // [nível mínimo, título, texto, [[botão, emoji, efeito], ...]]
+  const EVENTOS_FAMA = [
+    [1, "✍️ Pediram seu autógrafo!", "Uma criança reconheceu você na padaria e está sem fôlego de emoção.", [["Parar e conversar", "😊", function () { gastarEnergia(5); return mudarImagem(4) + ", " + ganharFas(6, 1); }], ["Dizer que está com pressa", "🏃", function () { return "alguém filmou: " + mudarImagem(-6); }]]],
+    [1, "🚀 Seu lance viralizou", "Um canal grande mostrou uma jogada sua para milhares de pessoas.", [["Agradecer a quem ensinou você", "🙏", function () { return ganharFas(30, 8) + ", " + mudarImagem(5); }], ["“Foi fácil para mim”", "😎", function () { return ganharFas(50, 13) + ", " + mudarImagem(-6); }]]],
+    [1, "💬 Um comentário maldoso", "“Só ganha de iniciante.” O comentário já tem muitas curtidas.", [["Responder brigando", "😡", function () { return ganharFas(15, 4) + ", " + mudarImagem(-8) + ". Humor: irritado" + irritar(); }], ["Fazer piada de si", "😂", function () { return Math.random() < 0.7 ? ganharFas(18, 4) + ", " + mudarImagem(3) : "a piada não colou: " + mudarImagem(-2); }], ["Ignorar", "🧘", function () { return "passou em dois dias. Você nem perdeu o sono"; }]]],
+    [2, "🕵️ Acusaram você de trapaça", "Um perfil anônimo diz que seus lances são “perfeitos demais”.", [["Pagar uma análise independente", "🔬", function () { return "o laudo limpou seu nome: " + mudarImagem(7); }, 60], ["Responder com calma", "🗣️", function () { return Math.random() < 0.6 ? "acreditaram em você: " + mudarImagem(3) : "a dúvida ficou no ar: " + mudarImagem(-6); }], ["Não dizer nada", "🤐", function () { return "o silêncio pareceu culpa: " + mudarImagem(-9) + ", " + perderFas(4); }]]],
+    [2, "🎥 Convite para uma live", "Uma streamer quer jogar com você ao vivo hoje à noite.", [["Aceitar", "🎬", function () { gastarEnergia(12); return "a live foi até tarde: " + ganharFas(50, 10) + ". Energia agora em " + jogador.energia; }], ["Recusar para descansar", "🛏️", function () { return "você dormiu bem: energia +" + recuperarEnergia(10); }]]],
+    [2, "🏥 Simultânea beneficente", "Um hospital infantil convidou você para jogar com as crianças.", [["Participar", "💛", function () { gastarEnergia(15); jogador.humor = "bem"; return "foi o melhor dia do ano: " + mudarImagem(10) + ", " + ganharFas(20, 4); }], ["Dizer que não pode", "📅", function () { return "a recusa apareceu numa reportagem: " + mudarImagem(-5); }]]],
+    [3, "📚 A fama chegou à escola", "Todo mundo quer foto no recreio, e a lição ficou para trás.", [["Estudar à noite", "🌙", function () { gastarEnergia(12); return "a nota se manteve, mas você está cansado. Energia agora em " + jogador.energia; }], ["Aproveitar a atenção", "🤳", function () { mudarNota(-1.5); return "nota −1,5 e " + ganharFas(20, 4); }]]],
+    [4, "📰 Uma foto fora de contexto", "Um site de fofoca publicou você bocejando na partida de um colega.", [["Pedir desculpas ao colega", "🤝", function () { return "vocês riram juntos da história: " + mudarImagem(4); }], ["Processar o site", "⚖️", function () { return Math.random() < 0.5 ? "o site se retratou: " + mudarImagem(6) : "a história só cresceu: " + mudarImagem(-7); }, 150]]]
+  ];
+  function eventoFama() {
+    const n = nivelFama(), c = carreira();
+    c.ultimoSocial = new Date(+jogador.data);
+    const e = sortear(EVENTOS_FAMA.filter(function (x) { return x[0] <= n && x[1] !== c.ultimoFato; }));
+    c.ultimoFato = e[1];
+    mostrarEscolha(e[2], e[3].map(function (o) {
+      const custo = o[3] ? preco(o[3]) : 0;
+      return { texto: o[0] + (custo ? " (R$ " + custo + ")" : ""), emoji: o[1], bloqueada: custo > (jogador.dinheiro || 0), acao: function () { mudarDinheiro(-custo); resultado(e[1], o[2]() + "."); } };
+    }), e[1]);
+  }
+
+  // Fim de torneio: gente nova, postagens, manchete e a dívida com o rival provocado.
+  function famaDoTorneio(lugar, campeao) {
+    const c = carreira(), partes = [], nome = esc(jogador.nome);
+    const i = Math.min(lugar, 5) - 1, m = T.oficial ? 1 : 0.4;
+    partes.push("📣 " + ganharFas([80, 45, 32, 24, 9][i] * m, [12, 8, 6, 5, 1.5][i] * m));
+    if (T.oficial) { c.abertos += 1; if (lugar <= 4) c.podios += 1; }
+    if (lugar === 8 && nivelFama() >= 2) partes.push("o último lugar virou meme (" + mudarImagem(-4) + ", " + perderFas(2) + ")");
+    const s = sortear(T.js[0].jogos).adv.socio, ela = s.genero === "f";
+    s.amizade = (s.amizade || 0) + 1;
+    if (s.amizade === 3) partes.push("🤝 " + esc(s.nome) + " agora é " + (ela ? "sua amiga" : "seu amigo") + " e mostrou um truque: " + somarProgresso(sortear(Object.keys(nomesAtributos)), 0.5));
+    else partes.push("🤝 você lanchou com " + esc(s.nome) + (s.amizade > 3 ? ", como sempre" : " e trocaram contatos"));
+    if (c.provocou) {
+      const duelos = T.regs.filter(function (x) { return x[0].adversario === c.provocou; }), v = duelos.filter(function (x) { return x[0].resultado === "vitória"; }).length, d = duelos.filter(function (x) { return x[0].resultado === "derrota"; }).length;
+      if (v > d) partes.push("🔥 você provocou " + esc(c.provocou) + " e venceu: " + ganharFas(40, 8));
+      else if (d > v) partes.push("🔥 você provocou " + esc(c.provocou) + " e perdeu, a internet não perdoou: " + mudarImagem(-6) + ", " + perderFas(3));
+      if (duelos.length) c.provocou = null;
+    }
+    publicar("Clube de Xadrez", T.t.nome + " encerrado! 🏆 Título de " + campeao.nome + ". " + (campeao.eu ? "Parabéns!" : jogador.nome + " terminou em " + lugar + "º."));
+    if (lugar <= 3) publicar(s.nome, "Que torneio do " + jogador.nome + "! " + lugar + "º lugar merecido. 👏");
+    if ((T.oficial && lugar <= 3) || (lugar === 1 && Math.random() < 0.5)) {
+      manchete(lugar === 1 ? "Campeão" : "Pódio", nome + (lugar === 1 ? " vence o " : " sobe ao pódio do ") + T.t.nome, "Aos " + jogador.idade + " anos, " + lugar + "º lugar com " + T.res.v + " vitórias no torneio",
+        [nome + " somou " + T.res.v + " vitórias, " + T.res.e + " empates e " + T.res.d + " derrotas e deixou o salão com " + jogador.ratingFide + " de rating FIDE.", "“Presta atenção nesse nome”, disse " + esc(s.nome) + ", que esteve no torneio. O clube já espera casa cheia na próxima edição."], lugar === 1 ? "trofeu" : "duelo");
+      partes.push("📰 você saiu no jornal desta semana");
+    }
+    if ((T.oficial && lugar <= 3) || (nivelFama() >= 2 && Math.random() < 0.3)) { c.pedidoEntrevista = true; partes.push("🎙️ um repórter quer falar com você"); }
+    return maiuscula(partes.join(" · ")) + ".";
+  }
+
+  // ---------- PATROCINADORES ----------
+  // Cada um exige idade, rating FIDE e seguidores. O contrato dura 30 dias; sem cumprir as metas, eles vão embora.
+  const PATROCINADORES = [
+    { id: "lanche", nome: "Lanchonete Xis-Mate", emoji: "🍔", idade: 9, fide: 900, fas: 250, paga: 70 },
+    { id: "papel", nome: "Papelaria Dois Bispos", emoji: "✏️", idade: 10, fide: 1000, fas: 600, paga: 110 },
+    { id: "relogio", nome: "Relógios Zeitnot", emoji: "⌚", idade: 11, fide: 1150, fas: 1500, paga: 180 },
+    { id: "tenis", nome: "Tênis Cavalo Alado", emoji: "👟", idade: 12, fide: 1350, fas: 4000, paga: 300 },
+    { id: "tech", nome: "TabuleiroTech", emoji: "🖥️", idade: 13, fide: 1600, fas: 10000, paga: 550 },
+    { id: "agua", nome: "Água Rainha", emoji: "💧", idade: 14, fide: 1850, fas: 25000, paga: 900 },
+    { id: "aereo", nome: "Linhas Aéreas Roque Grande", emoji: "✈️", idade: 16, fide: 2150, fas: 80000, paga: 2000 }
+  ];
+  function patrocinador(id) { return PATROCINADORES.filter(function (p) { return p.id === id; })[0]; }
+  // Cada meta compara um contador de agora com o valor que ele tinha na assinatura.
+  const METAS_PATRO = {
+    v: { valor: function () { return contadores().v || 0; }, alvo: function () { return 6 + Math.floor(Math.random() * 3); }, texto: function (n) { return "vencer " + n + " partidas"; } },
+    partidas: { valor: function () { return contadores().partidas || 0; }, alvo: function () { return 14 + Math.floor(Math.random() * 5); }, texto: function (n) { return "jogar " + n + " partidas"; } },
+    publi: { valor: function () { return carreira().publis; }, alvo: function () { return 2 + Math.floor(Math.random() * 2); }, texto: function (n) { return "fazer " + n + " posts patrocinados na rede"; } },
+    podio: { valor: function () { return carreira().podios; }, alvo: function () { return 1; }, texto: function () { return "chegar à semifinal do Aberto do Clube"; } },
+    fas: { valor: function () { return carreira().seguidores; }, alvo: function () { return Math.max(30, Math.round(carreira().seguidores * 0.08)); }, texto: function (n) { return "ganhar " + numero(n) + " seguidores"; } },
+    metas: { valor: function () { return contadores().metas || 0; }, alvo: function () { return 3; }, texto: function (n) { return "cumprir " + n + " metas de sessão do chess.com"; } }
+  };
+  function vagasPatrocinio() { const s = carreira().seguidores; return s >= 50000 ? 3 : s >= 5000 ? 2 : 1; }
+  function atende(p) { return jogador.idade >= p.idade && jogador.ratingFide >= p.fide && carreira().seguidores >= p.fas && carreira().imagem >= (p.imagem || 35); }
+  function montarContrato(p, paga) {
+    const ids = Object.keys(METAS_PATRO).sort(function () { return Math.random() - 0.5; }).slice(0, p.fide >= 1150 ? 2 : 1);
+    return { id: p.id, paga: paga || p.paga, prazo: daquiA(30), metas: ids.map(function (k) { return { k: k, base: METAS_PATRO[k].valor(), alvo: METAS_PATRO[k].alvo() }; }) };
+  }
+  function feito(m) { return Math.max(0, METAS_PATRO[m.k].valor() - m.base); }
+  function textoMetas(ct) { return ct.metas.map(function (m) { return METAS_PATRO[m.k].texto(m.alvo); }).join(" e "); }
+  function patrocinadoresLivres() {
+    const c = carreira();
+    return PATROCINADORES.filter(function (p) { return atende(p) && !c.contratos.some(function (x) { return x.id === p.id; }) && diasDesde(c.brigados[p.id]) > 120; });
+  }
+  function ofertaPatrocinio() {
+    const c = carreira(), ofertas = patrocinadoresLivres().slice(-2).map(function (p) { return montarContrato(p); });
+    c.ultimaOferta = new Date(+jogador.data);
+    mostrarEscolha(ofertas.map(function (o) { const p = patrocinador(o.id); return p.emoji + " " + p.nome + ": paga R$ " + o.paga + " se em 30 dias você " + textoMetas(o) + "."; }).join("\n") + "\nSe a meta não for cumprida, a marca vai embora e sua imagem cai.",
+      ofertas.map(function (o) {
+        const p = patrocinador(o.id);
+        return { texto: "Assinar com " + p.nome, emoji: p.emoji, acao: function () {
+          c.contratos.push(o);
+          contadores().patro = (contadores().patro || 0) + 1;
+          publicar(p.nome, "Bem-vindo ao time, " + jogador.nome + "! " + p.emoji);
+          manchete("Mercado", p.nome + " aposta em " + esc(jogador.nome), "Contrato foi assinado nesta semana", ["A marca anunciou o acordo com " + esc(jogador.nome) + ", de " + jogador.idade + " anos, que soma " + numero(c.seguidores) + " seguidores.", "O contrato tem metas: se elas não forem cumpridas, a parceria acaba."], "cartaz");
+          resultado("🤝 Contrato assinado!", "Agora " + p.nome + " patrocina você. Meta até " + formatarData(o.prazo) + ": " + textoMetas(o) + ". Acompanhe na aba Carreira.");
+        } };
+      }).concat([{ texto: "Recusar", emoji: "🙅", acao: abrirDia }]), "💼 Querem patrocinar você!");
+  }
+  function perderContrato(ct) {
+    const c = carreira();
+    c.contratos = c.contratos.filter(function (x) { return x !== ct; });
+    c.brigados[ct.id] = new Date(+jogador.data);
+  }
+  function fecharContrato(ct) {
+    const p = patrocinador(ct.id), ok = ct.metas.every(function (m) { return feito(m) >= m.alvo; });
+    if (!ok) {
+      perderContrato(ct);
+      return resultado("💔 " + p.nome + " foi embora", "Você não cumpriu a meta (" + ct.metas.map(function (m) { return METAS_PATRO[m.k].texto(m.alvo) + ": " + numero(feito(m)) + " de " + numero(m.alvo); }).join("; ") + "). Sem pagamento, " + mudarImagem(-4) + ", " + perderFas(3) + ".");
+    }
+    mudarDinheiro(ct.paga);
+    const novo = montarContrato(p, Math.round(ct.paga * 1.1 / 5) * 5), c = carreira(), extra = "Meta cumprida! Você recebeu R$ " + ct.paga + " (" + mudarImagem(2) + ").";
+    c.contratos = c.contratos.filter(function (x) { return x !== ct; });
+    adicionarHistorico("<strong>" + formatarData(jogador.data) + ": " + p.nome + "</strong><br>" + extra);
+    anotar(jogador.data, "💼 Pagamento", extra, true);
+    atualizarPainel();
+    mostrarEscolha(extra + "\nEles querem renovar por mais 30 dias: R$ " + novo.paga + " se você " + textoMetas(novo) + ".", [
+      { texto: "Renovar", emoji: "✍️", acao: function () { c.contratos.push(novo); atualizarPainel(); abrirDia(); } }, { texto: "Encerrar a parceria", emoji: "👋", acao: abrirDia }], p.emoji + " " + p.nome + " está feliz com você!");
+  }
+
+  // ---------- EQUIPES ----------
+  const STAFF = {
+    treinador: ["🧑‍🏫", "Treinador", "você aprende 12% mais"], psicologo: ["🧠", "Psicólogo", "derrotas irritam bem menos"], nutricionista: ["🥗", "Nutricionista", "tudo gasta 15% menos energia"],
+    analista: ["📊", "Analista", "+6 de força em torneios"], assessor: ["📣", "Assessor de imprensa", "mais fãs, e as crises doem pela metade"]
+  };
+  const EQUIPES = [
+    { id: "torre", nome: "Torre Jovem", emoji: "🏰", idade: 10, fide: 1100, fas: 500, imagem: 45, salario: 90, taxa: 60, staff: ["treinador", "psicologo"], d: "equipe de base, famosa por revelar talentos" },
+    { id: "cavalo", nome: "Academia Cavalo Negro", emoji: "🐴", idade: 12, fide: 1450, fas: 3000, imagem: 50, salario: 280, taxa: 120, staff: ["treinador", "psicologo", "nutricionista"], d: "disciplina rígida e café da manhã às seis" },
+    { id: "dama", nome: "Dama de Ferro", emoji: "👑", idade: 14, fide: 1850, fas: 15000, imagem: 55, salario: 750, taxa: 250, staff: ["treinador", "psicologo", "nutricionista", "analista"], d: "a mais temida do país" },
+    { id: "dinastia", nome: "Dinastia 64", emoji: "🐉", idade: 16, fide: 2300, fas: 60000, imagem: 60, salario: 2200, taxa: 500, staff: ["treinador", "psicologo", "nutricionista", "analista", "assessor"], d: "só aceita quem sonha com o título mundial" }
+  ];
+  function equipe() { const e = carreira().equipe; return e && EQUIPES.filter(function (x) { return x.id === e.id; })[0]; }
+  function temStaff(id) { const e = jogador.carreira && equipe(); return !!e && e.staff.indexOf(id) >= 0; }
+  function motivoBloqueio(e) {
+    const c = carreira(), atual = equipe();
+    if (atual === e) return "Você já faz parte.";
+    if (atual && EQUIPES.indexOf(e) < EQUIPES.indexOf(atual)) return "Você já está numa equipe melhor.";
+    if (!atende(e)) return "Você ainda não atende aos requisitos.";
+    const falta = 60 - diasDesde((c.peneiras || {})[e.id]);
+    if (falta > 0) return "Nova tentativa em " + falta + " dias.";
+    if ((jogador.dinheiro || 0) < preco(e.taxa)) return "Faltam R$ " + (preco(e.taxa) - (jogador.dinheiro || 0)) + " para a inscrição.";
+    if (jogador.energia < 30) return "Descanse antes: é preciso ter 30 de energia.";
+    return "";
+  }
+  // Peneira: 3 partidas de verdade contra integrantes da equipe. É preciso fazer 2 pontos.
+  function peneira(e) {
+    if (motivoBloqueio(e) || T || typeof Chess === "undefined") return;
+    const c = carreira();
+    mudarDinheiro(-preco(e.taxa));
+    if (!c.peneiras) c.peneiras = {};
+    c.peneiras[e.id] = new Date(+jogador.data);
+    const eu = { nome: jogador.nome, eu: true, rating: jogador.ratingFide, jogos: [] };
+    T = { t: { nome: "Peneira: " + e.nome, aprende: 0.5 }, oficial: false, js: [eu], pendente: 0, esperado: 0, regs: [], res: { v: 0, e: 0, d: 0 }, caderno: true };
+    let pts = 0, n = 0;
+    (function partida() {
+      const s = novoSocio(Math.max(e.fide, jogador.ratingFide) - 40 + n * 50 + Math.random() * 40, true);
+      telaTorneio(e.emoji + " Peneira da " + e.nome, "<p>Partida <b>" + (n + 1) + " de 3</b>. Você tem <b>" + String(pts).replace(".", ",") + "</b> ponto(s) e precisa de 2 para entrar.</p>", [["Jogar", function () {
+        minhaPartida({ nome: s.nome, rating: s.rating, socio: s, d: 0, jogos: [] }, n % 2 === 0, function (p) {
+          pts += p; n++;
+          if (n < 3 && pts < 2 && pts + 3 - n >= 2) return partida();
+          fimPeneira(e, pts);
+        });
+      }]]);
+    })();
+  }
+  function fimPeneira(e, pts) {
+    const c = carreira(), ok = pts >= 2;
+    let texto;
+    T = null;
+    if (ok) {
+      c.equipe = { id: e.id, confianca: 60 };
+      novaAvaliacao();
+      contadores().equipes = (contadores().equipes || 0) + 1;
+      texto = "Você entrou na " + e.nome + "! " + ganharFas(60, 10) + ". Todo mês, a equipe paga R$ " + e.salario + " e cobra dedicação.";
+      publicar(e.nome, "Reforço confirmado: " + jogador.nome + "! " + e.emoji);
+      manchete("Equipes", e.nome + " contrata " + esc(jogador.nome), "Aprovação veio depois de uma peneira difícil", ["A " + e.nome + ", " + e.d + ", anunciou a chegada de " + esc(jogador.nome) + ", de " + jogador.idade + " anos.", "Agora são treinos com comissão técnica e cobrança por resultados todo mês."], "analise");
+    } else texto = "Você fez " + String(pts).replace(".", ",") + " ponto(s) e não passou na " + e.nome + ". Dá para tentar de novo em 60 dias.";
+    adicionarHistorico("<strong>" + formatarData(jogador.data) + ": peneira da " + e.nome + "</strong><br>" + texto);
+    anotar(jogador.data, e.emoji + " Peneira", texto, true);
+    salvarCarreira();
+    atualizarPainel();
+    telaTorneio(ok ? "🎉 Aprovação!" : "Não foi desta vez", "<div class='festa'>" + e.emoji + "<br>" + e.nome + "</div><p class='festa-sub'>" + texto + "</p>", [["Continuar", function () { document.getElementById("telaTorneio").remove(); }]]);
+  }
+  function novaAvaliacao() {
+    const c = carreira(), e = c.equipe;
+    e.avaliacao = daquiA(30);
+    e.base = { partidas: contadores().partidas || 0, abertos: c.abertos, postados: c.postados, fide: jogador.ratingFide };
+  }
+  // O que a equipe cobra no mês: [texto, cumprido?, sobe, desce]
+  function cobrancas() {
+    const c = carreira(), b = c.equipe.base;
+    return [["jogar 15 partidas (" + Math.min(15, (contadores().partidas || 0) - b.partidas) + " de 15)", contadores().partidas - b.partidas >= 15, 8, 14], ["disputar o Aberto do Clube", c.abertos > b.abertos, 8, 14],
+      ["fazer 2 postagens (" + Math.min(2, c.postados - b.postados) + " de 2)", c.postados - b.postados >= 2, 4, 8], ["não perder mais de 15 pontos FIDE", jogador.ratingFide >= b.fide - 15, 6, 12], ["manter a imagem em 40 ou mais", c.imagem >= 40, 2, 10]];
+  }
+  function avaliarEquipe() {
+    const c = carreira(), e = equipe(), lista = cobrancas();
+    let d = 0;
+    lista.forEach(function (x) { d += x[1] ? x[2] : -x[3]; });
+    c.equipe.confianca = Math.min(100, c.equipe.confianca + d);
+    const falhas = lista.filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; });
+    if (c.equipe.confianca <= 0) {
+      c.equipe = null;
+      manchete("Equipes", e.nome + " dispensa " + esc(jogador.nome), "Falta de dedicação pesou na decisão", ["Em nota curta, a equipe agradeceu e desejou sorte.", "Quem acompanha de perto diz que as portas podem se abrir de novo, com resultados."], "analise");
+      return resultado("🚪 Você foi dispensado da " + e.nome, "A confiança acabou. Faltou: " + falhas.join("; ") + ". " + maiuscula(mudarImagem(-6)) + ", " + mudarProf("normal", -3) + ".");
+    }
+    const paga = d >= 0 ? e.salario : Math.round(e.salario / 2);
+    mudarDinheiro(paga);
+    novaAvaliacao();
+    const texto = "Salário: R$ " + paga + (d < 0 ? " (metade, por causa das falhas)" : "") + ". Confiança da equipe: " + c.equipe.confianca + "/100 (" + fmtSinal(d) + ")." + (falhas.length ? " Faltou: " + falhas.join("; ") + "." : " Você cumpriu tudo!");
+    adicionarHistorico("<strong>" + formatarData(jogador.data) + ": avaliação da " + e.nome + "</strong><br>" + texto);
+    anotar(jogador.data, e.emoji + " Avaliação", texto, true);
+    atualizarPainel();
+    const treino = function (k) { return { texto: "Treinador: focar em " + nomesAtributos[k], emoji: "🧑‍🏫", acao: function () { resultado("🧑‍🏫 Treino especial", somarProgresso(k, 1) + "."); } }; };
+    mostrarEscolha(texto + "\nQuem você quer procurar neste mês?", Object.keys(nomesAtributos).map(treino).concat([
+      { texto: "Psicólogo: falar das derrotas", emoji: "🧠", acao: function () { resultado("🧠 Conversa com o psicólogo", "Você entendeu por que trava em certas posições: " + mudarProf(piorEstilo(), 4) + "."); } },
+      { texto: "Psicólogo: aprender a relaxar", emoji: "🧘", acao: function () { jogador.humor = "bem"; resultado("🧘 Conversa com o psicólogo", "Você saiu leve: energia +" + recuperarEnergia(30) + " e humor animado."); } }]), e.emoji + " Avaliação do mês na " + e.nome);
+  }
+
+  // ---------- LOJA ----------
+  const LOJA = [["livro-taticas", 45], ["livro-finais", 45], ["livro-aberturas", 45], ["relogio", 130], ["tabuleiro", 130], ["cavalo", 25]];
+  function comprar(id) {
+    const c = carreira(), p = PRESENTES.filter(function (x) { return x.id === id; })[0], valor = preco(LOJA.filter(function (x) { return x[0] === id; })[0][1]);
+    if (bloqueioLoja(p, valor)) return;
+    mudarDinheiro(-valor);
+    c.compras[id] = semanaAtual();
+    c.avisoLoja = p.emoji + " Você comprou " + p.nome + ": " + p.efeito() + ".";
+    anotar(jogador.data, "🛒 Compra", c.avisoLoja, false);
+    salvarCarreira();
+    atualizarPainel();
+  }
+  function bloqueioLoja(p, valor) {
+    if (p.unico && jogador.itens[p.id]) return "você já tem";
+    if (!p.unico && carreira().compras[p.id] === semanaAtual()) return "de novo só na semana que vem";
+    return (jogador.dinheiro || 0) < valor ? "faltam R$ " + (valor - (jogador.dinheiro || 0)) : "";
+  }
+
+  function requisitos(p) {
+    const c = carreira(), item = function (ok, t) { return '<span class="' + (ok ? "vitoria" : "suave") + '">' + (ok ? "✓ " : "✗ ") + t + "</span>"; };
+    return "<small>" + [item(jogador.idade >= p.idade, p.idade + " anos"), item(jogador.ratingFide >= p.fide, "FIDE " + p.fide), item(c.seguidores >= p.fas, numero(p.fas) + " seguidores"), item(c.imagem >= (p.imagem || 35), "imagem " + (p.imagem || 35))].join(" · ") + "</small>";
+  }
+  function renderCarreira() {
+    const c = carreira(), e = equipe(), p = document.getElementById("painelCarreira");
+    p.innerHTML = "<h2>Sua carreira</h2>" + htmlSonhos() + "<p>💰 Você tem <strong>R$ " + (jogador.dinheiro || 0) + "</strong>. <span class='suave'>Entra dinheiro da mesada, do mural, dos prêmios, dos patrocínios e da equipe.</span></p>" + medidores() +
+      "<h2>🛒 Loja</h2>" + (c.avisoLoja ? '<div class="ficha">' + esc(c.avisoLoja) + "</div>" : "") + '<div class="cartoes">' + LOJA.map(function (x) {
+        const it = PRESENTES.filter(function (q) { return q.id === x[0]; })[0], valor = preco(x[1]), b = bloqueioLoja(it, valor);
+        return '<button type="button" data-comprar="' + it.id + '"' + (b ? " disabled" : "") + ">" + it.emoji + " " + maiuscula(it.nome) + "<small>R$ " + valor + (b ? " · " + b : "") + "</small></button>";
+      }).join("") + "</div>" +
+      "<h2 style='margin-top:22px'>💼 Patrocinadores</h2>" + (c.contratos.length ? c.contratos.map(function (ct) {
+        const q = patrocinador(ct.id);
+        return '<div class="ficha"><div class="ficha-nome">' + q.emoji + " " + q.nome + "</div><p>Paga <b>R$ " + ct.paga + "</b> em " + formatarData(ct.prazo) + " se você cumprir:</p>" + ct.metas.map(function (m) {
+          return "<p>" + (feito(m) >= m.alvo ? "✅ " : "⬜ ") + maiuscula(METAS_PATRO[m.k].texto(m.alvo)) + " (" + numero(Math.min(feito(m), m.alvo)) + " de " + numero(m.alvo) + ')</p><div class="barra"><div style="width:' + Math.min(100, feito(m) / m.alvo * 100) + '%"></div></div>';
+        }).join("") + "</div>";
+      }).join("") : "<p>Nenhum contrato ativo. As marcas procuram quem atende aos requisitos abaixo.</p>") +
+      "<ul>" + PATROCINADORES.map(function (q) { return "<li>" + q.emoji + " <strong>" + q.nome + "</strong> · R$ " + q.paga + " por mês" + (diasDesde(c.brigados[q.id]) <= 120 ? ' <small class="derrota">rompeu com você</small>' : "") + "<br>" + requisitos(q) + "</li>"; }).join("") + "</ul>" +
+      "<h2 style='margin-top:22px'>🛡️ Equipes</h2>" + (e ? '<div class="ficha"><div class="ficha-nome">' + e.emoji + " " + e.nome + "</div><p>Confiança: <b>" + c.equipe.confianca + "/100</b> · Próxima avaliação: " + formatarData(c.equipe.avaliacao) + "</p>" +
+        cobrancas().map(function (x) { return "<p>" + (x[1] ? "✅ " : "⬜ ") + maiuscula(x[0]) + "</p>"; }).join("") + "</div>" : "<p>Entrar é difícil: pague a inscrição e faça 2 pontos em 3 partidas contra integrantes da equipe.</p>") +
+      "<ul>" + EQUIPES.map(function (q) {
+        const b = motivoBloqueio(q);
+        return "<li>" + q.emoji + " <strong>" + q.nome + "</strong>: " + q.d + ". Salário R$ " + q.salario + "<br><small>" + q.staff.map(function (s) { return STAFF[s][0] + " " + STAFF[s][1] + " (" + STAFF[s][2] + ")"; }).join(" · ") + "</small><br>" + requisitos(q) +
+          '<br><button type="button" class="btn-peneira" data-peneira="' + q.id + '"' + (b ? " disabled" : "") + ">Fazer a peneira (R$ " + preco(q.taxa) + ")</button>" + (b ? ' <small class="suave">' + b + "</small>" : "") + "</li>";
+      }).join("") + "</ul>";
+    p.querySelectorAll("[data-comprar]").forEach(function (b) { b.onclick = function () { comprar(b.dataset.comprar); }; });
+    p.querySelectorAll("[data-peneira]").forEach(function (b) { b.onclick = function () { peneira(EQUIPES.filter(function (x) { return x.id === b.dataset.peneira; })[0]); }; });
+  }
+
+  // Chamado no começo de cada dia. Devolve true quando mostrou alguma coisa para o jogador responder.
+  function diaDaCarreira() {
+    const c = carreira(), hoje = chaveData(jogador.data), mes = chaveMes(jogador.data);
+    if (capitulo()) return true;   // álbum do aniversário, sonhos e fim da infância
+    if (c.mesMesada !== mes) {
+      c.mesMesada = mes;
+      const m = 25 + Math.round(jogador.familia / 5) + (jogador.legado === "familia" ? 15 : 0);
+      // anotações comuns com mais de um ano saem do calendário; os destaques ficam para sempre
+      Object.keys(jogador.notas).forEach(function (k) {
+        const d = k.split("-").map(Number);
+        if (diasDesde(new Date(d[0], d[1] - 1, d[2], 12)) < 365) return;
+        jogador.notas[k] = jogador.notas[k].filter(function (x) { return x.destaque && x.curto !== "📘 Dia livre"; });
+        if (!jogador.notas[k].length) delete jogador.notas[k];
+      });
+      if (escola().nota < 7) escola().nota = Math.min(7, escola().nota + 0.5);   // as aulas do mês recuperam um pouco a nota
+      ESTILOS.forEach(function (e) { if (fraqueza(e.id) > 0) jogador.fraquezas[e.id] = Math.max(0, fraqueza(e.id) - 1); });   // o preparo extra esfria se não for mantido
+      mudarDinheiro(m);
+      adicionarHistorico("<strong>" + formatarData(jogador.data) + ": mesada</strong><br>Seus pais deram R$ " + m + " de mesada. Quanto maior o laço familiar, maior ela é.");
+      atualizarPainel();
+    }
+    if (c.semana !== semanaAtual()) {
+      c.semana = semanaAtual();
+      c.avisoRede = c.avisoLoja = "";
+      if (c.imagem < 45) c.imagem += 2;   // com o tempo, o público esquece
+      if (c.seguidores >= 50 && diasDesde(c.ultimoPost) > 21) adicionarHistorico("<strong>" + formatarData(jogador.data) + ": XequeGram parado</strong><br>Sem postagens há mais de 3 semanas: " + perderFas(3) + ".");
+    }
+    const vencido = c.contratos.filter(function (x) { return jogador.data >= x.prazo; })[0];
+    if (vencido) { fecharContrato(vencido); return true; }
+    if (c.imagem < 20 && c.contratos.length) {
+      const ct = c.contratos[0];
+      perderContrato(ct);
+      resultado("💔 " + patrocinador(ct.id).nome + " rompeu o contrato", "A marca não quer ligar o nome a alguém com a imagem tão ruim (" + c.imagem + "/100).");
+      return true;
+    }
+    if (c.equipe && jogador.data >= c.equipe.avaliacao) { avaliarEquipe(); return true; }
+    if (c.pedidoEntrevista) { c.pedidoEntrevista = false; entrevista(); return true; }
+    if (c.diaSorteado === hoje) return false;   // no máximo um acontecimento sorteado por dia
+    c.diaSorteado = hoje;
+    if (c.contratos.length < vagasPatrocinio() && diasDesde(c.ultimaOferta) >= 20 && patrocinadoresLivres().length && Math.random() < 0.4) { ofertaPatrocinio(); return true; }
+    if (diasDesde(c.ultimoDilema) >= 7 && Math.random() < 0.4) { dilema(); return true; }
+    if (nivelFama() >= 1 && diasDesde(c.ultimoSocial) >= 10 && Math.random() < 0.3) { eventoFama(); return true; }
+    return false;
+  }
+
+  // ==================== ROTINA: o jogo segue sozinho até acontecer algo importante ====================
+  let piloto = null;   // { ate, antes } enquanto a rotina está em andamento
+  const FOCOS_ROTINA = [["alternar", "Alternar tudo"], ["aberturas", "Aberturas"], ["tatica", "Tática"], ["finais", "Finais"], ["teorico", "Teórico"]];
+  const CASA_ROTINA = [["alternar", "Alternar partidas e estudo"], ["rapida", "Jogar rápidas (10 min)"], ["blitz5", "Jogar blitz (5 min)"], ["blitz3", "Jogar blitz (3 min)"], ["bullet", "Jogar bullet (1 min)"], ["puzzles", "Resolver puzzles"], ["livro", "Ler livros"], ["video", "Ver vídeos"]];
+  function rotina() { return jogador.rotina || (jogador.rotina = { clube: "alternar", casa: "alternar", min: 35 }); }
+  function proximoTorneio() {
+    const d = new Date(+jogador.data), feitos = jogador.torneiosFeitos || {};
+    for (let i = 0; i < 45; i++, d.setDate(d.getDate() + 1)) {
+      if (d.getDate() === DIA_TREINO && !feitos[chaveMes(d) + "T"]) return { data: d, nome: "📋 Torneio de treino" };
+      if (d.getDate() === DIA_ABERTO && !feitos[chaveMes(d) + "A"]) return { data: d, nome: "🏆 Aberto do Clube" };
+    }
+    return { data: d, nome: "🏆 Torneio" };
+  }
+  function fotoRotina() {
+    return { data: new Date(+jogador.data), fide: jogador.ratingFide, r: Object.assign({}, jogador.ratings), a: Object.assign({}, jogador.atributos), partidas: contadores().partidas || 0, v: contadores().v || 0, fas: carreira().seguidores };
+  }
+  function comecarRotina(ate) {
+    piloto = { ate: ate, antes: fotoRotina() };
+    mostrarMenuDia(jogador.proxima);
+  }
+  // Encerra a rotina e devolve um resumo do que mudou.
+  function fecharRotina() {
+    if (!piloto) return "";
+    const a = piloto.antes, b = fotoRotina(), p = [];
+    piloto = null;
+    const dias = Math.round((b.data - a.data) / 86400000);
+    if (!dias) return "";
+    if (b.partidas > a.partidas) p.push(plural(b.partidas - a.partidas, "partida", "partidas") + " (" + plural(b.v - a.v, "vitória", "vitórias") + ")");
+    Object.keys(MODOS).forEach(function (m) { if (b.r[m] !== a.r[m]) p.push(MODOS[m].nome + " " + fmtSinal(b.r[m] - a.r[m])); });
+    Object.keys(nomesAtributos).forEach(function (k) { if (b.a[k] !== a.a[k]) p.push(nomesAtributos[k] + " " + fmtSinal(b.a[k] - a.a[k])); });
+    const t = "⏩ Rotina de " + plural(dias, "dia", "dias") + ": " + (p.length ? p.join(" · ") : "treinos e descanso, sem grandes mudanças") + ".";
+    adicionarHistorico(t);
+    return t + "\n";
+  }
+  function executarRotina(tipo) {
+    const r = rotina();
+    if (jogador.energia < r.min) return descansar(tipo);
+    if (tipo === "clube") {
+      const foco = r.clube === "alternar" ? sortear(["aberturas", "tatica", "finais", "teorico"]) : r.clube;
+      if (foco !== "aberturas") return escolherFoco(focosTreino.filter(function (f) { return f.id === foco; })[0]);
+      const sabe = Object.keys(jogador.repertorio), novas = eventosClube.filter(function (e) { return e.abertura && !(e.abertura in jogador.repertorio); });
+      if (novas.length && sabe.length < 4) {   // completa um repertório para as duas cores antes de aprofundar
+        const temPretas = sabe.some(function (n) { return corDaAbertura(n) === "pretas"; }), falta = novas.filter(function (e) { return corDaAbertura(e.abertura) === (sabe.length && !temPretas ? "pretas" : "brancas"); });
+        return aprenderAbertura(sortear(falta.length ? falta : novas));
+      }
+      return praticarAberturas([sabe.sort(function (x, y) { return overallAbertura(jogador.repertorio[x]) - overallAbertura(jogador.repertorio[y]); })[0]]);
+    }
+    const casa = r.casa === "alternar" ? sortear(["rapida", "rapida", "blitz5", "puzzles", "livro", "video"]) : r.casa;
+    const t = TIPOS_PARTIDA.filter(function (x) { return x.id === casa; })[0];
+    if (t) return iniciarSessaoChess(t);
+    return casa === "puzzles" ? resolverPuzzles() : casa === "livro" ? lerLivro() : assistirVideo();
+  }
+  // Na rotina, cada partida usa a melhor abertura e o melhor estilo para aquele ritmo.
+  function partidaDaRotina(daCor) {
+    const mods = jogador.sessao.tipo.estilo || {};
+    const estilo = ESTILOS.slice().sort(function (a, b) { return profBase(b) + (mods[b.id] || 0) - profBase(a) - (mods[a.id] || 0); })[0];
+    jogarPartidaDaSessao(estilo, daCor[0]);
+  }
+  function renderRotina() {
+    const r = rotina(), caixa = document.getElementById("rotina");
+    const sel = function (id, nome, lista) {
+      return "<label>" + nome + '<select data-rotina="' + id + '">' + lista.map(function (x) { return '<option value="' + x[0] + '"' + (String(r[id]) === String(x[0]) ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></label>";
+    };
+    const aberta = caixa.querySelector("details") && caixa.querySelector("details").open;
+    caixa.innerHTML = "<details" + (aberta ? " open" : "") + "><summary>⚙️ Ajustar a rotina</summary><p>Os botões ⏩ e ⏭️ jogam os dias por você e param sempre que houver uma escolha importante.</p>" +
+      sel("clube", "Nos treinos do clube", FOCOS_ROTINA) + sel("casa", "Nos dias em casa", CASA_ROTINA) + sel("min", "Descansar quando a energia estiver", [[20, "abaixo de 20 (puxado)"], [35, "abaixo de 35 (equilibrado)"], [55, "abaixo de 55 (tranquilo)"]]) + "</details>";
+    caixa.querySelectorAll("select").forEach(function (s) {
+      s.onchange = function () { r[s.dataset.rotina] = s.dataset.rotina === "min" ? +s.value : s.value; salvarCarreira(); };
+    });
+  }
+
+  // ==================== HUD: agenda e avisos nas abas ====================
+  function emDias(d) { const n = Math.round((d - jogador.data) / 86400000); return n <= 0 ? "hoje" : n === 1 ? "amanhã" : "em " + n + " dias"; }
+  function renderAgenda() {
+    const c = carreira(), t = proximoTorneio(), itens = [[t.data, t.nome]];
+    const prova = PROVAS[jogador.data.getMonth()];
+    if (prova && prova >= jogador.data.getDate()) itens.push([new Date(jogador.data.getFullYear(), jogador.data.getMonth(), prova, 12), "📚 Prova"]);
+    c.contratos.forEach(function (x) { itens.push([x.prazo, "💼 Meta: " + patrocinador(x.id).nome]); });
+    if (c.equipe) itens.push([c.equipe.avaliacao, "🛡️ Avaliação da equipe"]);
+    document.getElementById("agenda").innerHTML = itens.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) {
+      return '<span class="ficha-agenda' + (x[0] - jogador.data < 3 * 86400000 ? " perto" : "") + '">' + x[1] + " <b>" + emDias(x[0]) + "</b></span>";
+    }).join("");
+    const m = c.manchetes[0], marca = function (aba, txt) { const b = document.querySelector('.aba[data-aba="' + aba + '"]'); if (txt) b.dataset.aviso = txt; else delete b.dataset.aviso; };
+    marca("painelRede", postsRestantes() || "");
+    marca("painelJornal", m && diasDesde(m.dia) <= 10 && !m.lida ? "!" : "");
+  }
+  function avisar(texto) {
+    let a = document.getElementById("aviso");
+    if (!a) { a = document.createElement("div"); a.id = "aviso"; a.setAttribute("role", "status"); document.body.append(a); }
+    a.textContent = texto;
+    a.classList.remove("oculto");
+    clearTimeout(timerAviso);
+    timerAviso = setTimeout(function () { a.classList.add("oculto"); }, 5000);
+  }
+
+  // ==================== CAPÍTULO 1: A INFÂNCIA (6 a 12 anos) ====================
+  const FIM_INFANCIA = 13;
+  // Sonhos: [id, emoji, texto, alvo, valor atual]. Cada um realizado rende um presente em dinheiro e uma lembrança.
+  const SONHOS = [
+    ["vitorias", "⚔️", "Vencer 500 partidas", 500, function () { return contadores().v || 0; }],
+    ["repertorio", "📖", "Conhecer 6 aberturas", 6, function () { return Object.keys(jogador.repertorio).length; }],
+    ["amigos", "🤝", "Fazer 5 amigos no clube", 5, function () { return (jogador.elenco || []).filter(function (s) { return s.amizade >= 3; }).length; }],
+    ["rival", "🔥", "Vencer o mesmo adversário 10 vezes", 10, function () { return Math.max.apply(null, [0].concat((jogador.elenco || []).map(function (s) { return s.h.v; }))); }],
+    ["semi", "🏆", "Chegar a 5 semifinais do Aberto", 5, function () { return carreira().podios; }],
+    ["familia", "❤️", "Ter 95 de laço familiar", 95, function () { return jogador.familia; }],
+    ["escola", "📚", "Ter nota 8,5 na escola", 8.5, function () { return escola().nota; }],
+    ["fide", "📈", "Chegar a 1500 de rating FIDE", 1500, function () { return jogador.ratingFide; }],
+    ["fama", "📣", "Ter 3.000 seguidores", 3000, function () { return carreira().seguidores; }],
+    ["marca", "💼", "Conseguir um patrocinador", 1, function () { return contadores().patro || 0; }]
+  ];
+  function sonhos() { return jogador.sonhos || (jogador.sonhos = {}); }
+  function verificarSonhos() {
+    if (jogador.legado) return;
+    SONHOS.forEach(function (s) {
+      if (sonhos()[s[0]] || s[4]() < s[3]) return;
+      sonhos()[s[0]] = formatarData(jogador.data);
+      const premio = preco(40);
+      mudarDinheiro(premio);
+      const t = "🌟 Sonho de infância realizado: " + s[2] + "! Sua família comemorou com R$ " + premio + ".";
+      adicionarHistorico("<strong>" + t + "</strong>");
+      anotar(jogador.data, "🌟 Sonho realizado", t, true);
+      avisar(t);
+      atualizarPainel();
+    });
+  }
+  function htmlSonhos() {
+    const n = Object.keys(sonhos()).length;
+    if (jogador.legado) return '<div class="ficha"><div class="ficha-nome">🌟 Infância concluída</div><p>' + n + " de " + SONHOS.length + " sonhos realizados. Sua herança: <b>" + legado().nome + "</b> (" + legado().d + ").</p></div>";
+    return '<div class="ficha"><div class="ficha-nome">🌟 Capítulo 1: a infância</div><p>Realize seus sonhos até fazer ' + FIM_INFANCIA + " anos. <b>" + n + " de " + SONHOS.length + "</b> realizados.</p>" +
+      '<div class="barra"><div style="width:' + n / SONHOS.length * 100 + '%"></div></div><div class="sonhos">' + SONHOS.map(function (s) {
+        const ok = sonhos()[s[0]];
+        return '<div class="' + (ok ? "feito" : "") + '">' + (ok ? "✅" : s[1]) + " " + s[2] + "<small>" + (ok ? "realizado em " + ok : String(Math.min(s[3], Math.round(s[4]() * 10) / 10)).replace(".", ",") + " de " + String(s[3]).replace(".", ",")) + "</small></div>";
+      }).join("") + "</div></div>";
+  }
+
+  // A cada aniversário, uma página do álbum compara o ano que passou.
+  function fotoAno() { return { idade: jogador.idade, fide: jogador.ratingFide, geral: ratingGeral(), partidas: contadores().partidas || 0, v: contadores().v || 0, fas: carreira().seguidores, sonhos: Object.keys(sonhos()).length }; }
+  function fecharTela() { const t = document.getElementById("telaTorneio"); if (t) t.remove(); }
+  function retrospectiva() {
+    const a = jogador.anoAnterior, b = fotoAno(), r = rival(), n = b.partidas - a.partidas;
+    jogador.anoAnterior = b;
+    const linha = function (nome, x, y) { return "<tr><td>" + nome + "</td><td>" + numero(x) + "</td><td><b>" + numero(y) + "</b></td></tr>"; };
+    telaTorneio("📔 Álbum: seus " + a.idade + " anos", "<p>" + (b.fide - a.fide >= 60 ? "Que ano! Você cresceu muito no tabuleiro." : b.fide >= a.fide ? "Um ano de passos firmes." : "Foi um ano difícil, mas você continuou jogando.") +
+      " Foram <b>" + plural(n, "partida", "partidas") + "</b> e <b>" + plural(b.v - a.v, "vitória", "vitórias") + "</b>.</p><table><tr><th></th><th>Antes</th><th>Agora</th></tr>" + linha("Rating FIDE", a.fide, b.fide) + linha("Média on-line", a.geral, b.geral) + linha("Seguidores", a.fas, b.fas) + linha("Sonhos realizados", a.sonhos, b.sonhos) + "</table>" +
+      (r ? "<p>🔥 Seu maior rival é " + esc(r.nome) + ": " + textoRetrospecto(r) + "</p>" : ""), [["Virar a página", function () { fecharTela(); abrirDia(); }]]);
+    adicionarHistorico("📔 Mais uma página no álbum: seus " + a.idade + " anos.");
+  }
+
+  // Aos 13 anos a infância termina: um resumo e uma herança que fica para sempre.
+  const LEGADOS = [
+    { id: "familia", emoji: "❤️", nome: "Raízes", d: "o laço familiar nunca cai abaixo de 40 e a mesada é maior" },
+    { id: "estudo", emoji: "📚", nome: "Curiosidade", d: "você aprende 6% mais" },
+    { id: "garra", emoji: "🔥", nome: "Garra", d: "+5 de força em torneios" },
+    { id: "carisma", emoji: "📣", nome: "Carisma", d: "15% mais seguidores novos" }
+  ];
+  function legado() { return LEGADOS.filter(function (l) { return l.id === jogador.legado; })[0]; }
+  function fimDaInfancia() {
+    const n = Object.keys(sonhos()).length, r = rival(), amigos = elenco().filter(function (s) { return s.amizade >= 3; });
+    telaTorneio("🎓 O fim da infância", "<div class='festa'>" + (n >= 8 ? "🌟 Infância lendária" : n >= 5 ? "✨ Infância de ouro" : "♟️ Infância no tabuleiro") + "</div><p class='festa-sub'>Aos " + jogador.idade + " anos, " + esc(jogador.nome) + " deixa de ser criança.</p>" +
+      "<ul><li>⚔️ " + numero(contadores().partidas || 0) + " partidas e " + numero(contadores().v || 0) + " vitórias</li><li>📈 " + jogador.ratingFide + " de rating FIDE</li><li>📣 " + numero(carreira().seguidores) + " seguidores</li><li>🌟 " + n + " de " + SONHOS.length + " sonhos realizados</li>" +
+      (r ? "<li>🔥 O grande rival: " + esc(r.nome) + "</li>" : "") + (amigos.length ? "<li>🤝 Amigos de clube: " + amigos.slice(0, 4).map(function (s) { return esc(s.nome); }).join(", ") + "</li>" : "") + "</ul>" +
+      "<h3>O que você leva da infância?</h3><p>Escolha uma herança. Ela vale para sempre.</p><ul>" + LEGADOS.map(function (l) { return "<li>" + l.emoji + " <b>" + l.nome + "</b>: " + l.d + "</li>"; }).join("") + "</ul>",
+      LEGADOS.map(function (l) { return [l.emoji + " " + l.nome, function () {
+        jogador.legado = l.id;
+        jogador.infancia = fotoAno();
+        const t = "A infância terminou com " + n + " de " + SONHOS.length + " sonhos realizados. Herança: " + l.nome + " (" + l.d + ").";
+        adicionarHistorico("<strong>🎓 Fim da infância</strong><br>" + t);
+        anotar(jogador.data, "🎓 Fim da infância", t, true);
+        fecharTela(); atualizarPainel(); abrirDia();
+      }]; }));
+  }
+  function capitulo() {
+    if (!jogador.anoAnterior) { jogador.anoAnterior = fotoAno(); }
+    verificarSonhos();
+    if (jogador.idade > jogador.anoAnterior.idade) { retrospectiva(); return true; }
+    if (jogador.idade >= FIM_INFANCIA && !jogador.legado) { fimDaInfancia(); return true; }
+    return false;
+  }
+
+  function comoJogar() {
+    telaTorneio("♟️ Como jogar", "<ul><li>🏫 <b>Cada dia pede uma escolha.</b> No clube você treina; em casa, joga ou estuda. Energia e humor mudam quanto você aprende.</li>" +
+      "<li>⏩ <b>Tem pressa?</b> A rotina joga os dias por você e para quando houver algo importante.</li><li>🏆 <b>Dia 10 é torneio de treino e dia 24 é o Aberto</b>, o único que muda o rating FIDE.</li>" +
+      "<li>♟️ <b>Na aba Clube</b>, conheça os adversários: cada um tem estilo e abertura favorita.</li><li>💰 <b>Guarde dinheiro.</b> Imprevistos aparecem, e não pagar tem consequência.</li><li>📣 <b>Na Rede social</b>, você ganha seguidores. Eles atraem patrocinadores e equipes.</li>" +
+      "<li>🌟 <b>Realize seus sonhos</b> antes dos " + FIM_INFANCIA + " anos: a lista está na aba Carreira.</li></ul>", [["Vamos jogar!", fecharTela]]);
+  }
+
   // ---------- SALVAR O PROGRESSO (no navegador) ----------
   const CHAVE_SAVE = "carreiraXadrez.v1";
   function salvarCarreira() {
     try {
       const n = partidasSalvas.length;
-      // o desenho do tabuleiro fica guardado só nas 150 partidas mais recentes, para não lotar o armazenamento
+      // partidas de versões antigas traziam o desenho inteiro: ele fica só nas 30 mais recentes, para não lotar o armazenamento
       const partidas = partidasSalvas.concat(partidaPendente ? [partidaPendente.registro] : []).map(function (r, i) {
-        return i < n - 150 ? Object.assign({}, r, { caixa: "" }) : r;
+        if (i < n - 300) return Object.assign({}, r, { caixa: "", pos: undefined, frase: "" });   // antigas: só o resumo
+        return r.caixa && i < n - 30 ? Object.assign({}, r, { caixa: "" }) : r;
       });
       localStorage.setItem(CHAVE_SAVE, JSON.stringify({ jogador: jogador, partidas: partidas, historico: document.getElementById("historico").innerHTML }));
     } catch (e) {
@@ -2702,8 +3960,8 @@
     document.querySelectorAll("#filtrosPartidas .filtro").forEach(function (b) {
       b.classList.toggle("ativo", b.dataset.filtro === filtroPartidas);
     });
-    // a mais recente primeiro
-    mostradas.slice().reverse().forEach(function (r) {
+    // a mais recente primeiro; a tela mostra as 100 últimas (a contagem e as estatísticas usam todas)
+    mostradas.slice(-100).reverse().forEach(function (r) {
       const classe = r.resultado === "vitória" ? "vitoria" : r.resultado;
       const rotulo = r.resultado.charAt(0).toUpperCase() + r.resultado.slice(1);
       const sinal = r.variacao >= 0 ? "+" : "";
@@ -2736,7 +3994,7 @@
       '<p><strong class="' + classe + '">Motivo:</strong> ' + esc(r.motivo) + ".</p>" +
       "<p>" + esc(r.frase) + "</p>" +
       '<p class="suave">' + esc(r.data) + " · Você jogou de " + r.corMinha + " · Estilo: " + esc(r.estilo) + " · " + esc(r.tipo) + " · " + r.lances + " lances · Abertura: " + esc(r.abertura) + "</p>" +
-      r.caixa;
+      caixaPartida(r);
     detalhe.classList.remove("oculto");
     botao.setAttribute("aria-expanded", "true");
   }
@@ -2877,7 +4135,7 @@
   // ---- família: jogar com os pais, avós, presentes ----
 
   function mudarFamilia(delta) {
-    jogador.familia = Math.max(0, Math.min(100, jogador.familia + delta));
+    jogador.familia = Math.max(jogador.legado === "familia" ? 40 : 0, Math.min(100, jogador.familia + delta));
   }
 
   // Soma uma fração de ponto em um atributo (1.0 vira +1). Devolve o texto do ganho.
@@ -3304,7 +4562,7 @@
   }
 
   function mostrarAba(id) {
-    ["painelJogo", "painelCalendario", "painelRepertorio", "painelJornal", "painelConquistas"].forEach(function (painel) {
+    ["painelJogo", "painelClube", "painelCarreira", "painelRede", "painelCalendario", "painelRepertorio", "painelJornal", "painelConquistas"].forEach(function (painel) {
       document.getElementById(painel).classList.toggle("oculto", painel !== id);
     });
     document.querySelectorAll(".aba").forEach(function (b) {
@@ -3316,7 +4574,10 @@
       renderCalendario();
     }
     if (id === "painelRepertorio") renderRepertorio();
-    if (id === "painelJornal") renderJornal();
+    if (id === "painelJornal") { renderJornal(); if (carreira().manchetes[0]) carreira().manchetes[0].lida = true; renderAgenda(); }
+    if (id === "painelClube") renderClube();
+    if (id === "painelRede") renderRede();
+    if (id === "painelCarreira") renderCarreira();
   }
 
   // ---------- NOTÍCIAS (ABA: JORNAL) ----------
@@ -3598,6 +4859,8 @@
     const pz = PUZZLES[Math.floor(rng() * PUZZLES.length)];
     lado += '<section class="j-caixa"><h3>Puzzle da semana</h3>' + desenharTabuleiro(pz.tab, false, null) + '<p class="j-peq">Brancas jogam e dão mate em 1. ' + pz.dica + '</p><details><summary>Ver solução</summary><p class="j-peq">' + pz.sol + "</p></details></section></aside>";
 
+    const sobreMim = mancheteAtual();
+    if (sobreMim) html += '<div style="border-bottom:2px solid #1d1a17;margin-bottom:14px;padding-bottom:8px">' + materia(sobreMim, 9, "j-lead") + "</div>";
     html += '<div class="j-corpo"><div class="j-principal">' + materia(materias[0], 0, "j-lead") +
       '<div class="j-duas">' + materia(materias[1], 1, "j-mat") + materia(materias[2], 2, "j-mat") + "</div></div>" + lado + "</div>";
 
@@ -3705,6 +4968,7 @@
     let mult = { bem: 0.6, normal: 1, irritado: 1.5 }[jogador.humor];
     if (jogador.doenteHoje) mult *= 1.5;
     mult *= persAtual().energia || 1;   // Cauteloso gasta menos
+    if (temStaff("nutricionista")) mult *= 0.85;
     const custo = Math.round(base * mult);
     jogador.energia = Math.max(0, jogador.energia - custo);
     return custo;
@@ -3721,7 +4985,7 @@
     const humor = { bem: 1.35, normal: 1, irritado: 0.6 }[jogador.humor];
     const energia = jogador.energia >= 60 ? 1 : jogador.energia >= 30 ? 0.8 : 0.55;
     const doente = jogador.doenteHoje ? 0.4 : 1;
-    return humor * energia * doente * (persAtual().aprende || 1) * (0.85 + Math.random() * 0.3);
+    return humor * energia * doente * (persAtual().aprende || 1) * (temStaff("treinador") ? 1.12 : 1) * (jogador.legado === "estudo" ? 1.06 : 1) * (0.85 + Math.random() * 0.3);
   }
 
   function notaRendimento(f) {
@@ -3749,10 +5013,11 @@
   const CHANCE_FRUSTRACAO = 0.12; // chance de o treino dar errado (sobe se você está irritado)
 
   function mostrarMenuDia(tipo) {
-    const clube = tipo === "clube";
+    if (piloto && jogador.data < piloto.ate) { executarRotina(tipo); return; }
+    const clube = tipo === "clube", resumo = fecharRotina();
+    renderRotina();
     mostrarEscolha(
-      (clube ? "Hoje tem treino no clube." : "Hoje é dia de jogar no chess.com.") +
-      " Você está " + humorNomes[jogador.humor] + " e com " + jogador.energia + "/100 de energia. O que faz?",
+      resumo + "Você está " + humorNomes[jogador.humor] + " e com " + jogador.energia + "/100 de energia. O que faz?",
       [
         { texto: clube ? "Treinar no clube" : "Jogar no chess.com", acao: function () { seguirDia(tipo); } }
       ].concat(clube ? [] : [
@@ -3760,8 +5025,11 @@
         { texto: "Ler um livro de xadrez", acao: lerLivro },
         { texto: "Resolver puzzles", acao: resolverPuzzles }
       ]).concat([
-        { texto: "Descansar", acao: function () { descansar(tipo); } }
-      ])
+        { texto: "Descansar", acao: function () { descansar(tipo); } },
+        { texto: "Rotina: 1 semana", emoji: "⏩", leve: true, acao: function () { comecarRotina(daquiA(7)); } },
+        { texto: "Rotina até o torneio (" + emDias(proximoTorneio().data) + ")", emoji: "⏭️", leve: true, acao: function () { comecarRotina(proximoTorneio().data); } }
+      ]),
+      clube ? "🏫 Hoje é dia de treino no clube!" : "🎮 Hoje é dia de jogar no chess.com!"
     );
   }
 
@@ -4028,6 +5296,7 @@
     else if (jogador.semanaHist !== semana) { jogador.semanaHist = semana; limparHistoricoSemanal(); }
     if (jogador.professorMes !== chaveMes(jogador.data)) { escolherProfessor(); return; }   // novo mês: escolher professor
     if (jogador.presentePendente) { eventoPresenteAniversario(); return; }               // aniversário: escolher presente
+    if (diaDaCarreira()) return;   // patrocínio, equipe, entrevista, fama ou um dilema de dinheiro
     const tipo = jogador.proxima;
     talvezTransmissao();
     if (torneioDoDia()) return;
@@ -4135,6 +5404,7 @@
     document.getElementById("telaJogo").classList.remove("oculto");
     document.getElementById("barraTopo").classList.remove("oculto");
     atualizarTela();
+    comoJogar();
   }
 
   // Tira acentos e maiúsculas para a pesquisa achar "polgar" mesmo que o nome seja "Polgár".
@@ -4315,6 +5585,7 @@
     timerConfirmaRecomeco = setTimeout(fecharConfirmacaoRecomeco, 8000);
   });
   document.getElementById("btnCancelarRecomeco").addEventListener("click", fecharConfirmacaoRecomeco);
+  document.getElementById("btnAjuda").addEventListener("click", function () { if (!document.getElementById("telaTorneio")) comoJogar(); });
   document.getElementById("btnConfirmarRecomeco").addEventListener("click", function () {
     try { localStorage.removeItem(CHAVE_SAVE); } catch (e) {}
     location.reload();
