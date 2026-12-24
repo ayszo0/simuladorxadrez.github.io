@@ -255,6 +255,39 @@
   .cq-valor { font-size: 1.5rem; color: var(--suave); }
   .cq.aberta .cq-valor { color: var(--empate); }
   #aviso { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 420px; margin: auto; padding: 12px 16px; background: var(--painel); border: 2px solid var(--empate); border-radius: 8px; z-index: 50; }
+  #apRelogio { max-width: 400px; margin: 0 auto 10px; text-align: center; }
+  #apRelogio b { font: 700 2.3rem/1.1 Georgia, serif; color: var(--empate); font-variant-numeric: tabular-nums lining-nums; }
+  #apRelogio > div { height: 8px; border-radius: 4px; background: #4d4842; overflow: hidden; }
+  #apRelogio span { display: block; height: 100%; background: var(--empate); }
+  #apRelogio.acabando b { color: var(--derrota); }
+  #apRelogio.acabando span { background: var(--derrota); }
+  .ap-dica { max-width: 400px; margin: 10px auto; padding: 8px 12px; border-left: 3px solid var(--empate); background: var(--painel); }
+  .ap-escolhas { max-width: 400px; margin: 12px auto 0; flex-direction: column; animation: surgir .4s ease-out; }
+  .ap-escolhas button { margin: 0; width: 100%; text-align: left; }
+  .ap-escolhas small { display: block; font-weight: 500; }
+  #torTab.ap-tab { max-width: min(400px, 44vh); }
+  .ap-posicao { max-width: 400px; margin: 8px auto; }
+  @media (max-height: 820px) {   /* celular e telas baixas: tudo precisa caber sem rolar */
+    #torTab.ap-tab { max-width: 33vh; }
+    #apRelogio { margin-bottom: 6px; }
+    #apRelogio b { font-size: 1.7rem; }
+    .ap-dica { margin: 6px auto; padding: 5px 10px; font-size: .85rem; line-height: 1.35; }
+    .ap-posicao { margin: 5px auto; font-size: .9rem; line-height: 1.35; }
+    .ap-escolhas { gap: 6px; margin-top: 6px; }
+    .ap-escolhas button { padding: 6px 14px; }
+  }
+  #telaBrilhante { position: fixed; inset: 0; z-index: 1100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; background: rgba(12, 11, 10, .94); animation: surgir .2s ease-out; }
+  #telaBrilhante h2 { margin: 0; color: #26c2a3; }
+  #telaBrilhante video { animation: surgir .9s ease-out; }
+  #telaBrilhante.alerta video { display: none; }
+  #telaBrilhante.alerta h2 { display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: 2rem; text-align: center; }
+  #telaBrilhante.alerta h2 span { width: 104px; height: 104px; padding: 0; font-size: 3.6rem; line-height: 100px; text-align: center; animation: selo .35s ease-out; }
+  @keyframes surgir { from { opacity: 0; } }
+  @keyframes selo { from { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { #telaBrilhante.alerta h2 span { animation: none; } }
+  #telaBrilhante h2 span { display: inline-block; padding: 0 9px; border-radius: 50%; background: #26c2a3; color: #fff; }
+  #telaBrilhante video { max-width: min(100%, 900px); max-height: 72vh; border-radius: 8px; background: #000; }
+  #torLance.brilhou { color: #26c2a3; font-weight: 700; }
   #vivo { position: fixed; left: 16px; right: 16px; top: 12px; max-width: 420px; margin: auto; padding: 12px 16px; background: var(--painel); border: 2px solid var(--derrota); border-radius: 8px; z-index: 40; max-height: 70vh; overflow-y: auto; }
   #vivo > div { margin: 6px 0 10px; }
   #vivo button { margin: 0 8px 6px 0; }
@@ -435,6 +468,7 @@
     <section class="cartao oculto" id="painelRede"></section>
 
     <section class="cartao oculto" id="painelConquistas"></section>
+
 
     <section class="oculto" id="painelJornal"><div class="jornal" id="jornal"></div></section>
 
@@ -1549,17 +1583,31 @@
     const estiloDoTempo = Object.assign({}, estilo, { diff: estilo.diff * tipo.diff });   // partida rápida = mais surpresas
     const chances = calcularChances(forca, ratingAdversario, estiloDoTempo);
     const dados = rolarDados(chances.limiarVitoria, chances.limiarEmpate);
-    const resultado = dados.resultado;
-
-    const pontos = resultado === "vitória" ? 1 : resultado === "empate" ? 0.5 : 0;
     const esperado = chanceDeVitoria(jogador.ratings[modo], ratingAdversario);
     const ratingAntigo = jogador.ratings[modo];
+    const aberturaAdv = torneio && corDaAbertura(torneio.adv.socio.abertura) !== corMinha ? torneio.adv.socio.abertura : "";
+    const gerar = function (pts, inicio, pTempo) {
+      return gerarPartida(pts, corMinha === "brancas", nomeAbertura || aberturaAdv, nomeAbertura ? overallUsado : 30, forca + tipo.precisao * 15, ratingAdversario + tipo.precisao * 15, pTempo, inicio);
+    };
+    const primeira = gerar({ "vitória": 1, "empate": 0.5, "derrota": 0 }[dados.resultado], null, tipo.pTempo);
+    const critico = torneio && torneio.apuros && primeira ? momentoCritico(primeira, corMinha === "brancas") : 0;
+    if (critico) {
+      delete jogador.ratings.torneio;   // enquanto você decide, o rating provisório não pode ir para o salvamento
+      torneio.apuros({ p: primeira, k: critico, brancas: corMinha === "brancas", adv: torneio.adv, forca: forca, ratingAdv: ratingAdversario, continuar: gerar }, function (jogo, pts, texto) {
+        jogador.ratings.torneio = jogador.ratingFide;
+        return fechar(pts === 1 ? "vitória" : pts ? "empate" : "derrota", jogo, texto, critico);
+      });
+      return null;
+    }
+    return fechar(dados.resultado, primeira, "", 0);
+
+    // Daqui em diante o resultado é definitivo. "apuros" é o texto da decisão, se houve, e "desde" o lance dela.
+    function fechar(resultado, jogo, apuros, desde) {
+    const pontos = resultado === "vitória" ? 1 : resultado === "empate" ? 0.5 : 0;
     if (!torneio) jogador.ratings[modo] = novoRating(jogador.ratings[modo], esperado, pontos);
     const variacao = !torneio ? jogador.ratings[modo] - ratingAntigo : torneio.oficial ? kFide() * (pontos - chanceDeVitoria(jogador.ratingFide, ratingAdversario)) : 0;
 
     // Como a partida terminou, a posição final e os relógios.
-    const aberturaAdv = torneio && corDaAbertura(torneio.adv.socio.abertura) !== corMinha ? torneio.adv.socio.abertura : "";
-    const jogo = gerarPartida(pontos, corMinha === "brancas", nomeAbertura || aberturaAdv, nomeAbertura ? overallUsado : 30, forca + tipo.precisao * 15, ratingAdversario + tipo.precisao * 15, tipo.pTempo);
     const fim = !jogo ? sortearFim(resultado, tipo) : ({ "Xeque-mate": "mate", "Abandono": "desistência", "Vitória no tempo": "tempo", "Afogamento": "afogamento", "Empate por repetição": "repetição", "Empate por falta de material": "material" })[jogo.fim] || "acordo";
     const modelo = sortear(POSICOES[fim]);
     const lances = jogo ? Math.ceil(jogo.lances.length / 2) : modelo.lances[0] + Math.floor(Math.random() * (modelo.lances[1] - modelo.lances[0] + 1));
@@ -1577,6 +1625,7 @@
     // Com o motor, a revisão conta os lances de verdade; sem internet (sem a chess.js), ela é simulada.
     const revMeu = jogo ? jogo.rev[corMinha === "brancas" ? "w" : "b"] : gerarRevisao(alvoMeu, lances, livroMeu, ratingAntigo);
     const revAdv = jogo ? jogo.rev[corMinha === "brancas" ? "b" : "w"] : gerarRevisao(alvoAdv, lances, livroAdv, ratingAdversario);
+    const letra = corMinha === "brancas" ? "w" : "b", jaBrilhou = !!jogo && jogo.brilhantes.some(function (n) { return n <= desde && (n % 2 === 1) === (letra === "w"); });
     if (jogo) { /* nada a ajustar */ } else if (resultado === "derrota" && (fim === "mate" || fim === "desistência")) garantirCapivarada(revMeu);
     if (!jogo && resultado === "vitória" && (fim === "mate" || fim === "desistência")) garantirCapivarada(revAdv);
 
@@ -1605,13 +1654,14 @@
     registrarPartida({ resultado: resultado, modo: modo, estilo: estilo.id, fim: fim, cor: corMinha, dif: ratingAdversario - ratingAntigo, brilhante: revMeu.brilhante, antes: antesDaPartida });
 
     // Texto da partida.
-    const frase = aplicarGenero(sortear(descricoes[resultado + "-" + fim]), adversario.genero);
+    const frase = (apuros ? apuros + " " : "") + aplicarGenero(sortear(descricoes[resultado + "-" + fim]), adversario.genero);
     const classe = resultado === "vitória" ? "vitoria" : resultado;
     const sinal = variacao >= 0 ? "+" : "";
     let detalhe = "Dado 1: tirou " + dados.dado1.toFixed(1) + " (vitória com " + chances.limiarVitoria.toFixed(1) + " ou mais)";
     if (dados.dado2 !== null) {
       detalhe += ". Dado 2: tirou " + dados.dado2.toFixed(1) + " (empate com " + chances.limiarEmpate.toFixed(1) + " ou mais)";
     }
+    if (apuros) detalhe = "O resultado saiu da sua decisão nos apuros de tempo.";
     const comparacao = ratingAdversario >= ratingAntigo + 150 ? " · oponente muito mais forte que você" :
       ratingAdversario <= ratingAntigo - 150 ? " · oponente muito mais fraco que você" : "";
 
@@ -1643,7 +1693,8 @@
     };
     if (torneio) delete jogador.ratings.torneio;
     const avisoMural = registrarMural(resultado, corMinha, ratingAdversario, ratingAntigo);
-    return { jogo: jogo, html: html + avisoMural, resultado: resultado, variacao: variacao, registro: registro, aberturaUsada: nomeAbertura };
+    return { jogo: jogo, html: html + avisoMural, resultado: resultado, variacao: variacao, registro: registro, aberturaUsada: nomeAbertura, brilhante: jaBrilhou ? 0 : revMeu.brilhante, apuros: apuros, desde: desde };   // se já brilhou antes dos apuros, o vídeo já passou
+    }
   }
 
   // ---- sessão do dia: de 3 a 5 partidas, uma por vez ----
@@ -1767,7 +1818,7 @@
     partidaPendente = { li: linha, registro: partida.registro };
     renderEstatPartidas();
     atualizarPainel();
-    depoisDaPartida();
+    mostrarVideo(sortearVideo(partida), depoisDaPartida);
   }
 
   function depoisDaPartida() {
@@ -1974,8 +2025,8 @@
   ];
   const ATRIBUTO_DA_LICAO = { normal: null, teorico: "abertura", agressivo: "tatica", estrategico: "finais", seguro: "finais" };
 
-  function talvezAprender(chave, chance) {
-    if (Math.random() >= Math.min(0.9, chance * fatorAprendizado()) / custoAtributo(chave)) return false;
+  function talvezAprender(chave, base) {
+    if (Math.random() >= (Math.min(0.9, base * fatorAprendizado()) / custoAtributo(chave))) return false;
     jogador.atributos[chave] += 1;
     return true;
   }
@@ -2708,18 +2759,21 @@
 
   // Joga a partida inteira. O resultado (pts) já vem decidido pelas chances de rating; o motor escolhe os lances no nível
   // de cada um e, quando a partida foge do resultado, um lado sente a pressão e erra mais. pts = null: partida livre.
-  function gerarPartida(pts, brancas, abertura, overall, ratingMeu, ratingAdv, pTempo) {
+  // Com "inicio" (veja cortarPartida), a partida continua daquela posição em vez de começar do zero.
+  function gerarPartida(pts, brancas, abertura, overall, ratingMeu, ratingAdv, pTempo, inicio) {
     if (typeof Chess === "undefined") return null;
     const rW = brancas ? ratingMeu : ratingAdv, rB = brancas ? ratingAdv : ratingMeu, nivel = (rW + rB) / 2;
     const linha = (LANCES_ABERTURA[abertura] ? sortear(LANCES_ABERTURA[abertura]) : sortear(LANCES_IMPROVISO)).split(" ");
-    const teoria = linha.slice(0, abertura ? Math.round(6 + (overall || 0) / 8 + Math.max(0, nivel) / 350) : Math.round(2 + nivel / 350));
+    const teoria = inicio ? inicio.lances.slice(0, inicio.teoria) : linha.slice(0, abertura ? Math.round(6 + (overall || 0) / 8 + Math.max(0, nivel) / 350) : Math.round(2 + nivel / 350));
     const livre = pts === null, vence = livre || pts === 0.5 ? null : (pts === 1) === brancas ? "w" : "b";
-    const cairTempo = vence && Math.random() < (pTempo || 0) ? 50 + Math.floor(Math.random() * 50) : 999;
+    const cairTempo = vence && Math.random() < (pTempo || 0) ? (inicio ? inicio.lances.length + 8 : 50) + Math.floor(Math.random() * (inicio ? 24 : 50)) : 999;
     let ultima;
     for (let tentativa = 0; tentativa < 3; tentativa++) {
-      const jogo = new Chess(), posicoes = [jogo.fen()], avals = [20], lances = [], vistas = {}, rev = { w: {}, b: {} };
-      CATS.forEach(function (c) { rev.w[c.id] = 0; rev.b[c.id] = 0; });
-      let fim = "", aval = 20, calma = 0, perdido = 0, erroAnterior = false;
+      const jogo = new Chess(), base = inicio ? cortarPartida(inicio, inicio.lances.length) : null;
+      const posicoes = base ? base.posicoes : [jogo.fen()], avals = base ? base.avals : [20], lances = base ? base.lances : [], brilhantes = base ? base.brilhantes : [], cats = base ? base.cats : [], vistas = {}, rev = base ? base.rev : { w: {}, b: {} };
+      if (base) lances.forEach(function (san) { jogo.move(san); const pos = jogo.fen().split(" ").slice(0, 4).join(" "); vistas[pos] = (vistas[pos] || 0) + 1; });
+      else CATS.forEach(function (c) { rev.w[c.id] = 0; rev.b[c.id] = 0; });
+      let fim = "", aval = avals[avals.length - 1], calma = 0, perdido = 0, erroAnterior = false;
       while (!fim) {
         const lance = lances.length, vez = jogo.turn(), sinal = vez === "w" ? 1 : -1, r = vez === "w" ? rW : rB;
         let san = teoria[lance], mate = false, afogado = false;
@@ -2748,6 +2802,8 @@
           if (!m) { fim = "x"; break; }
           const cat = classificarLance(lista, m, erroAnterior, m === lista[0] && ehSacrificio(jogo, m, feito));
           rev[vez][cat]++;
+          cats[lance + 1] = cat;
+          if (cat === "brilhante") brilhantes.push(lance + 1);   // posição logo depois do lance (ímpar = brancas)
           erroAnterior = cat === "erro" || cat === "capivarada";
           aval = m.nota * sinal;
         }
@@ -2767,11 +2823,183 @@
         else if (!vence && !livre && n > 50 && calma >= 10 && Math.random() < 0.12) fim = "Empate por acordo";
         else if (n >= 200) fim = livre ? "Empate por acordo" : "x";
       }
-      ultima = { abertura: abertura || "", teoria: teoria.length, vencedor: livre ? (fim === "Xeque-mate" ? (jogo.turn() === "w" ? "b" : "w") : null) : vence, posicoes: posicoes, lances: lances, avals: avals, rev: rev, fim: fim };
+      ultima = { abertura: abertura || "", teoria: teoria.length, vencedor: livre ? (fim === "Xeque-mate" ? (jogo.turn() === "w" ? "b" : "w") : null) : vence, posicoes: posicoes, lances: lances, avals: avals, brilhantes: brilhantes, cats: cats, rev: rev, fim: fim };
       if (fim !== "x") return ultima;
     }
     ultima.fim = vence ? "Vitória no tempo" : "Empate por acordo";
     return ultima;
+  }
+
+  // ==================== APUROS DE TEMPO (só nos campeonatos) ====================
+  // Num momento crítico a reprodução para e você decide contra o relógio. A partida continua daquela posição,
+  // com um novo resultado que depende da posição, da sua força e da escolha.
+  const CHANCE_APUROS = 0.5, CHANCE_APUROS_FINAL = 0.75;   // fase suíça; semifinais e final
+  const SEGUNDOS_APUROS = 12, SEGUNDOS_APUROS_INICIO = 25;   // nas duas primeiras vezes há mais tempo para ler
+
+  // O lance em que a posição está em aberto e a avaliação mais balança, na sua vez de jogar. 0 = não houve.
+  function momentoCritico(p, brancas) {
+    const total = p.lances.length;
+    let melhor = 0, alto = 0;
+    for (let i = Math.max(p.teoria + 8, 20); i <= Math.min(total - 6, Math.floor(total * 0.8)); i++) {
+      if (i % 2 !== (brancas ? 0 : 1) || Math.abs(p.avals[i]) > 300) continue;
+      const balanco = Math.abs(p.avals[i + 1] - p.avals[i]) + Math.abs(p.avals[i] - p.avals[i - 2]) + 1;
+      if (balanco > alto) { alto = balanco; melhor = i; }
+    }
+    return melhor;
+  }
+  // A mesma partida só até a posição "ate" (cópia nova, para poder continuar por outro caminho).
+  function cortarPartida(p, ate, fim, vencedor) {
+    const rev = { w: {}, b: {} };
+    CATS.forEach(function (c) { rev.w[c.id] = 0; rev.b[c.id] = 0; });
+    for (let n = 1; n <= ate; n++) rev[n % 2 ? "w" : "b"][p.cats[n] || "livro"]++;
+    return { abertura: p.abertura, teoria: Math.min(p.teoria, ate), vencedor: vencedor || null, posicoes: p.posicoes.slice(0, ate + 1), lances: p.lances.slice(0, ate), avals: p.avals.slice(0, ate + 1),
+      cats: p.cats.slice(0, ate + 1), brilhantes: p.brilhantes.filter(function (n) { return n <= ate; }), rev: rev, fim: fim || "" };
+  }
+
+  // Quanto vale a posição para você (0 a 1) e as chances de cada escolha.
+  function dadosApuros(p, k, brancas, forca, ratingAdv) {
+    const antes = Math.max(0.03, Math.min(0.97, chanceDeVitoria(forca, ratingAdv))), cp = p.avals[k] * (brancas ? 1 : -1);
+    const valor = 1 / (1 + Math.exp(-(Math.log(antes / (1 - antes)) + cp * 0.0025)));
+    const entre = function (min, v, max) { return Math.max(min, Math.min(max, v)); };
+    return {
+      valor: valor,
+      acerto: entre(0.25, 0.38 + jogador.atributos.tatica * 0.0022 + (jogador.energia - 50) * 0.002, 0.78),
+      seguro: Math.min(0.04, jogador.atributos.finais * 0.0008 - 0.04),
+      aceita: entre(0.03, 0.3 + (pctVitoria(cp) - 50) / 60 + (forca - ratingAdv) / 600, 0.92)
+    };
+  }
+  // Valor esperado (0 a 1) e parcela de empates -> pontos.
+  function sortearPontos(valor, empates) {
+    const v = Math.max(0.02, Math.min(0.98, valor)), e = empates * (1 - Math.abs(2 * v - 1)), r = Math.random();
+    return r < v - e / 2 ? 1 : r < v + e / 2 ? 0.5 : 0;
+  }
+  function resolverApuros(escolha, d) {
+    if (escolha === "calcular") {
+      const certo = Math.random() < d.acerto;
+      return { pts: sortearPontos(d.valor + (certo ? 0.22 : -0.22), 0.15), pTempo: 0.25, texto: certo ? "🧠 Calculei tudo a tempo e achei o melhor caminho." : "🧠 Gastei o relógio calculando e me perdi nas variantes." };
+    }
+    if (escolha === "simplificar") return { pts: sortearPontos(d.valor + d.seguro, 0.65), pTempo: 0.05, texto: "♟️ Simplifiquei a posição para jogar com segurança." };
+    if (escolha === "empate") {
+      if (Math.random() < d.aceita) return { pts: 0.5, acordo: true, texto: "🤝 Ofereci empate e a proposta foi aceita." };
+      return { pts: sortearPontos(d.valor - 0.04, 0.25), pTempo: 0.1, texto: "🤝 Ofereci empate, mas a proposta foi recusada e a partida seguiu." };
+    }
+    return { pts: sortearPontos(d.valor - 0.15, 0.2), pTempo: 0.35, texto: "⏱️ O tempo de pensar acabou e joguei o primeiro lance que vi." };
+  }
+
+  // A tela da decisão. Chama escolher("calcular" | "simplificar" | "empate" | "tempo") uma única vez.
+  function mostrarApuros(p, k, brancas, d, escolher) {
+    const vezes = jogador.apuros || 0, total = vezes < 2 ? SEGUNDOS_APUROS_INICIO : SEGUNDOS_APUROS;
+    jogador.apuros = vezes + 1;
+    let resta = total, ultimo = performance.now(), decidiu = false;
+    const decidir = function (qual) {
+      if (decidiu) return;
+      decidiu = true;
+      clearInterval(relogio);
+      document.removeEventListener("keydown", tecla);
+      escolher(qual);
+    };
+    const animo = d.aceita > 0.6 ? "parece disposto a aceitar" : d.aceita > 0.3 ? "parece em dúvida" : "parece decidido a vencer";
+    telaTorneio("⏱️ Apuros de tempo!", "<div id='apRelogio' role='timer'><b></b><div><span></span></div></div>" + (vezes < 2 ? "<p class='ap-dica'>Momento crítico! Escolha antes de o relógio zerar. Sua decisão muda o resto da partida.</p>" : "") +
+      "<div id='torTab' class='ap-tab'>" + desenharTabuleiro(p.posicoes[k].split(" ")[0], !brancas, null) + "</div><p id='torLance' class='ap-posicao'>" + vantagem(p, k).texto + ". Você joga de " + (brancas ? "brancas" : "pretas") + ".</p>", [
+      ["🧠 Calcular", function () { decidir("calcular"); }], ["♟️ Simplificar", function () { decidir("simplificar"); }], ["🤝 Oferecer empate", function () { decidir("empate"); }]]);
+    const tela = document.getElementById("telaTorneio"), caixa = tela.querySelector(".tor-botoes"), marcador = document.getElementById("apRelogio");
+    caixa.classList.add("ap-escolhas");
+    ["Arriscar pela vitória. Chance de acertar: " + Math.round(d.acerto * 100) + "%", "Menos risco e mais empates", "O adversário " + animo].forEach(function (t, i) {
+      const s = document.createElement("small");
+      s.textContent = t;
+      caixa.children[i].append(s);
+    });
+    const tecla = function (e) { const q = ["calcular", "simplificar", "empate"][+e.key - 1]; if (q) decidir(q); };
+    const mostrar = function () {
+      marcador.querySelector("b").textContent = "0:" + String(Math.ceil(resta)).padStart(2, "0");
+      marcador.querySelector("span").style.width = resta / total * 100 + "%";
+      marcador.classList.toggle("acabando", resta <= 5);
+    };
+    document.addEventListener("keydown", tecla);
+    mostrar();
+    const relogio = setInterval(function () {
+      if (!marcador.isConnected) { clearInterval(relogio); document.removeEventListener("keydown", tecla); return; }
+      const agora = performance.now();
+      if (!document.hidden) resta = Math.max(0, resta - (agora - ultimo) / 1000);   // em outra aba, o relógio espera
+      ultimo = agora;
+      mostrar();
+      if (resta <= 0) decidir("tempo");
+    }, 100);
+  }
+
+  // Reproduz até o momento crítico, pede a decisão e continua a partida.
+  // m: { p, k, brancas, adv, forca, ratingAdv, continuar(pts, inicio, pTempo) }; no fim chama terminar(jogo, pts, texto).
+  function jogarComApuros(m, terminar) {
+    const inicio = cortarPartida(m.p, m.k), meu = inicio.rev[m.brancas ? "w" : "b"].brilhante;
+    mostrarPartida(m.p, m.brancas, m.adv, function () {
+      const d = dadosApuros(m.p, m.k, m.brancas, m.forca, m.ratingAdv);
+      mostrarApuros(m.p, m.k, m.brancas, d, function (escolha) {
+        if (escolha === "calcular") { gastarEnergia(3); atualizarPainel(); }
+        const r = resolverApuros(escolha, d);
+        telaTorneio("⏱️ Apuros de tempo!", "<p>" + r.texto + "</p>", []);
+        setTimeout(function () {
+          terminar(r.acordo ? cortarPartida(m.p, m.k, "Empate por acordo") : m.continuar(r.pts, inicio, r.pTempo), r.pts, r.texto);
+        }, 900);
+      });
+    }, "", sortearVideo({ brilhante: meu }), { ate: m.k });
+  }
+
+  // ---- vídeo do lance brilhante ----
+  const VIDEOS_BRILHANTE = ["videos/brilhante-1.mp4", "videos/brilhante-2.mp4", "videos/brilhante-3.mp4", "videos/brilhante-4.mp4"];
+  const CHANCE_VIDEO = 1;   // todo lance brilhante seu mostra um dos vídeos (1 = sempre)
+  function sortearVideo(partida) { return partida.brilhante > 0 && Math.random() < CHANCE_VIDEO ? escolherVideo() : null; }
+  function escolherVideo() { return sortear(VIDEOS_BRILHANTE); }
+  const TEMPO_ALERTA = 500;   // duração do alerta antes do vídeo, em milésimos de segundo
+  // Primeiro um alerta suave, depois o vídeo (com o som subindo aos poucos) e só então o jogo segue.
+  // Sem vídeo sorteado, segue direto; se o arquivo não abrir, mostra só o alerta.
+  function mostrarVideo(arquivo, seguir) {
+    if (!arquivo) { seguir(); return; }
+    const tela = document.createElement("div"), video = document.createElement("video"), botao = document.createElement("button");
+    let acabou = false, falhou = false, espera = null, som = null;
+    const fechar = function () {
+      if (acabou) return;
+      acabou = true;
+      clearTimeout(espera);
+      clearInterval(som);
+      document.removeEventListener("keydown", tecla);
+      video.pause();
+      tela.remove();
+      seguir();
+    };
+    const tecla = function (e) { if (e.key === "Escape") fechar(); };
+    tela.id = "telaBrilhante";
+    tela.setAttribute("role", "dialog");
+    tela.setAttribute("aria-modal", "true");
+    tela.setAttribute("aria-label", "Lance brilhante");
+    tela.className = "alerta";
+    tela.innerHTML = "<h2><span>!!</span> Lance brilhante!</h2>";
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.volume = 0.03;   // começa baixinho; com zero, o navegador pausaria o vídeo quando o som subisse
+    video.onended = fechar;
+    video.onerror = function () { falhou = true; if (!tela.classList.contains("alerta")) fechar(); };
+    video.src = arquivo;
+    botao.textContent = "Pular vídeo";
+    botao.onclick = fechar;
+    tela.append(video, botao);
+    document.body.append(tela);
+    document.addEventListener("keydown", tecla);
+    botao.focus();
+    espera = setTimeout(function () {
+      if (falhou) { fechar(); return; }
+      tela.classList.remove("alerta");
+      botao.textContent = "Continuar";
+      // se o navegador bloquear o som automático, toca sem som (dá para ligar nos controles)
+      video.play().catch(function () { if (!acabou) { video.muted = true; video.play().catch(function () {}); } });
+      let volume = 0.03;
+      som = setInterval(function () {
+        if (Math.abs(video.volume - volume) > 0.01) { clearInterval(som); return; }   // você mexeu no volume: vale o seu
+        volume = Math.min(0.6, volume + 0.03);
+        video.volume = volume;
+        if (volume >= 0.6) clearInterval(som);
+      }, 100);
+    }, TEMPO_ALERTA);
   }
 
   // Sorteio/emparceiramento: os confrontos aparecem um a um antes da partida.
@@ -2829,7 +3057,12 @@
       jogador.ultimaEscolha[cor] = { abertura: abertura, estilo: e.id };
       gastarEnergia(4);
       const tipo = { modo: "torneio", nome: T.oficial ? "Torneio oficial" : "Torneio de treino", segundos: 3600, diff: 1, estilo: {}, precisao: 3, pTempo: 0.08 };
-      const partida = jogarPartida(e, tipo, cor, abertura, { adv: adv, oficial: T.oficial, bonus: (CONTRA_ESTILO[adv.socio.estilo] === e.id ? 10 : 0) + (!abertura && temPreparo(adv.socio, cor) ? BONUS_PREPARO : 0) + forcaDaFama() + (temStaff("analista") ? 6 : 0) + (jogador.legado === "garra" ? 5 : 0) });
+      const comApuros = T.fase && !T.rapido && Math.random() < (T.semis ? CHANCE_APUROS_FINAL : CHANCE_APUROS);   // a peneira das equipes não tem fase
+      const partida = jogarPartida(e, tipo, cor, abertura, { apuros: comApuros ? function (m, fechar) { jogarComApuros(m, function (jogo, pts, texto) { concluir(e, fechar(jogo, pts, texto)); }); } : null, adv: adv, oficial: T.oficial, bonus: (CONTRA_ESTILO[adv.socio.estilo] === e.id ? 10 : 0) + (!abertura && temPreparo(adv.socio, cor) ? BONUS_PREPARO : 0) + forcaDaFama() + (temStaff("analista") ? 6 : 0) + (jogador.legado === "garra" ? 5 : 0) });
+      if (partida) concluir(e, partida);   // com apuros, conclui depois da decisão
+    }
+
+    function concluir(e, partida) {
       const pts = partida.resultado === "vitória" ? 1 : partida.resultado === "empate" ? 0.5 : 0;
       const res = pts === 1 ? "v" : pts === 0 ? "d" : "e";
       T.res[res] += 1;
@@ -2847,7 +3080,8 @@
       const aprendeu = talvezAprender(ATRIBUTO_DA_LICAO[e.id] || sortear(Object.keys(nomesAtributos)), T.t.aprende);
       if (fraqueza(e.id) < 0) jogador.fraquezas[e.id] = Math.min(0, fraqueza(e.id) + 2);
       atualizarPainel();
-      if (T.rapido) return depois(pts);
+      const video = sortearVideo(partida);
+      if (T.rapido) return mostrarVideo(video, function () { depois(pts); });
       const revisao = function () {
         telaTorneio("Revisão da partida", partida.html + (aprendeu ? "<p>Você aprendeu algo: +1 de atributo.</p>" : ""), [["Continuar", function () {
           if (pts !== 0 || T.caderno || !partida.jogo) return depois(pts);
@@ -2855,8 +3089,8 @@
           caderno(partida.jogo, brancas, e.id, function () { depois(pts); });
         }]]);
       };
-      if (partida.jogo) mostrarPartida(partida.jogo, brancas, adv, revisao);
-      else revisao();
+      if (partida.jogo) mostrarPartida(partida.jogo, brancas, adv, revisao, "", video, { de: partida.desde, nota: partida.apuros });
+      else mostrarVideo(video, revisao);
     }
   }
 
@@ -2904,10 +3138,14 @@
     return { brancas: pct, texto: Math.abs(m) < 1 ? "Posição equilibrada" : lado + (Math.abs(m) >= 5 ? " ganhando" : " melhor") + " (+" + Math.abs(m).toFixed(1) + (motivos.length ? ": " + motivos.join(", ") : "") + ")" };
   }
 
-  function mostrarPartida(p, brancas, adv, seguir, rotulo) {
-    let i = 0, relogio = null;
-    telaTorneio(esc(jogador.nome) + " × " + esc(adv.nome), "<div id='torBarra'><span></span></div><p id='torVant'></p><div id='torTab'></div><p id='torLance'></p>",
-      [["Pular para o fim", function () { i = p.posicoes.length - 1; desenhar(); }], [rotulo || "Ver revisão", function () { seguir(); }]]);
+  // Com "video", a reprodução para no seu lance brilhante, mostra o vídeo e continua.
+  // "trecho": { de, ate, nota }. Com "ate", segue sozinha ao chegar lá, sem mostrar o fim da partida.
+  function mostrarPartida(p, brancas, adv, seguir, rotulo, video, trecho) {
+    const t = trecho || {}, limite = t.ate || p.posicoes.length - 1;
+    let i = t.de || 0, relogio = null;
+    const meus = (p.brilhantes || []).filter(function (n) { return (n % 2 === 1) === brancas; });
+    telaTorneio(esc(jogador.nome) + " × " + esc(adv.nome), "<div id='torBarra'><span></span></div><p id='torVant'></p><div id='torTab'></div><p id='torLance'></p>" + (t.nota ? "<p class='ap-dica'>" + esc(t.nota) + "</p>" : ""),
+      [["Pular para o fim", function () { clearInterval(relogio); i = limite; avancou(); }], [rotulo || "Ver revisão", function () { seguir(); }]]);
     const botoes = document.querySelectorAll("#telaTorneio .tor-botoes button"), tabEl = document.getElementById("torTab");
     botoes[1].hidden = true;
     function desenhar() {
@@ -2916,19 +3154,38 @@
       const v = vantagem(p, i);
       document.querySelector("#torBarra span").style.width = v.brancas + "%";
       document.getElementById("torVant").textContent = v.texto;
-      document.getElementById("torLance").textContent = fim ? p.fim + " no lance " + Math.ceil(p.lances.length / 2) + "."
-        : i ? Math.ceil(i / 2) + (i % 2 ? ". " : "... ") + p.lances[i - 1] + (i <= p.teoria ? " · " + p.abertura : "") : "Começo da partida";
+      const lance = document.getElementById("torLance");
+      lance.classList.toggle("brilhou", !fim && meus.indexOf(i) >= 0);
+      lance.textContent = fim ? p.fim + " no lance " + Math.ceil(p.lances.length / 2) + "."
+        : i ? Math.ceil(i / 2) + (i % 2 ? ". " : "... ") + p.lances[i - 1] + (meus.indexOf(i) >= 0 ? "!! · Lance brilhante!" : "") + (i <= p.teoria ? " · " + p.abertura : "") : "Começo da partida";
       if (fim) { clearInterval(relogio); botoes[0].hidden = true; botoes[1].hidden = false; }
     }
+    function andar() {
+      relogio = setInterval(function () {
+        if (!tabEl.isConnected) return clearInterval(relogio);
+        i++;
+        avancou();
+      }, 350);
+    }
+    function avancou() {
+      desenhar();
+      const brilho = meus.filter(function (n) { return n > (t.de || 0); })[0];
+      if (video && brilho && i >= brilho) {
+        const v = video;
+        video = null;
+        clearInterval(relogio);
+        mostrarVideo(v, function () { if (i < limite) andar(); else chegou(); });
+      } else if (i >= limite) chegou();
+    }
+    function chegou() { clearInterval(relogio); if (t.ate) seguir(); }
     desenhar();
-    relogio = setInterval(function () { if (!tabEl.isConnected) return clearInterval(relogio); i++; desenhar(); }, 350);
+    if (i < limite) andar();
   }
 
   const PREMIOS = [500, 300, 150, 80];   // 1º, 2º, 3º e 4º do Aberto, em R$
 
   function licaoDoTorneio(lugar) {
-    const chance = lugar === 1 ? 0 : lugar <= 4 ? 0.12 : 0.4;
-    if (Math.random() < chance) {
+    if (Math.random() < (lugar === 1 ? 0 : lugar <= 4 ? 0.12 : 0.4)) {
       const e = sortear(ESTILOS);
       jogador.energia = Math.max(0, jogador.energia - 15);
       jogador.humor = jogador.humorPendente = "irritado";
@@ -3117,11 +3374,11 @@
   ];
   function irritar() { jogador.humor = "irritado"; return ""; }
 
-  function dilema() {
+  function dilema(escolhido) {
     const c = carreira();
     c.vistos = (c.vistos || []).slice(-8);   // não repete os últimos
     const lista = DILEMAS.filter(function (d) { return c.vistos.indexOf(d.t) < 0 && (!d.se || d.se()); });
-    const d = sortear(lista), valor = preco(d.p), tem = jogador.dinheiro || 0;
+    const d = escolhido || sortear(lista), valor = preco(d.p), tem = jogador.dinheiro || 0;
     c.vistos.push(d.t);
     c.ultimoDilema = new Date(+jogador.data);
     const opcoes = [{ texto: tem >= valor ? "Pagar R$ " + valor : "Pagar R$ " + valor + " (faltam R$ " + (valor - tem) + ")", emoji: "💸", bloqueada: tem < valor,
@@ -3260,10 +3517,10 @@
     [3, "📚 A fama chegou à escola", "Todo mundo quer foto no recreio, e a lição ficou para trás.", [["Estudar à noite", "🌙", function () { gastarEnergia(12); return "a nota se manteve, mas você está cansado. Energia agora em " + jogador.energia; }], ["Aproveitar a atenção", "🤳", function () { mudarNota(-1.5); return "nota −1,5 e " + ganharFas(20, 4); }]]],
     [4, "📰 Uma foto fora de contexto", "Um site de fofoca publicou você bocejando na partida de um colega.", [["Pedir desculpas ao colega", "🤝", function () { return "vocês riram juntos da história: " + mudarImagem(4); }], ["Processar o site", "⚖️", function () { return Math.random() < 0.5 ? "o site se retratou: " + mudarImagem(6) : "a história só cresceu: " + mudarImagem(-7); }, 150]]]
   ];
-  function eventoFama() {
+  function eventoFama(escolhido) {
     const n = nivelFama(), c = carreira();
     c.ultimoSocial = new Date(+jogador.data);
-    const e = sortear(EVENTOS_FAMA.filter(function (x) { return x[0] <= n && x[1] !== c.ultimoFato; }));
+    const e = escolhido || sortear(EVENTOS_FAMA.filter(function (x) { return x[0] <= n && x[1] !== c.ultimoFato; }));
     c.ultimoFato = e[1];
     mostrarEscolha(e[2], e[3].map(function (o) {
       const custo = o[3] ? preco(o[3]) : 0;
@@ -3739,7 +3996,7 @@
   function comoJogar() {
     telaTorneio("♟️ Como jogar", "<ul><li>🏫 <b>Cada dia pede uma escolha.</b> No clube você treina; em casa, joga ou estuda. Energia e humor mudam quanto você aprende.</li>" +
       "<li>⏩ <b>Tem pressa?</b> A rotina joga os dias por você e para quando houver algo importante.</li><li>🏆 <b>Dia 10 é torneio de treino e dia 24 é o Aberto</b>, o único que muda o rating FIDE.</li>" +
-      "<li>♟️ <b>Na aba Clube</b>, conheça os adversários: cada um tem estilo e abertura favorita.</li><li>💰 <b>Guarde dinheiro.</b> Imprevistos aparecem, e não pagar tem consequência.</li><li>📣 <b>Na Rede social</b>, você ganha seguidores. Eles atraem patrocinadores e equipes.</li>" +
+      "<li>⏱️ <b>Apuros de tempo:</b> nos torneios, um momento crítico pode pedir uma decisão rápida: calcular, simplificar ou oferecer empate.</li><li>♟️ <b>Na aba Clube</b>, conheça os adversários: cada um tem estilo e abertura favorita.</li><li>💰 <b>Guarde dinheiro.</b> Imprevistos aparecem, e não pagar tem consequência.</li><li>📣 <b>Na Rede social</b>, você ganha seguidores. Eles atraem patrocinadores e equipes.</li>" +
       "<li>🌟 <b>Realize seus sonhos</b> antes dos " + FIM_INFANCIA + " anos: a lista está na aba Carreira.</li></ul>", [["Vamos jogar!", fecharTela]]);
   }
 
@@ -3831,7 +4088,10 @@
   ];
   function talvezTransmissao() {
     const u = jogador.ultimaTransmissao;
-    if ((u && jogador.data - u < 10 * 86400000) || Math.random() > 0.25) return;
+    if ((u && jogador.data - u < 10 * 86400000) || Math.random() >= 0.25) return;
+    mostrarTransmissao();
+  }
+  function mostrarTransmissao() {
     jogador.ultimaTransmissao = new Date(jogador.data);
     const t = sortear(TRANSMISSOES);
     caixaVivo("🔴 Ao vivo: " + t.titulo, t.texto, [
@@ -4308,8 +4568,7 @@
 
   // Sorteia se hoje acontece um evento (25% nos dias de clube, 15% nos de chess.com).
   function sortearEvento(tipo) {
-    const chance = tipo === "clube" ? 0.25 : 0.15;
-    if (Math.random() >= chance) return null;
+    if (Math.random() >= (tipo === "clube" ? 0.25 : 0.15)) return null;
     const possiveis = eventos.filter(function (e) {
       return e.quando === "qualquer" || e.quando === tipo;
     });
@@ -4666,6 +4925,7 @@
   }
 
   function cena(tipo, i, rot) {
+    rot = rot || "Campeonato";   // as manchetes sobre você não trazem o texto da faixa
     const id = "ph" + i;
     cicloBoneco = i * 2;
     let s = '<svg class="j-img" viewBox="0 0 400 220" role="img" aria-label="Ilustração da notícia"><defs><pattern id="' + id + '" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="' + TINTA + '" opacity=".14"/></pattern></defs>' +
@@ -5170,7 +5430,7 @@
   ];
 
   function deuRuim() {
-    return Math.random() < CHANCE_FRUSTRACAO + (jogador.humor === "irritado" ? 0.12 : 0);
+    return Math.random() < (CHANCE_FRUSTRACAO + (jogador.humor === "irritado" ? 0.12 : 0));
   }
 
   function mostrarMenuTreino() {
@@ -5629,6 +5889,7 @@
 <!-- Cada bandeira é uma imagem SVG guardada dentro do próprio arquivo, por isso funciona sem internet. -->
 <script>
   const BANDEIRAS = {"br": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23009b3a%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23fedf00%22%20d%3D%22m256.5%2019.3%20204.9%20151.4L256.5%20322%2050.6%20170.7z%22%2F%3E%3Ccircle%20fill%3D%22%23FFF%22%20cx%3D%22256.5%22%20cy%3D%22171%22%20r%3D%2280.4%22%2F%3E%3Cpath%20fill%3D%22%23002776%22%20d%3D%22M215.9%20165.7c-13.9%200-27.4%202.1-40.1%206%20.6%2043.9%2036.3%2079.3%2080.3%2079.3%2027.2%200%2051.3-13.6%2065.8-34.3-24.9-31-63.2-51-106-51zM334.9%20186c.9-5%201.5-10.1%201.5-15.4%200-44.4-36-80.4-80.4-80.4-33.1%200-61.5%2020.1-73.9%2048.6%2010.9-2.2%2022.1-3.4%2033.6-3.4%2046.8.1%2089%2019.5%20119.2%2050.6z%22%2F%3E%3C%2Fsvg%3E", "pt": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22red%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23060%22%20d%3D%22M197%200v342H0V0z%22%2F%3E%3Ccircle%20fill%3D%22%23FF0%22%20cx%3D%22197.1%22%20cy%3D%22171%22%20r%3D%2264%22%2F%3E%3Cpath%20fill%3D%22red%22%20d%3D%22M161.1%20139v40c0%2019.9%2016.1%2036%2036%2036s36-16.1%2036-36v-40h-72z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M197.1%20191c-6.6%200-12-5.4-12-12v-16h24v16c0%206.6-5.3%2012-12%2012z%22%2F%3E%3C%2Fsvg%3E", "ar": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h512v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23338AF3%22%20d%3D%22M0%200h512v114H0zM0%20228h512v114H0z%22%2F%3E%3Ccircle%20fill%3D%22%23FFDA44%22%20stroke%3D%22%23d6ab00%22%20stroke-width%3D%225%22%20cx%3D%22256.5%22%20cy%3D%22171%22%20r%3D%2240%22%2F%3E%3C%2Fsvg%3E", "cl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M196%200h317v171H196z%22%2F%3E%3Cpath%20fill%3D%22%230037A1%22%20d%3D%22M0%200h196v171H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M98%2024.5%20113.1%2071H162l-39.6%2028.7%2015.2%2046.5L98%20117.5l-39.6%2028.7%2015.2-46.5L34%2071h48.9z%22%2F%3E%3C%2Fsvg%3E", "co": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFDA44%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M0%20256.5h513V342H0z%22%2F%3E%3Cpath%20fill%3D%22%230052B4%22%20d%3D%22M0%20171h513v85.5H0z%22%2F%3E%3C%2Fsvg%3E", "mx": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23dc2339%22%20d%3D%22M342%200H0v341.3h513V0z%22%2F%3E%3Cpath%20fill%3D%22%2311865d%22%20d%3D%22M0%200h171v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M171%200h171v342H171z%22%2F%3E%3Cpath%20fill%3D%22%238C9157%22%20d%3D%22M195.8%20171.2c0%2021.6%2011.5%2041.7%2030.3%2052.5%205.8%203.4%2013.2%201.4%2016.6-4.4%203.4-5.8%201.4-13.2-4.4-16.6-11.3-6.5-18.2-18.5-18.2-31.5%200-6.7-5.4-12.1-12.1-12.1-6.7%200-12.2%205.4-12.2%2012.1zm93.4%2051.1c17.5-11.1%2028-30.4%2028-51.1%200-6.7-5.4-12.1-12.1-12.1s-12.1%205.4-12.1%2012.1c0%2012.4-6.3%2024-16.8%2030.7-5.7%203.5-7.5%2010.9-4.1%2016.7s10.9%207.5%2016.7%204.1c0-.2.2-.3.4-.4z%22%2F%3E%3Cellipse%20fill%3D%22%23C59262%22%20cx%3D%22256.5%22%20cy%3D%22159.1%22%20rx%3D%2224.3%22%20ry%3D%2236.4%22%2F%3E%3C%2Fsvg%3E", "pe": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cg%20fill%3D%22%23D80027%22%3E%3Cpath%20d%3D%22M0%200h171v342H0zM342%200h171v342H342z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%2300A854%22%20d%3D%22M224.3%20119c4.3%207.6-17.1%2071.9-6.5%2087.8s21.9%2022.4%2038.2%2022.4c16.3%200%2030.7-6.8%2039.6-24.7s-14.2-76.3-6.8-85.4c7.4-9.1%2029.3%208.5%2035.5%2035.2%206.2%2026.7-8.4%2060.2-20.7%2070-12.3%209.7-20.3%209.7-47.6%209.7s-32.4-1.4-45-10.7c-12.5-9.4-28.9-35.8-22.7-67.3%206.2-31.7%2031.7-44.6%2036-37z%22%2F%3E%3Cpath%20fill%3D%22%23D91023%22%20stroke%3D%22%23E7CA00%22%20stroke-width%3D%222%22%20d%3D%22M272.6%20218.9H240c-7.5%200-13.6-6.1-13.6-13.6v-45c0-7.5%206.1-13.6%2013.6-13.6h32.6c7.5%200%2013.6%206.1%2013.6%2013.6v45c.1%207.5-6%2013.6-13.6%2013.6z%22%2F%3E%3Cellipse%20fill%3D%22%23E7CA00%22%20cx%3D%22256.4%22%20cy%3D%22200.9%22%20rx%3D%2225%22%20ry%3D%2213.2%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M256.4%20147.6v35.1h28.9c0-38.3%203.9-35.1-28.9-35.1z%22%2F%3E%3Cpath%20fill%3D%22%23007EA8%22%20d%3D%22M256.4%20147.6v35.1h-28.9c0-37.9-3.7-35.1%2028.9-35.1z%22%2F%3E%3Cpath%20fill%3D%22%23947245%22%20d%3D%22M270.1%20158.1h1.6v21.5h-1.6z%22%2F%3E%3Ccircle%20fill%3D%22%23D18219%22%20stroke%3D%22%23FFF%22%20cx%3D%22241.8%22%20cy%3D%22165.2%22%20r%3D%228.1%22%2F%3E%3Cellipse%20fill%3D%22none%22%20stroke%3D%22%2300A854%22%20stroke-width%3D%226%22%20cx%3D%22256.4%22%20cy%3D%22122.2%22%20rx%3D%2220.5%22%20ry%3D%2216.5%22%2F%3E%3Cellipse%20fill%3D%22none%22%20stroke%3D%22%23E7CA00%22%20stroke-width%3D%223%22%20cx%3D%22256.4%22%20cy%3D%22122.2%22%20rx%3D%2220.5%22%20ry%3D%2216.5%22%2F%3E%3Ccircle%20fill%3D%22%23E7CA00%22%20cx%3D%22270.9%22%20cy%3D%22163.1%22%20r%3D%228.9%22%2F%3E%3C%2Fsvg%3E", "uy": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cg%20fill%3D%22%230038a8%22%3E%3Cpath%20d%3D%22M0%2038h513v38H0zM0%20114h513v38H0zM0%20190h513v38H0zM0%20266h513v38H0z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h256.5v190H0z%22%2F%3E%3Cpath%20fill%3D%22%23FED443%22%20d%3D%22m128.3%20138.7-15.1%2022.6-3.8-26.9L86%20148.2l8.2-25.9-27.2%202.2%2018.6-19.8L60.3%2095l25.4-9.7L67%2065.5l27.1%202.3-8.2-25.9%2023.4%2013.8%203.9-26.9%2015.1%2022.6%2015.1-22.6%203.8%2026.9%2023.4-13.8-8.2%2025.9%2027.1-2.2-18.6%2019.8%2025.4%209.7-25.4%209.7%2018.6%2019.8-27.1-2.2%208.2%2025.9-23.4-13.8-3.9%2026.9-15-22.7zm0-.5c23.9.9%2044-17.6%2044.9-41.5.9-23.9-17.6-44-41.5-44.9h-3.4c-23.9.8-42.6%2020.8-41.8%2044.6.6%2022.8%2019%2041.1%2041.8%2041.8zm0-10.6c-18.8%200-34-15.2-34-34s15.2-34%2034-34%2034%2015.2%2034%2034-15.3%2034-34%2034z%22%2F%3E%3C%2Fsvg%3E", "ve": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2022.5%2015%22%3E%3Cpath%20fill%3D%22%23FFCE00%22%20d%3D%22M0%200h22.5v5H0z%22%2F%3E%3Cpath%20fill%3D%22%23203899%22%20d%3D%22M0%205h22.5v5H0z%22%2F%3E%3Cpath%20fill%3D%22%23D82B2B%22%20d%3D%22M0%2010h22.5v5H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22m12.13%205.38.14.46.45.14-.39.27.01.48-.38-.29-.45.15.15-.44-.28-.38h.47zM10.36%205.38l.27.39h.47l-.28.38.15.45-.45-.16-.38.28.01-.47-.39-.28.45-.13zM13.8%205.94l-.01.48.39.27-.46.14-.14.45-.27-.38h-.48l.29-.38-.15-.45.45.16zM8.69%205.96l.4.27.44-.18-.13.46.3.36-.47.02-.26.4-.16-.44-.46-.12.37-.3zM15.24%207.13l-.2.44.25.4-.47-.05-.31.36-.1-.46-.43-.18.41-.24.03-.47.35.31zM15.43%208.25l.21.43.47.07-.34.33.08.46-.42-.22-.42.22.08-.46-.34-.33.47-.07zM7%208.2l.21.43.47.06-.34.33.08.47L7%209.27l-.42.22.08-.47-.34-.33.47-.06zM7.31%207.05l.45.14.38-.29v.48l.39.26-.45.15-.13.46-.28-.38-.47.01.27-.38z%22%2F%3E%3C%2Fsvg%3E", "us": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cg%20fill%3D%22%23D80027%22%3E%3Cpath%20d%3D%22M0%200h513v26.3H0zM0%2052.6h513v26.3H0zM0%20105.2h513v26.3H0zM0%20157.8h513v26.3H0zM0%20210.5h513v26.3H0zM0%20263.1h513v26.3H0zM0%20315.7h513V342H0z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%232E52B2%22%20d%3D%22M0%200h256.5v184.1H0z%22%2F%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22m47.8%20138.9-4-12.8-4.4%2012.8H26.2l10.7%207.7-4%2012.8%2010.9-7.9%2010.6%207.9-4.1-12.8%2010.9-7.7zM104.1%20138.9l-4.1-12.8-4.2%2012.8H82.6l10.7%207.7-4%2012.8%2010.7-7.9%2010.8%207.9-4-12.8%2010.7-7.7zM160.6%20138.9l-4.3-12.8-4%2012.8h-13.5l11%207.7-4.2%2012.8%2010.7-7.9%2011%207.9-4.2-12.8%2010.7-7.7zM216.8%20138.9l-4-12.8-4.2%2012.8h-13.3l10.8%207.7-4%2012.8%2010.7-7.9%2010.8%207.9-4.3-12.8%2011-7.7zM100%2075.3l-4.2%2012.8H82.6L93.3%2096l-4%2012.6%2010.7-7.8%2010.8%207.8-4-12.6%2010.7-7.9h-13.4zM43.8%2075.3l-4.4%2012.8H26.2L36.9%2096l-4%2012.6%2010.9-7.8%2010.6%207.8L50.3%2096l10.9-7.9H47.8zM156.3%2075.3l-4%2012.8h-13.5l11%207.9-4.2%2012.6%2010.7-7.8%2011%207.8-4.2-12.6%2010.7-7.9h-13.2zM212.8%2075.3l-4.2%2012.8h-13.3l10.8%207.9-4%2012.6%2010.7-7.8%2010.8%207.8-4.3-12.6%2011-7.9h-13.5zM43.8%2024.7l-4.4%2012.6H26.2l10.7%207.9-4%2012.7L43.8%2050l10.6%207.9-4.1-12.7%2010.9-7.9H47.8zM100%2024.7l-4.2%2012.6H82.6l10.7%207.9-4%2012.7L100%2050l10.8%207.9-4-12.7%2010.7-7.9h-13.4zM156.3%2024.7l-4%2012.6h-13.5l11%207.9-4.2%2012.7%2010.7-7.9%2011%207.9-4.2-12.7%2010.7-7.9h-13.2zM212.8%2024.7l-4.2%2012.6h-13.3l10.8%207.9-4%2012.7%2010.7-7.9%2010.8%207.9-4.3-12.7%2011-7.9h-13.5z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "ca": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cg%20fill%3D%22red%22%3E%3Cpath%20d%3D%22M0%200h142v342H0zM371%200h142v342H371zM306.5%20206l50.4-25.2-25.2-12.6V143l-50.4%2025.2%2025.2-50.4h-25.2L256.1%2080l-25.2%2037.8h-25.2l25.2%2050.4-50.4-25.2v25.2l-25.2%2012.6%2050.4%2025.2-12.6%2025.2h50.4V269h25.2v-37.8h50.4z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "gb": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22M0%200h513v341.3H0V0z%22%2F%3E%3Cpath%20d%3D%22M311.7%20230%20513%20341.3v-31.5L369.3%20230h-57.6zM200.3%20111.3%200%200v31.5l143.7%2079.8h56.6z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23012169%22%3E%3Cpath%20d%3D%22M393.8%20230%20513%20295.7V230H393.8zm-82.1%200L513%20341.3v-31.5L369.3%20230h-57.6zm146.9%20111.3-147-81.7v81.7h147zM90.3%20230%200%20280.2V230h90.3zm110%2014.2v97.2H25.5l174.8-97.2zM118.2%20111.3%200%2045.6v65.7h118.2zm82.1%200L0%200v31.5l143.7%2079.8h56.6zM53.4%200l147%2081.7V0h-147zM421.7%20111.3%20513%2061.1v50.2h-91.3zm-110-14.2V0h174.9L311.7%2097.1z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23c8102e%22%3E%3Cpath%20d%3D%22M288%200h-64v138.7H0v64h224v138.7h64V202.7h224v-64H288V0z%22%2F%3E%3Cpath%20d%3D%22M311.7%20230%20513%20341.3v-31.5L369.3%20230h-57.6zM143.7%20230%200%20309.9v31.5L200.3%20230h-56.6zM200.3%20111.3%200%200v31.5l143.7%2079.8h56.6zM368.3%20111.3%20513%2031.5V0L311.7%20111.3h56.6z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "ie": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%236DA544%22%20d%3D%22M0%200h171v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23FF9811%22%20d%3D%22M342%200h171v342H342z%22%2F%3E%3C%2Fsvg%3E", "fr": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%2300318A%22%20d%3D%22M0%200h171v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M342%200h171v342H342z%22%2F%3E%3C%2Fsvg%3E", "es": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2022.5%2015%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h22.5v15H0V0z%22%2F%3E%3Cpath%20fill%3D%22%23D03433%22%20d%3D%22M0%200h22.5v4H0V0zm0%2011h22.5v4H0v-4z%22%2F%3E%3Cpath%20fill%3D%22%23FBCA46%22%20d%3D%22M0%204h22.5v7H0V4z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M7.8%207h1v.5h-1V7z%22%2F%3E%3Cpath%20fill%3D%22%23A41517%22%20d%3D%22M7.2%208.5c0%20.3.3.5.6.5s.6-.2.6-.5L8.5%207H7.1l.1%201.5zM6.6%207c0-.3.2-.5.4-.5h1.5c.3%200%20.5.2.5.4V7l-.1%201.5c-.1.6-.5%201-1.1%201-.6%200-1-.4-1.1-1L6.6%207z%22%2F%3E%3Cpath%20fill%3D%22%23A41517%22%20d%3D%22M6.8%207.5h2V8h-.5l-.5%201-.5-1h-.5v-.5zM5.3%206h1v3.5h-1V6zm4%200h1v3.5h-1V6zm-2.5-.5c0-.3.2-.5.5-.5h1c.3%200%20.5.2.5.5v.2c0%20.2-.1.3-.3.3H7c-.1%200-.2-.1-.2-.2v-.3z%22%2F%3E%3C%2Fsvg%3E", "it": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23F4F5F0%22%20d%3D%22M342%200H0v341.3h512V0z%22%2F%3E%3Cpath%20fill%3D%22%23008C45%22%20d%3D%22M0%200h171v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23CD212A%22%20d%3D%22M342%200h171v342H342z%22%2F%3E%3C%2Fsvg%3E", "de": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFDA44%22%20d%3D%22M0%20228h513v114H0z%22%2F%3E%3C%2Fsvg%3E", "nl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%20114h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%23cd1f2a%22%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%231d4185%22%20d%3D%22M0%20228h513v114H0z%22%2F%3E%3C%2Fsvg%3E", "pl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23dc143c%22%20d%3D%22M0%20171h513v171H0z%22%2F%3E%3C%2Fsvg%3E", "hu": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%236DA544%22%20d%3D%22M0%20228h513v114H0z%22%2F%3E%3C%2Fsvg%3E", "gr": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cg%20fill%3D%22%230d5eaf%22%3E%3Cpath%20d%3D%22M0%200h513v38H0zM0%2076h513v38H0zM0%20152h513v38H0zM0%20228h513v38H0zM0%20304h513v38H0z%22%2F%3E%3Cpath%20d%3D%22M0%200h190v190H0z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22M0%2076h190v38H0z%22%2F%3E%3Cpath%20d%3D%22M76%200h38v190H76z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "tr": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23E30A17%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M259.7%20118.6c-13.1-9.5-29-14.6-45.3-14.5-40.8%200-73.8%2030.8-73.8%2068.9s33.1%2068.9%2073.8%2068.9c17.1%200%2032.9-5.4%2045.3-14.5-30%2038.6-85.7%2045.6-124.3%2015.5s-45.6-85.7-15.5-124.3%2085.7-45.6%20124.3-15.5c5.8%204.5%2011%209.8%2015.5%2015.5zm39.9%2065.8-18.1%2021.9%201.2-28.4-26.4-10.4%2027.3-7.6%201.8-28.3%2015.6%2023.7%2027.5-7.1-17.5%2022%2015.3%2023.9-26.7-9.7z%22%2F%3E%3C%2Fsvg%3E", "ua": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%2085.333%20512%20341.333%22%3E%3Cpath%20fill%3D%22%23FFDA44%22%20d%3D%22M0%2085.337h512v341.326H0z%22%2F%3E%3Cpath%20fill%3D%22%23338AF3%22%20d%3D%22M0%2085.337h512V256H0z%22%2F%3E%3C%2Fsvg%3E", "ru": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%230039a6%22%20d%3D%22M0%20114h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%23d52b1e%22%20d%3D%22M0%20228h513v114H0z%22%2F%3E%3C%2Fsvg%3E", "no": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23ba0c2f%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M513%20211H202.6v131h-79.9V211H0v-80h122.7V0h79.9v131H513v61.4z%22%2F%3E%3Cpath%20fill%3D%22%2300205b%22%20d%3D%22M513%20149.6v42.8H184V342h-42.7V192.4H0v-42.8h141.3V0H184v149.6z%22%2F%3E%3C%2Fsvg%3E", "se": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23004F8E%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23F6C500%22%20d%3D%22M192.4.3h-64.2v138.8H0v64.1h128.2V342h64.2V203.2H513v-64.1H192.4z%22%2F%3E%3C%2Fsvg%3E", "dk": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23c60c30%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M190%200h-60v140H0v60h130v142h60V200h323v-60H190z%22%2F%3E%3C%2Fsvg%3E", "am": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%230052B4%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%23FF9811%22%20d%3D%22M0%20228h513v114H0z%22%2F%3E%3C%2Fsvg%3E", "az": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23ef3340%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%2300b5e2%22%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%23509e2f%22%20d%3D%22M0%20228h513v114H0z%22%2F%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22M265.6%20212.6c-23%200-41.6-18.6-41.6-41.6s18.6-41.6%2041.6-41.6c7.2%200%2013.9%201.8%2019.8%205-9.2-9-21.9-14.6-35.8-14.6-28.3%200-51.2%2022.9-51.2%2051.2s22.9%2051.2%2051.2%2051.2c13.9%200%2026.6-5.6%2035.8-14.6-5.9%203.2-12.6%205-19.8%205z%22%2F%3E%3Cpath%20d%3D%22m297.6%20142.2%205.5%2015.5%2014.9-7.1-7.1%2014.9%2015.5%205.5-15.5%205.5%207.1%2014.9-14.9-7.1-5.5%2015.5-5.5-15.5-14.9%207.1%207.1-14.9-15.5-5.5%2015.5-5.5-7.1-14.9%2014.9%207.1z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "kz": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%2336B6CC%22%20d%3D%22M0%200h513v342H0V0z%22%2F%3E%3Ccircle%20fill%3D%22%23FFD400%22%20cx%3D%22256.5%22%20cy%3D%22170.9%22%20r%3D%2268.4%22%2F%3E%3Cpath%20fill%3D%22%23FFD400%22%20d%3D%22m256.5%20251.5-27.9%2041.7-7.1-49.7-43.2%2025.5%2015.2-47.8-50%204.2%2034.4-36.5-46.9-18%2046.8-18-34.4-36.5%2050%204.2-15.2-47.8%2043.2%2025.4%207.1-49.7%2027.9%2041.7%2027.9-41.7%207.1%2049.7%2043.2-25.4-15.2%2047.8%2050-4.2-34.3%2036.6%2046.8%2017.9-46.8%2018%2034.4%2036.5-50-4.2%2015.2%2047.8-43.2-25.4-7.1%2049.7c0-.1-27.9-41.8-27.9-41.8zm0-.8c44.1%200%2079.9-35.8%2079.9-79.9S300.6%2091%20256.5%2091s-79.9%2035.8-79.9%2079.9%2035.8%2079.8%2079.9%2079.8zM22.8%2028.3c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H28.5c-3.1%200-5.7-2.5-5.7-5.6V28.3zm0%2045.7c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H28.5c-3.1%200-5.7-2.5-5.7-5.6V74zm0%2045.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H28.5c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm0%2045.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H28.5c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm0%2045.7c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H28.5c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm0%2045.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H28.5c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm0%2045.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H28.5c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm22.8-22.8c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H51.3c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm0-45.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7V245c.1%203.1-2.4%205.7-5.6%205.7H51.3c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm0-45.7c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H51.3c-3.1%200-5.7-2.5-5.7-5.6V188zm0-45.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H51.3c-3.1%200-5.7-2.5-5.7-5.6v-11.4zm0-45.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H51.3c-3.1%200-5.7-2.5-5.7-5.6V96.8zm0-45.6c0-3.2%202.4-5.7%205.7-5.7h11.3c3.2%200%205.7%202.4%205.7%205.7v11.3c.1%203.1-2.4%205.7-5.6%205.7H51.3c-3.1%200-5.7-2.5-5.7-5.6V51.2z%22%2F%3E%3C%2Fsvg%3E", "uz": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%233081f7%22%20d%3D%22M0%200h513v108H0z%22%2F%3E%3Cpath%20fill%3D%22%23ee162e%22%20d%3D%22M0%20108h513v9H0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%20117h513v108H0z%22%2F%3E%3Cpath%20fill%3D%22%23ee162e%22%20d%3D%22M0%20225h513v9H0z%22%2F%3E%3Cpath%20fill%3D%22%23308738%22%20d%3D%22M0%20233h513v108H0z%22%2F%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22M53.5%2054c0-23.1%2016.4-35%2034.3-38.9-2.7-.6-5.6-.9-8.5-.9-22%200-39.8%2017.8-39.8%2039.8s17.8%2039.8%2039.8%2039.8c2.9%200%205.8-.3%208.5-.9C69.9%2089%2053.5%2077.1%2053.5%2054zM111.4%2075.3l1.8%205.9h6.2l-5%203.6%201.9%205.8-4.9-3.6-5%203.6%201.9-5.8-4.9-3.6h6.1zM139.2%2075.3l1.9%205.9h6.1l-5%203.6%201.9%205.8-4.9-3.6-5%203.6%201.9-5.8-4.9-3.6h6.1zM167%2075.3l1.9%205.9h6.1l-4.9%203.6%201.9%205.8-5-3.6-4.9%203.6%201.9-5.8-5-3.6h6.1zM194.9%2075.3l1.9%205.9h6.1l-5%203.6%201.9%205.8-4.9-3.6-5%203.6%201.9-5.8-4.9-3.6h6.1zM222.7%2075.3l1.9%205.9h6.1l-4.9%203.6%201.9%205.8-5-3.6-4.9%203.6%201.9-5.8-5-3.6h6.1zM139.2%2046.4l1.9%205.8h6.1l-5%203.6%201.9%205.8-4.9-3.6-5%203.6%201.9-5.8-4.9-3.6h6.1zM167%2046.4l1.9%205.8h6.1l-4.9%203.6%201.9%205.8-5-3.6-4.9%203.6%201.9-5.8-5-3.6h6.1zM194.9%2046.4l1.9%205.8h6.1l-5%203.6%201.9%205.8-4.9-3.6-5%203.6%201.9-5.8-4.9-3.6h6.1zM222.7%2046.4l1.9%205.8h6.1l-4.9%203.6%201.9%205.8-5-3.6-4.9%203.6%201.9-5.8-5-3.6h6.1zM167%2017.4l1.9%205.8h6.1l-4.9%203.6%201.9%205.9-5-3.6-4.9%203.6%201.9-5.9-5-3.6h6.1zM194.9%2017.4l1.9%205.8h6.1l-5%203.6%201.9%205.9-4.9-3.6-5%203.6%201.9-5.9-4.9-3.6h6.1zM222.7%2017.4l1.9%205.8h6.1l-4.9%203.6%201.9%205.9-5-3.6-4.9%203.6%201.9-5.9-5-3.6h6.1z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "ir": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h512v342H0z%22%2F%3E%3Cpath%20fill%3D%22%236DA544%22%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cg%20fill%3D%22%23D80027%22%3E%3Cpath%20d%3D%22M0%20227.9h513v114H0zM278.8%20134.8c.1%202%208.7%2026.2%204.4%2039.4-6.6%2020.3-15.8%2021.8-19.8%2024.5V134l-6.9-4.2-6.9%204.2v64.7c-4-2.7-12.4-2.4-19.8-24.5-4.3-12.7%205.7-37.3%205.8-39.2%200%200-9.5%208.1-15.8%2024-5.9%2014.8%201.9%2049.6%2029.5%2054.8%202.3.4%204.7%205.6%207.2%205.6%202.1%200%204.1-5.2%206-5.5%2028.4-4.6%2035-41.7%2029.9-55.6-5.4-14.6-13.6-23.5-13.6-23.5z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23FFF%22%20opacity%3D%22.5%22%3E%3Cpath%20d%3D%22M44.6%2098.9h22.3v24.4H44.6zM0%2098.9h22.3v24.4H0zM89.2%2098.9h22.3v24.4H89.2zM133.8%2098.9h22.3v24.4h-22.3zM178.4%2098.9h22.3v24.4h-22.3zM223%2098.9h22.3v24.4H223zM267.7%2098.9H290v24.4h-22.3zM312.3%2098.9h22.3v24.4h-22.3zM356.9%2098.9h22.3v24.4h-22.3zM401.5%2098.9h22.3v24.4h-22.3zM446.1%2098.9h22.3v24.4h-22.3zM490.7%2098.9H513v24.4h-22.3zM44.6%20216.9h22.3v25.5H44.6zM0%20216.9h22.3v25.5H0zM89.2%20216.9h22.3v25.5H89.2zM133.8%20216.9h22.3v25.5h-22.3zM178.4%20216.9h22.3v25.5h-22.3zM223%20216.9h22.3v25.5H223zM267.7%20216.9H290v25.5h-22.3zM312.3%20216.9h22.3v25.5h-22.3zM356.9%20216.9h22.3v25.5h-22.3zM401.5%20216.9h22.3v25.5h-22.3zM446.1%20216.9h22.3v25.5h-22.3zM490.7%20216.9H513v25.5h-22.3z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "in": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23ff6820%22%20d%3D%22M0%200h513v114H0V0z%22%2F%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%20114h513v114H0V114z%22%2F%3E%3Cpath%20fill%3D%22%23046a38%22%20d%3D%22M0%20228h513v114H0V228z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2307038d%22%20stroke-width%3D%224%22%20d%3D%22M256.5%20136.8c18.9%200%2034.2%2015.3%2034.2%2034.2s-15.3%2034.2-34.2%2034.2-34.2-15.3-34.2-34.2%2015.3-34.2%2034.2-34.2z%22%2F%3E%3Cg%20stroke%3D%22%2307038d%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m265.3%20138.2-17.6%2065.7m17.6-65.7-17.6%2065.7M273.5%20141.6l-34%2058.9M280.5%20147l-48%2048M285.9%20154%20227%20188M289.3%20162.2l-65.7%2017.6M290.5%20171h-68M289.3%20179.8l-65.7-17.6M285.9%20188%20227%20154M280.5%20195l-48-48M273.5%20200.4l-34-58.9M265.3%20203.8l-17.6-65.7M256.5%20205v-68M247.7%20203.8l17.6-65.7M239.5%20200.4l34-58.9M232.5%20195l48.1-48.1M227.1%20188l58.9-34M223.7%20179.8l65.7-17.6M222.5%20171h68M223.7%20162.2l65.7%2017.6M227.1%20154l58.9%2034M232.5%20147l48.1%2048.1M239.5%20141.6l34%2058.9M247.7%20138.2l17.6%2065.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "cn": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cg%20fill%3D%22%23FFDA44%22%3E%3Cpath%20d%3D%22m226.8%20239.2-9.7-15.6-17.9%204.4%2011.9-14.1-9.7-15.6%2017.1%206.9%2011.8-14.1-1.3%2018.4%2017.1%206.9-17.9%204.4zM290.6%2082l-10.1%2015.4%2011.6%2014.3-17.7-4.8-10.1%2015.5-1-18.4-17.7-4.8%2017.2-6.6-1-18.4%2011.6%2014.3zM236.2%2025.4l-2%2018.3%2016.8%207.6-18%203.8-2%2018.3-9.2-16-17.9%203.8%2012.3-13.7-9.2-15.9%2016.8%207.5zM292.8%20161.8l-14.9%2010.9%205.8%2017.5-14.9-10.8-14.9%2011%205.6-17.6-14.9-10.7%2018.4-.1%205.6-17.6%205.8%2017.5zM115%2046.3l17.3%2053.5h56.2l-45.4%2032.9%2017.3%2053.5-45.4-33-45.5%2033%2017.4-53.5-45.5-32.9h56.3z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "jp": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h512v342H0z%22%2F%3E%3Ccircle%20fill%3D%22%23D80027%22%20cx%3D%22256.5%22%20cy%3D%22171%22%20r%3D%2296%22%2F%3E%3C%2Fsvg%3E", "vn": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%2085.333%20512%20341.333%22%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M196.641%2085.337H0v341.326h512V85.337z%22%2F%3E%3Cpath%20fill%3D%22%23FFDA44%22%20d%3D%22m256%20157.279%2022.663%2069.747H352l-59.332%2043.106%2022.664%2069.749L256%20296.774l-59.332%2043.107%2022.664-69.749L160%20227.026h73.337z%22%2F%3E%3C%2Fsvg%3E", "ph": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%230038A8%22%20d%3D%22M513%200v171H256.5L0%200z%22%2F%3E%3Cpath%20fill%3D%22%23CE1126%22%20d%3D%22M513%20171v171H0l256.5-171z%22%2F%3E%3Cg%20fill%3D%22%23FCD116%22%3E%3Cpath%20d%3D%22m22.1%2033.8%208.5%2011.9%2013.8-4.5-8.6%2011.7%208.5%2011.8-13.8-4.6-8.6%2011.7V57.2L8.2%2052.7%2022%2048.4zM22.1%20270.2l8.5%2011.8%2013.8-4.4-8.6%2011.7%208.5%2011.8-13.8-4.6-8.6%2011.7v-14.6l-13.7-4.5%2013.8-4.3zM210.5%20152l-8.5%2011.8-13.8-4.4%208.6%2011.7-8.4%2011.8%2013.7-4.6%208.6%2011.7v-14.6l13.7-4.5-13.8-4.3z%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%22171%22%20r%3D%2232%22%2F%3E%3Cpath%20d%3D%22m95%20171%2011.2%2056.5-3.4%203.4-3.7%203.5-4.2%204.2-4.2-4.2-3.7-3.5-3.4-3.4L95%20171zM95%20171l-11.2-56.5%203.4-3.4%203.7-3.5%204.2-4.2%204.2%204.2%203.7%203.5%203.4%203.4L95%20171zM95%20171l56.5-11.2%203.4%203.4%203.5%203.7%204.2%204.2-4.2%204.2-3.5%203.7-3.4%203.4L95%20171zM95%20171l-56.5%2011.2-3.4-3.4-3.5-3.7-4.2-4.2%204.2-4.2%203.5-3.7%203.4-3.4L95%20171zM95%20171l32-47.9h4.8l5.1.2h5.9v5.9l.2%205.1v4.8L95%20171zM95%20171l-32%2047.9h-4.8l-5.1-.2h-5.9v-5.9l-.2-5.1v-4.8L95%20171zM95%20171l47.9%2032v4.8l-.2%205.1v5.9h-5.9l-5.1.2h-4.8L95%20171zM95%20171l-47.9-32v-4.8l.2-5.1v-5.9h5.9l5.1-.2h4.8L95%20171z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E", "eg": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cpath%20fill%3D%22%23D80027%22%20d%3D%22M0%200h513v114H0z%22%2F%3E%3Cpath%20d%3D%22M0%20228h513v114H0z%22%2F%3E%3Cpath%20fill%3D%22%23C09300%22%20d%3D%22M220.3%20204.4s0-58.4%204.5-64.7c3.1-4.3%2016.8%205.2%2022.7%204.5%200%200%204.2-7.5%204.5-12%20.3-4.6-1.1-7.6-4.9-6.2%200%200-1.2-2.1.5-3.3%201.6-1.2%205.6.1%205.6.1s-.5-1%201.6-.9c2.9.2%207.2%201.4%207.4%205.6.2%203.1.3%207.7.4%208.7.7%206.8%202.7%208.7%202.7%208.7s18.4-9.2%2022-5.2c3.3%203.8%204.5%2064.7%204.5%2064.7l-18.1-16.8%2012.1%2029.5s-14.4%202.4-28.9%202.4c-14.5%200-31.1-4.2-31.1-4.2l13.8-28.2-19.3%2017.3z%22%2F%3E%3C%2Fsvg%3E", "za": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%2085.333%20512%20341.333%22%3E%3Cpath%20fill%3D%22%23FFF%22%20d%3D%22M0%2085.337h512v341.326H0z%22%2F%3E%3Cpath%20d%3D%22M114.024%20256.001%200%20141.926v228.17z%22%2F%3E%3Cpath%20fill%3D%22%23ffb915%22%20d%3D%22M161.192%20256%200%2094.7v47.226l114.024%20114.075L0%20370.096v47.138z%22%2F%3E%3Cpath%20fill%3D%22%23007847%22%20d%3D%22M509.833%20289.391c.058-.44.804-.878%202.167-1.318v-65.464H222.602L85.33%2085.337H0V94.7L161.192%20256%200%20417.234v9.429h85.33l137.272-137.272h287.231z%22%2F%3E%3Cpath%20fill%3D%22%23000c8a%22%20d%3D%22M503.181%20322.783H236.433l-103.881%20103.88H512v-103.88z%22%2F%3E%3Cpath%20fill%3D%22%23e1392d%22%20d%3D%22M503.181%20189.217H512V85.337H132.552l103.881%20103.88z%22%2F%3E%3C%2Fsvg%3E", "au": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20513%20342%22%3E%3Cpath%20fill%3D%22%2300008b%22%20d%3D%22M0%200h513v342H0z%22%2F%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22m188%20212.6%2011%2022.9%2024.7-5.7-11%2022.8%2019.9%2015.8-24.8%205.6.1%2025.4-19.9-15.9-19.8%2015.9.1-25.4-24.8-5.6%2019.9-15.8-11.1-22.8%2024.8%205.7zM385.9%20241.1l5.2%2010.9%2011.8-2.7-5.3%2010.9%209.5%207.5-11.8%202.6v12.2l-9.4-7.6-9.5%207.6.1-12.2-11.8-2.6%209.5-7.5-5.3-10.9%2011.8%202.7zM337.3%20125.1l5.2%2010.9%2011.8-2.7-5.3%2010.9%209.5%207.5-11.8%202.7v12.1l-9.4-7.6-9.5%207.6.1-12.1-11.9-2.7%209.5-7.5-5.3-10.9L332%20136zM385.9%2058.9l5.2%2010.9%2011.8-2.7-5.3%2010.9%209.5%207.5-11.8%202.7v12.1l-9.4-7.6-9.5%207.6.1-12.1-11.8-2.7%209.5-7.5-5.3-10.9%2011.8%202.7zM428.4%20108.6l5.2%2010.9%2011.8-2.7-5.3%2010.9%209.5%207.5-11.8%202.6V150l-9.4-7.6-9.5%207.6v-12.2l-11.8-2.6%209.5-7.5-5.3-10.9%2011.8%202.7zM398%20166.5l4.1%2012.7h13.3l-10.8%207.8%204.2%2012.7-10.8-7.9-10.8%207.9%204.1-12.7-10.7-7.8h13.3z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%2300008b%22%20d%3D%22M0%200h256.5v171H0z%22%2F%3E%3Cg%20fill%3D%22%23FFF%22%3E%3Cpath%20d%3D%22M256.5%200v30.6l-45.3%2025.2h45.3v59.4h-59.2l59.2%2032.9V171h-26.7l-73.7-40.9V171h-55.7v-48.7L12.8%20171H0v-30.6l45.3-25.2H0V55.8h59.2L0%2022.9V0h26.7l73.7%2040.9V0h55.7v48.7L243.7%200z%22%2F%3E%3Cpath%20d%3D%22M156.1%20115.2%20256.5%20171v-15.8l-72-40zM100.4%2055.8%200%200v15.8l72%2040z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22red%22%3E%3Cpath%20d%3D%22M144.3%200h-32.1v69.5H0v32h112.2V171h32.1v-69.5h112.2v-32H144.3z%22%2F%3E%3Cpath%20d%3D%22M156.1%20115.2%20256.5%20171v-15.8l-72-40zM72%20115.2l-72%2040V171l100.4-55.8zM100.4%2055.8%200%200v15.8l72%2040zM184.5%2055.8l72-40V0L156.1%2055.8z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"};
+
 </script>
 </body>
 </html>
